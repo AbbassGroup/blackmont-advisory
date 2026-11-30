@@ -12,6 +12,8 @@ import { listingStatusLabel, toListingStatus } from '@/lib/listing-status';
 type ListingBannerProps = {
   title: string;
   listingId: string;
+  /** URL segment for the listing; falls back to listingId. */
+  listingSlug?: string;
   image?: string;
   summary?: string;
   price?: string;
@@ -26,6 +28,7 @@ type ListingBannerProps = {
 export function ListingBanner({
   title,
   listingId,
+  listingSlug,
   image,
   summary,
   price,
@@ -53,7 +56,7 @@ export function ListingBanner({
             items={[
               { name: 'Home', path: '' },
               { name: 'Buying a business', path: '/buy-a-business' },
-              { name: title, path: `/listings/${listingId}` },
+              { name: title, path: `/listings/${listingSlug || listingId}` },
             ]}
           />
           {showStatus && (

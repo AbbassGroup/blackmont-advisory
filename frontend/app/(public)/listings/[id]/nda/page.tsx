@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import type { Metadata } from 'next';
 import {
@@ -13,6 +13,7 @@ const API_BASE = process.env.NEXT_PUBLIC_API_URL;
 
 interface Listing {
   _id: string;
+  slug?: string;
   title: string;
   category?: string;
   location?: string;
@@ -54,7 +55,7 @@ export async function generateMetadata({
   return {
     title: `Sign NDA · ${listing.title} | Blackmont Advisory`,
     description: `Complete the confidentiality agreement to access detailed information about ${listing.title}.`,
-    alternates: { canonical: `/listings/${id}/nda` },
+    alternates: { canonical: `/listings/${listing.slug || id}/nda` },
     robots: { index: false, follow: false },
   };
 }
@@ -68,6 +69,11 @@ export default async function ListingNDAPage({
   const listing = await fetchListing(id);
 
   if (!listing) notFound();
+
+  if (listing.slug && id !== listing.slug) {
+    permanentRedirect(`/listings/${listing.slug}/nda`);
+  }
+  const listingSlug = listing.slug || listing._id;
 
   const price =
     listing.price && !listing.price.startsWith('$')
@@ -83,8 +89,8 @@ export default async function ListingNDAPage({
             items={[
               { name: 'Home', path: '' },
               { name: 'Buying a business', path: '/buy-a-business' },
-              { name: listing.title, path: `/listings/${listing._id}` },
-              { name: 'Sign NDA', path: `/listings/${listing._id}/nda` },
+              { name: listing.title, path: `/listings/${listingSlug}` },
+              { name: 'Sign NDA', path: `/listings/${listingSlug}/nda` },
             ]}
           />
           <h1 className='mt-8 mb-0 font-advisory-heading text-[clamp(32px,7vw,42px)] leading-[1.25] font-bold tracking-normal text-midnight min-[681px]:text-[48px]'>
@@ -114,7 +120,7 @@ export default async function ListingNDAPage({
               )}
             </dl>
           )}
-          <LandingTextLink href={`/listings/${listing._id}`} className='mt-6 inline-flex min-h-11 items-center gap-2'>
+          <LandingTextLink href={`/listings/${listingSlug}`} className='mt-6 inline-flex min-h-11 items-center gap-2'>
             <ArrowLeft aria-hidden='true' className='size-4 shrink-0' />
             Back to listing
           </LandingTextLink>

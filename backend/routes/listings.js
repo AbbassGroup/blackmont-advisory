@@ -18,6 +18,7 @@ const { viewImTemplate } = require('../utils/emailTemplates');
 const fetchBusinessNames = require('../utils/fetchBusinessNames');
 const recordImView = require('../utils/recordImView');
 const generateReferenceId = require('../utils/generateReferenceId');
+const { generateListingSlug, ensureSlugs, OBJECT_ID_RE } = require('../utils/listingSlug');
 
 // Allowed "For Sale" / "Under Offer" tag values (see models/Listing.js).
 const SALE_STATUSES = Listing.schema.path('saleStatus').enumValues;
@@ -92,6 +93,7 @@ router.get('/', async (req, res) => {
       filter.location = { $regex: new RegExp(req.query.location, 'i') };
     }
     const listings = await Listing.find(filter).sort({ createdAt: -1 }).lean();
+    await ensureSlugs(listings);
 
     const user = await getAuthenticatedUser(req);
     if (user) {
@@ -119,8 +121,13 @@ router.get('/external', logApiUsage({ sampleRate: 1 }), async (req, res) => {
 
 router.get('/:id', async (req, res) => {
   try {
-    const listing = await Listing.findById(req.params.id);
+    // :id is either a Mongo ObjectId (legacy links) or the SEO slug.
+    const { id } = req.params;
+    const listing = OBJECT_ID_RE.test(id)
+      ? await Listing.findById(id)
+      : await Listing.findOne({ slug: id.toLowerCase() });
     if (!listing) return res.status(404).json({ error: 'Listing not found' });
+    await ensureSlugs([listing]);
     res.json(listing);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -133,6 +140,7 @@ router.post('/', auth, upload.single('image'), multerErrorHandler, async (req, r
     const listingData = {
       ...req.body,
       referenceId,
+      slug: await generateListingSlug(req.body.title),
       image: req.file ? `${process.env.BACKEND_URL}/uploads/${req.file.filename}` : req.body.image || '',
       contact: req.body.contact ? JSON.parse(req.body.contact) : null,
       brokers: req.body.brokers ? JSON.parse(req.body.brokers) : [],

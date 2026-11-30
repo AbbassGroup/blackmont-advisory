@@ -20,6 +20,7 @@ import {
 
 interface Props {
   listingId: string;
+  listingSlug?: string;
   listingTitle: string;
 }
 
@@ -94,14 +95,14 @@ function ShareDialog({
   );
 }
 
-export default function ListingActions({ listingId, listingTitle }: Props) {
+export default function ListingActions({ listingId, listingSlug, listingTitle }: Props) {
   const [shareOpen, setShareOpen] = useState(false);
   const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
 
   return (
     <>
       <nav aria-label='Listing actions' className='flex flex-wrap items-center gap-3'>
-        <LandingButtonLink href={`/listings/${listingId}/nda`}>Sign NDA</LandingButtonLink>
+        <LandingButtonLink href={`/listings/${listingSlug || listingId}/nda`}>Sign NDA</LandingButtonLink>
         <LandingButton variant='outline' onClick={() => setShareOpen(true)}>
           <Share2 aria-hidden='true' className='size-4 shrink-0' /> Share
         </LandingButton>

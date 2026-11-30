@@ -24,6 +24,9 @@ const listingSchema = new mongoose.Schema({
   businessType: String,
   priceRange: String,
   referenceId: String,
+  // SEO URL segment derived from the title (see utils/listingSlug.js).
+  // Stable once set; legacy listings are backfilled lazily.
+  slug: { type: String, index: true },
   documents: [{
     name: String,
     filename: String,

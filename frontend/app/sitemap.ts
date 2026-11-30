@@ -28,11 +28,11 @@ async function fetchListingEntries(): Promise<MetadataRoute.Sitemap> {
     throw new Error(`Failed to load listings (${response.status})`);
   }
 
-  const listings: Array<{ _id: string; updatedAt?: string }> = await response.json();
+  const listings: Array<{ _id: string; slug?: string; updatedAt?: string }> = await response.json();
   return [
     pinned,
-    ...listings.map(({ _id, updatedAt }) => ({
-      url: `${BASE_URL}/listings/${_id}`,
+    ...listings.map(({ _id, slug, updatedAt }) => ({
+      url: `${BASE_URL}/listings/${slug || _id}`,
       ...(updatedAt ? { lastModified: new Date(updatedAt) } : {}),
     })),
   ];

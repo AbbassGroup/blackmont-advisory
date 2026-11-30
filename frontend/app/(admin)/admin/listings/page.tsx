@@ -14,6 +14,7 @@ import { LISTING_STATUSES, listingStatusLabel, toListingStatus, type ListingStat
 
 type Listing = {
   _id: string;
+  slug?: string;
   title: string;
   location: string;
   price: string | number;
@@ -64,10 +65,10 @@ export default function ListingsPage() {
     return () => { active = false; };
   }, [user?.token, attempt]);
 
-  const handleCopyUrl = async (id: string) => {
+  const handleCopyUrl = async (id: string, slug?: string) => {
     setCopyError('');
     try {
-      await navigator.clipboard.writeText(`https://blackmontadvisory.com/listings/${id}`);
+      await navigator.clipboard.writeText(`https://blackmontadvisory.com/listings/${slug || id}`);
       if (copyTimer.current) clearTimeout(copyTimer.current);
       setCopiedId(id);
       copyTimer.current = setTimeout(() => setCopiedId(null), 2000);
@@ -227,7 +228,7 @@ export default function ListingsPage() {
                       </td>
                       <td className='px-5 py-3 align-top'>
                         <div role='group' aria-label={`Actions for ${name}`} className='flex items-center justify-end gap-1'>
-                          <button type='button' onClick={() => void handleCopyUrl(listing._id)} disabled={deleting} className={ROW_ACTION_CLASS} title={copiedId === listing._id ? 'Listing URL copied' : 'Copy public listing URL'} aria-label={`Copy public listing URL for ${name}`}>
+                          <button type='button' onClick={() => void handleCopyUrl(listing._id, listing.slug)} disabled={deleting} className={ROW_ACTION_CLASS} title={copiedId === listing._id ? 'Listing URL copied' : 'Copy public listing URL'} aria-label={`Copy public listing URL for ${name}`}>
                             {copiedId === listing._id ? <Check aria-hidden='true' className='size-4 text-emerald-800' /> : <Copy aria-hidden='true' className='size-4' />}
                           </button>
                           <Link href={`/admin/listings/${listing._id}`} className={ROW_ACTION_CLASS} title='Edit listing' aria-label={`Edit ${name}`}><Edit aria-hidden='true' className='size-4' /></Link>

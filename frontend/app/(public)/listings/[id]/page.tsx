@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import {
   PINNED_ACQUISITION_LISTING,
@@ -35,7 +35,7 @@ export async function generateMetadata({
   return {
     title: `${listing.title} | Blackmont Advisory`,
     description: seoDescription.slice(0, 160),
-    alternates: { canonical: `/listings/${id}` },
+    alternates: { canonical: `/listings/${listing.slug || id}` },
     openGraph: {
       title: listing.title,
       description: seoDescription.slice(0, 160),
@@ -48,6 +48,7 @@ const API_BASE = process.env.NEXT_PUBLIC_API_URL;
 
 interface Listing {
   _id: string;
+  slug?: string;
   title: string;
   category?: string;
   location?: string;
@@ -90,6 +91,11 @@ export default async function ListingDetailPage({
 
   if (!listing) notFound();
 
+  // Legacy links use the Mongo id (or a non-canonical slug): 308 to the title slug.
+  if (listing.slug && id !== listing.slug) {
+    permanentRedirect(`/listings/${listing.slug}`);
+  }
+
   const price =
     listing.price && !listing.price.startsWith('$')
       ? `$${listing.price}`
@@ -97,7 +103,8 @@ export default async function ListingDetailPage({
   const isPinnedAcquisitionListing =
     listing._id === PINNED_ACQUISITION_LISTING_ID;
 
-  const listingUrl = `${SITE_URL}/listings/${listing._id}`;
+  const listingSlug = listing.slug || listing._id;
+  const listingUrl = `${SITE_URL}/listings/${listingSlug}`;
   const structuredData = [
     {
       '@context': 'https://schema.org',
@@ -137,6 +144,7 @@ export default async function ListingDetailPage({
         <ListingBanner
           title={listing.title}
           listingId={listing._id}
+          listingSlug={listingSlug}
           price={price}
           location={listing.location}
           image={listing.image}
@@ -174,6 +182,7 @@ export default async function ListingDetailPage({
       <ListingBanner
         title={listing.title}
         listingId={listing._id}
+        listingSlug={listingSlug}
         price={price}
         location={listing.suburb || listing.location}
         category={listing.category}
@@ -181,7 +190,7 @@ export default async function ListingDetailPage({
         image={listing.image}
         saleStatus={listing.saleStatus}
       >
-        <ListingActions listingId={listing._id} listingTitle={listing.title} />
+        <ListingActions listingId={listing._id} listingSlug={listingSlug} listingTitle={listing.title} />
       </ListingBanner>
 
       <ListingOverview
