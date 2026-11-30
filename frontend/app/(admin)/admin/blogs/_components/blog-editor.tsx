@@ -17,12 +17,14 @@ import {
   Link as LinkIcon,
   Unlink,
   ImagePlus,
+  Captions,
   Undo2,
   Redo2,
   Loader2,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { uploadBlogImage, blogErrorMessage, clampHeadings } from '@/lib/blogs';
+import { linkAttributesFor, normalizeInternalLinks } from '@/lib/blog-links';
 
 /**
  * Heading levels the toolbar offers. The article title is the page's h1, so the
@@ -30,7 +32,10 @@ import { uploadBlogImage, blogErrorMessage, clampHeadings } from '@/lib/blogs';
  * paste, since TipTap would otherwise drop it to a plain paragraph.
  */
 const HEADING_LEVELS = [2, 3, 4] as const;
-const toEditorHeadings = (html: string) => clampHeadings(html, HEADING_LEVELS[0], HEADING_LEVELS[HEADING_LEVELS.length - 1]);
+// Also strips TipTap's old default `nofollow`/new-tab from internal links, so
+// opening and re-saving an article cleans it, and pasted HTML arrives clean.
+const toEditorHeadings = (html: string) =>
+  normalizeInternalLinks(clampHeadings(html, HEADING_LEVELS[0], HEADING_LEVELS[HEADING_LEVELS.length - 1]));
 import { cn } from '@/lib/utils';
 
 /**
@@ -84,7 +89,9 @@ export function BlogEditor({
     extensions: [
       StarterKit.configure({
         heading: { levels: [...HEADING_LEVELS] },
-        link: { openOnClick: false, autolink: true },
+        // No blanket target/rel: TipTap's default adds `nofollow` + new tab to
+        // every link, including our own pages. handleSetLink picks per link.
+        link: { openOnClick: false, autolink: true, HTMLAttributes: { target: null, rel: null } },
       }),
       Underline,
       BlogImage,
@@ -138,7 +145,7 @@ export function BlogEditor({
       .chain()
       .focus()
       .extendMarkRange('link')
-      .setLink({ href: href.trim() })
+      .setLink({ href: href.trim(), ...linkAttributesFor(href) })
       .run();
   };
 
@@ -148,13 +155,24 @@ export function BlogEditor({
     setUploading(true);
     try {
       const url = await uploadBlogImage(file);
-      editor.chain().focus().insertContent({ type: 'image', attrs: { src: url } }).run();
+      // Alt text describes the image for screen readers and Google Images;
+      // SEO audits flag every image without it.
+      const alt = window.prompt('Describe this image (alt text), e.g. "Table of EBITDA multiples by industry"', '')?.trim() || null;
+      editor.chain().focus().insertContent({ type: 'image', attrs: { src: url, alt } }).run();
+      if (!alt) toast.warning('Image added without alt text. Select it and use the alt text button to add one.');
     } catch (error) {
       toast.error(blogErrorMessage(error, 'Failed to upload image'));
     } finally {
       setUploading(false);
       if (imageInputRef.current) imageInputRef.current.value = '';
     }
+  };
+
+  const handleSetImageAlt = () => {
+    const current = (editor.getAttributes('image').alt as string | null) ?? '';
+    const alt = window.prompt('Image alt text (describe what the image shows)', current);
+    if (alt === null) return;
+    editor.chain().focus().updateAttributes('image', { alt: alt.trim() || null }).run();
   };
 
   const marks = [
@@ -234,6 +252,14 @@ export function BlogEditor({
           ) : (
             <ImagePlus className='h-4 w-4' />
           )}
+        </ToolbarButton>
+        <ToolbarButton
+          title='Image alt text'
+          active={false}
+          disabled={!editor.isActive('image')}
+          onClick={handleSetImageAlt}
+        >
+          <Captions className='h-4 w-4' />
         </ToolbarButton>
 
         <ToolbarDivider />

@@ -20,7 +20,7 @@ const recordImView = require('../utils/recordImView');
 const generateReferenceId = require('../utils/generateReferenceId');
 const { generateListingSlug, ensureSlugs, OBJECT_ID_RE } = require('../utils/listingSlug');
 
-// Allowed "For Sale" / "Under Offer" tag values (see models/Listing.js).
+// Allowed "For Sale" / "Under Offer" / "Coming Soon" tag values (see models/Listing.js).
 const SALE_STATUSES = Listing.schema.path('saleStatus').enumValues;
 
 const upload = multer({
@@ -216,7 +216,7 @@ router.put('/:id', auth, upload.single('image'), multerErrorHandler, async (req,
     res.status(400).json({ error: err.message, details: err });
   }
 });
-// PATCH /:id/sale-status — change only the "For Sale" / "Under Offer" tag
+// PATCH /:id/sale-status — change only the sale status tag
 // (used by the status picker in the admin listings table).
 router.patch('/:id/sale-status', auth, async (req, res) => {
   try {
@@ -338,9 +338,9 @@ router.delete('/:id/documents/:docId', auth, async (req, res) => {
   }
 });
 
-router.get('/:id/im', async (req, res) => {
-  try {
-    const { token } = req.query;
+// Resolves an IM share token into access flags (admin preview, enquiry,
+// manual revocation, 30-day auto-expiry).
+async function resolveImAccess(token) {
     let isAuthorized = false;
     let isAdmin = false;
     let viewerEnquiry = null;
@@ -375,6 +375,14 @@ router.get('/:id/im', async (req, res) => {
         console.error('IM viewer token error:', err.message);
       }
     }
+
+    return { isAuthorized, isAdmin, viewerEnquiry, isRevoked };
+}
+
+router.get('/:id/im', async (req, res) => {
+  try {
+    const { token } = req.query;
+    const { isAuthorized, isAdmin, viewerEnquiry, isRevoked } = await resolveImAccess(token);
 
     // If this listing serves a web IM template (instead of PDFs), hand off to
     // the email-gated template viewer. The view is recorded when the recipient

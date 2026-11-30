@@ -16,6 +16,7 @@ import { BuyerChecks } from './_components/buyer-checks';
 import { IndustryFaqs } from './_components/faqs';
 import { IndustryNextSteps } from './_components/next-steps';
 import { IndustryRelatedGuides } from './_components/related-guides';
+import { INDUSTRY_CASE_STUDIES } from '@/lib/data/industry-case-studies';
 import {
   CONTENT_UPDATED,
   indexableIndustryPages,
@@ -23,6 +24,8 @@ import {
   publishedIndustryPages,
 } from '@/lib/data/industry-benchmarks';
 import { indexableGuides } from '@/lib/data/guides';
+import { CityLinks } from '@/components/landing/location-page/sections';
+import { aOrAn, industryLabel, industryStateLinks } from '@/lib/data/industry-states';
 
 type IndustryPageProps = {
   params: Promise<{ industry: string }>;
@@ -59,6 +62,8 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
     (other) => other.page.slug !== page.slug,
   );
   const guides = indexableGuides();
+  const label = industryLabel(page.h1);
+  const stateLinks = industryStateLinks(page.slug, label);
 
   const crumbs = [
     { name: 'Home', path: '' },
@@ -112,6 +117,16 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
 
       <IndustryFaqs items={page.faqs} />
 
+      {stateLinks.length > 0 && (
+        <CityLinks
+          id='by-state'
+          tone='white'
+          heading={`Selling ${aOrAn(label)} ${label.toLowerCase()} by state`}
+          intro='Local market notes and the lease, licensing and transfer rules for each state.'
+          cities={stateLinks}
+        />
+      )}
+
       <IndustryNextSteps />
 
       <IndustryRelatedGuides
@@ -121,6 +136,7 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
           multiple: multiple.trim(),
         }))}
         guides={guides}
+        caseStudies={INDUSTRY_CASE_STUDIES[page.slug]}
       />
     </div>
   );
