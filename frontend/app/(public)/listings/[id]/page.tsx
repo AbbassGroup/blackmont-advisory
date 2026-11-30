@@ -115,7 +115,9 @@ export default async function ListingDetailPage({
       ? 'https://schema.org/SoldOut'
       : listing.saleStatus === 'under-offer'
         ? 'https://schema.org/LimitedAvailability'
-        : 'https://schema.org/InStock';
+        : listing.saleStatus === 'coming-soon'
+          ? 'https://schema.org/PreOrder'
+          : 'https://schema.org/InStock';
 
   const primaryEntity = isPinnedAcquisitionListing
     ? {

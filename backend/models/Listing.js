@@ -43,7 +43,7 @@ const listingSchema = new mongoose.Schema({
   // Public sale tag. Values must match frontend/lib/listing-status.ts.
   saleStatus: {
     type: String,
-    enum: ['for-sale', 'under-offer'],
+    enum: ['for-sale', 'under-offer', 'coming-soon'],
     default: 'for-sale',
   },
   featured: { type: Boolean, default: false },

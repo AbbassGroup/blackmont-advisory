@@ -17,7 +17,7 @@ type ListingBannerProps = {
   price?: string;
   location?: string;
   category?: string;
-  /** "For Sale" / "Under Offer" tag; omitted on the pinned acquisition page. */
+  /** "For Sale" / "Under Offer" / "Coming Soon" tag; omitted on the pinned acquisition page. */
   saleStatus?: string;
   acquisitionAccess?: boolean;
   children?: ReactNode;
@@ -36,7 +36,7 @@ export function ListingBanner({
   children,
 }: ListingBannerProps) {
   const showStatus = !acquisitionAccess;
-  const underOffer = toListingStatus(saleStatus) === 'under-offer';
+  const status = toListingStatus(saleStatus);
   return (
     <section aria-labelledby='listing-title' className='relative isolate overflow-hidden border-b border-advisory-rule bg-canvas'>
       <LandingContainer className={cn(
@@ -61,7 +61,9 @@ export function ListingBanner({
               <span
                 className={cn(
                   'inline-flex items-center border px-3 py-1 text-xs leading-[1.6] font-semibold tracking-[0.08em] uppercase',
-                  underOffer ? 'border-gilt bg-gilt text-midnight' : 'border-midnight bg-midnight text-white',
+                  status === 'under-offer' && 'border-gilt bg-gilt text-midnight',
+                  status === 'coming-soon' && 'border-midnight bg-white text-midnight',
+                  status === 'for-sale' && 'border-midnight bg-midnight text-white',
                 )}
               >
                 {listingStatusLabel(saleStatus)}
