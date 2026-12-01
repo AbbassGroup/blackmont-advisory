@@ -15,7 +15,7 @@ import {
 } from '@/lib/blogs';
 import { authorPath } from '@/lib/authors';
 import { faqJsonLd } from '@/lib/seo';
-import { normalizeInternalLinks } from '@/lib/blog-links';
+import { normalizeArticleLinks } from '@/lib/blog-links';
 import { JsonLd } from '@/components/seo/json-ld';
 import { BlogFaqs, BlogKeyTakeaways } from '../_components/blog-answers';
 import { BlogAuthorBox } from '../_components/blog-author-box';
@@ -297,10 +297,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
               {/* Article body, authored in the admin editor. Any h1 in it is
                   demoted so the title above stays the page's only h1, and
-                  internal links lose any stored nofollow/new-tab attributes. */}
+                  links get new-tab and rel attributes (lib/blog-links.ts). */}
               <div
                 className={ARTICLE_CLASS}
-                dangerouslySetInnerHTML={{ __html: normalizeInternalLinks(clampHeadings(blog.content)) }}
+                dangerouslySetInnerHTML={{ __html: normalizeArticleLinks(clampHeadings(blog.content)) }}
               />
 
               {/* Closing CTA. Renders nothing for articles without one. */}

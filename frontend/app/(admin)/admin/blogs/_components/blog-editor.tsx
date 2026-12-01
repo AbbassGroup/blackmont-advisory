@@ -24,7 +24,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { uploadBlogImage, blogErrorMessage, clampHeadings } from '@/lib/blogs';
-import { linkAttributesFor, normalizeInternalLinks } from '@/lib/blog-links';
+import { linkAttributesFor, normalizeArticleLinks } from '@/lib/blog-links';
 
 /**
  * Heading levels the toolbar offers. The article title is the page's h1, so the
@@ -35,7 +35,7 @@ const HEADING_LEVELS = [2, 3, 4] as const;
 // Also strips TipTap's old default `nofollow`/new-tab from internal links, so
 // opening and re-saving an article cleans it, and pasted HTML arrives clean.
 const toEditorHeadings = (html: string) =>
-  normalizeInternalLinks(clampHeadings(html, HEADING_LEVELS[0], HEADING_LEVELS[HEADING_LEVELS.length - 1]));
+  normalizeArticleLinks(clampHeadings(html, HEADING_LEVELS[0], HEADING_LEVELS[HEADING_LEVELS.length - 1]));
 import { cn } from '@/lib/utils';
 
 /**
