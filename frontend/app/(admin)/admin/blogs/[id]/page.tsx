@@ -34,7 +34,8 @@ export default function BlogFormPage() {
         setLoaded({
           id: idParam,
           data: { id: blog._id, title: blog.title ?? '', content: blog.content ?? '', imageUrl: blog.image ?? '', imageAlt: blog.imageAlt ?? '', url: blog.url ?? '', resourceType: blog.resourceType ?? 'blog', category: blog.category ?? '', metaDescription: blog.metaDescription ?? '',
-            seoTitle: blog.seoTitle ?? '', focusKeyword: blog.focusKeyword ?? '', keywords: blog.keywords ?? [], keyTakeaways: blog.keyTakeaways ?? [], faqs: blog.faqs ?? [], author: blogAuthorId(blog) },
+            seoTitle: blog.seoTitle ?? '', focusKeyword: blog.focusKeyword ?? '', keywords: blog.keywords ?? [], keyTakeaways: blog.keyTakeaways ?? [], faqs: blog.faqs ?? [], author: blogAuthorId(blog),
+            primaryCta: blog.primaryCta ?? null, secondaryCta: blog.secondaryCta ?? null },
         });
       })
       .catch((cause) => { if (active) setError({ id: idParam, message: blogErrorMessage(cause, 'Failed to load blog.') }); });

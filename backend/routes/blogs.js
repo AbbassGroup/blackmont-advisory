@@ -5,6 +5,7 @@ const fs = require('fs');
 const crypto = require('crypto');
 const Blog = require('../models/Blog');
 const authMiddleware = require('../middleware/auth.middleware');
+const { ARTICLE_CTA_FORM_TYPES } = require('../utils/articleCtaForms');
 
 const router = express.Router();
 
@@ -126,6 +127,78 @@ function readSeoFields(body) {
   }
 
   return fields;
+}
+
+// ─── Calls to action ──────────────────────────────────────────────────────────
+const MAX_CTA_LABEL = 80;
+const MAX_CTA_HEADING = 120;
+const MAX_CTA_TEXT = 400;
+
+// Like parseJsonArray, for the CTA objects. Anything unparseable or empty is null.
+function parseJsonObject(value) {
+  if (value && typeof value === 'object' && !Array.isArray(value)) return value;
+  if (typeof value !== 'string' || !value.trim()) return null;
+  try {
+    const parsed = JSON.parse(value);
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+// A site path ("/selling-a-business") or an absolute http(s) URL. No
+// javascript:, protocol-relative or other schemes — this lands in an href.
+function isSafeCtaUrl(url) {
+  if (/^\/(?!\/)/.test(url)) return true;
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * The CTA fields present in a request body. Like readSeoFields, only keys the
+ * client sent are returned (absent means unchanged on PUT); a sent-but-empty
+ * value clears the CTA to null. Returns `{ error }` for invalid input.
+ */
+function readCtaFields(body) {
+  const fields = {};
+
+  if (body.primaryCta !== undefined) {
+    const cta = parseJsonObject(body.primaryCta);
+    const formType = cleanText(cta?.formType);
+    if (!formType) {
+      fields.primaryCta = null;
+    } else if (!ARTICLE_CTA_FORM_TYPES.includes(formType)) {
+      return { error: 'Invalid primary CTA form type' };
+    } else {
+      fields.primaryCta = {
+        formType,
+        label: cleanText(cta.label).slice(0, MAX_CTA_LABEL),
+        heading: cleanText(cta.heading).slice(0, MAX_CTA_HEADING),
+        text: cleanText(cta.text).slice(0, MAX_CTA_TEXT),
+      };
+    }
+  }
+
+  if (body.secondaryCta !== undefined) {
+    const cta = parseJsonObject(body.secondaryCta);
+    const url = cleanText(cta?.url);
+    const label = cleanText(cta?.label).slice(0, MAX_CTA_LABEL);
+    if (!url) {
+      fields.secondaryCta = null;
+    } else if (!isSafeCtaUrl(url)) {
+      return { error: 'Secondary CTA URL must be a site path (/…) or an http(s) URL' };
+    } else if (!label) {
+      return { error: 'Secondary CTA needs link text' };
+    } else {
+      fields.secondaryCta = { label, url };
+    }
+  }
+
+  return { fields };
 }
 
 /**
@@ -344,6 +417,8 @@ async function createBlog(req, res) {
     if (author === false) return fail(res, 400, 'Invalid author');
     const resourceType = readResourceType(req.body);
     if (resourceType === false) return fail(res, 400, 'Invalid resource type');
+    const cta = readCtaFields(req.body);
+    if (cta.error) return fail(res, 400, cta.error);
 
     const blog = await Blog.create({
       author: author ?? null,
@@ -355,6 +430,7 @@ async function createBlog(req, res) {
       metaDescription: metaDescription || '',
       imageAlt: imageAlt || '',
       ...readSeoFields(req.body),
+      ...cta.fields,
       image: req.file ? `${publicBase(req)}/uploads/blogs/${req.file.filename}` : null,
     });
 
@@ -406,6 +482,10 @@ router.put('/:id', upload.single('image'), multerErrorHandler, async (req, res) 
     if (metaDescription !== undefined) blog.metaDescription = metaDescription;
     if (imageAlt !== undefined) blog.imageAlt = imageAlt;
     Object.assign(blog, readSeoFields(req.body));
+
+    const cta = readCtaFields(req.body);
+    if (cta.error) return fail(res, 400, cta.error);
+    Object.assign(blog, cta.fields);
 
     const resourceType = readResourceType(req.body);
     if (resourceType === false) return fail(res, 400, 'Invalid resource type');

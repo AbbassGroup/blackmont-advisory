@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const { ARTICLE_CTA_FORM_TYPES } = require('../utils/articleCtaForms');
 
 /**
  * A resources/blog article.
@@ -59,6 +60,35 @@ const blogSchema = new mongoose.Schema(
         ),
       ],
       default: [],
+    },
+
+    // ── Calls to action — both optional ─────────────────────────────────────
+    // Articles saved before these existed have no value (null) and show no CTA.
+    // Primary: a button that opens an enquiry form in a modal. `formType` picks
+    // which form (see ARTICLE_CTA_FORM_TYPES); the rest is display copy, and
+    // blank copy falls back to the form type's defaults on the frontend.
+    primaryCta: {
+      type: new mongoose.Schema(
+        {
+          formType: { type: String, enum: ARTICLE_CTA_FORM_TYPES, required: true },
+          label: { type: String, trim: true, default: '' },
+          heading: { type: String, trim: true, default: '' },
+          text: { type: String, trim: true, default: '' },
+        },
+        { _id: false }
+      ),
+      default: null,
+    },
+    // Secondary: a plain link to a service page (relative path or https URL).
+    secondaryCta: {
+      type: new mongoose.Schema(
+        {
+          label: { type: String, trim: true, required: true },
+          url: { type: String, trim: true, required: true },
+        },
+        { _id: false }
+      ),
+      default: null,
     },
   },
   { timestamps: true }

@@ -19,6 +19,7 @@ import { normalizeInternalLinks } from '@/lib/blog-links';
 import { JsonLd } from '@/components/seo/json-ld';
 import { BlogFaqs, BlogKeyTakeaways } from '../_components/blog-answers';
 import { BlogAuthorBox } from '../_components/blog-author-box';
+import { ArticleCta } from '../_components/article-cta';
 import { landingFontVariables } from '@/components/landing/fonts';
 
 const SITE_URL = 'https://blackmontadvisory.com';
@@ -301,6 +302,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 className={ARTICLE_CLASS}
                 dangerouslySetInnerHTML={{ __html: normalizeInternalLinks(clampHeadings(blog.content)) }}
               />
+
+              {/* Closing CTA. Renders nothing for articles without one. */}
+              <ArticleCta primary={blog.primaryCta} secondary={blog.secondaryCta}
+                articleTitle={blog.title} articleUrl={`${SITE_URL}/resources/${blog.url}`} />
 
               {faqs.length > 0 && <BlogFaqs items={faqs} />}
 
