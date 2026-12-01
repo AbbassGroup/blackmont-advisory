@@ -16,6 +16,7 @@ import {
 import { authorPath } from '@/lib/authors';
 import { faqJsonLd } from '@/lib/seo';
 import { normalizeArticleLinks } from '@/lib/blog-links';
+import { faqAnswerToHtml } from '@/lib/faq-links';
 import { JsonLd } from '@/components/seo/json-ld';
 import { BlogFaqs, BlogKeyTakeaways } from '../_components/blog-answers';
 import { BlogAuthorBox } from '../_components/blog-author-box';
@@ -219,7 +220,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     // Only when the FAQ is actually rendered below — structured data must
     // match visible content.
     ...(faqs.length
-      ? [faqJsonLd(faqs.map(({ question, answer }) => ({ q: question, a: answer })))]
+      ? [faqJsonLd(faqs.map(({ question, answer }) => ({ q: question, a: faqAnswerToHtml(answer, SITE_URL) })))]
       : []),
   ];
 

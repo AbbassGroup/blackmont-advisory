@@ -91,7 +91,18 @@ export function BlogEditor({
         heading: { levels: [...HEADING_LEVELS] },
         // No blanket target/rel: TipTap's default adds `nofollow` + new tab to
         // every link, including our own pages. handleSetLink picks per link.
-        link: { openOnClick: false, autolink: true, HTMLAttributes: { target: null, rel: null } },
+        //
+        // No autolink: it turned any domain-like text ("abc.com.au", "business.gov.au",
+        // even ".com.au" in a heading) into a link as you type. Paste rules ignore
+        // `autolink`, so `shouldAutoLink` also limits pasted text to explicit
+        // http(s):// URLs — bare domains stay plain text. Links otherwise come only
+        // from the link button or real <a> tags in pasted HTML.
+        link: {
+          openOnClick: false,
+          autolink: false,
+          shouldAutoLink: (url: string) => /^https?:\/\//i.test(url),
+          HTMLAttributes: { target: null, rel: null },
+        },
       }),
       Underline,
       BlogImage,
