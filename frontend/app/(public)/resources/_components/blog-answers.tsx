@@ -1,5 +1,6 @@
 import { Minus, Plus } from 'lucide-react';
 import type { BlogFaq } from '@/lib/blogs';
+import { parseFaqAnswer } from '@/lib/faq-links';
 
 /**
  * The article's answer-first summary. Sits above the body so readers — and the
@@ -37,7 +38,16 @@ export function BlogFaqs({ items }: { items: BlogFaq[] }) {
               <Plus aria-hidden='true' className='mt-1 size-5 shrink-0 text-gilt group-open:hidden' />
               <Minus aria-hidden='true' className='mt-1 hidden size-5 shrink-0 text-gilt group-open:block' />
             </summary>
-            <p className='m-0 max-w-[75ch] pr-8 pb-6 leading-[1.85] whitespace-pre-line text-ink'>{answer}</p>
+            <p className='m-0 max-w-[75ch] pr-8 pb-6 leading-[1.85] whitespace-pre-line text-ink'>
+              {parseFaqAnswer(answer).map((part, i) =>
+                part.type === 'text' ? part.text : (
+                  <a key={i} href={part.href} target={part.target ?? undefined} rel={part.rel ?? undefined}
+                    className='text-midnight underline decoration-gilt underline-offset-4 transition-colors hover:text-gilt focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-gilt motion-reduce:transition-none'>
+                    {part.text}
+                  </a>
+                ),
+              )}
+            </p>
           </details>
         ))}
       </div>

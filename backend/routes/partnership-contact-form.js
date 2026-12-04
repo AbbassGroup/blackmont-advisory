@@ -1,6 +1,7 @@
 const express = require('express');
 const { formatFrom } = require('../utils/emailFrom');
 const { sendMail } = require('../utils/mailer');
+const { ARTICLE_CTA_FORMS } = require('../utils/articleCtaForms');
 const router = express.Router();
 
 // POST route for contact form submission
@@ -277,6 +278,27 @@ router.post('/acquisition-interest', enquiryEmailHandler({
     ['Comments', b.comments],
   ],
 }));
+
+// POST /article-cta — the primary CTA on a blog / guide / case study
+// (frontend/app/(public)/resources/_components/article-cta-modal.tsx). The
+// article picks which form opens; `formType` selects the matching email title
+// and fields, and unknown types fall back to the general enquiry.
+router.post('/article-cta', (req, res) => {
+  const form = ARTICLE_CTA_FORMS[req.body?.formType] || ARTICLE_CTA_FORMS.general;
+  return enquiryEmailHandler({
+    title: form.title,
+    contact: (b) => ({ name: b.name, phone: b.phone, email: b.email }),
+    rows: (b) => [
+      ['Name', b.name],
+      ['Phone Number', b.phone],
+      ['Email', b.email],
+      ...form.fields.map(([key, label]) => [label, b[key]]),
+      ['Comments', b.comments],
+      ['Article', b.articleTitle],
+      ['Article URL', b.articleUrl],
+    ],
+  })(req, res);
+});
 
 router.post('/partnership', async (req, res) => {
   try {

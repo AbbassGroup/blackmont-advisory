@@ -1,5 +1,6 @@
 import { apiClient } from '@/lib/api';
 import type { Author } from '@/lib/authors';
+import type { ArticlePrimaryCta, ArticleSecondaryCta } from '@/lib/article-cta';
 
 /**
  * Client for the blogs API (`backend/routes/blogs.js`).
@@ -51,6 +52,10 @@ export type Blog = {
   keywords?: string[];
   keyTakeaways?: string[];
   faqs?: BlogFaq[];
+  /** Enquiry-form CTA. Null/absent on older articles — then no CTA renders. */
+  primaryCta?: ArticlePrimaryCta | null;
+  /** Link CTA to a service page. Null/absent on older articles. */
+  secondaryCta?: ArticleSecondaryCta | null;
   /**
    * The full author on single-article reads (the API populates it); just the
    * id in lists. Null credits the firm. Use `blogAuthor()` / `blogAuthorId()`.

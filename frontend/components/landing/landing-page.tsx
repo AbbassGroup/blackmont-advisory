@@ -18,9 +18,9 @@ export function LandingPage() {
       <LandingScrollMotion>
         <DualPath />
         <Selling />
-        <Transactions />
         <About />
         <Buying />
+        <Transactions />
         <Network />
         <Contact />
       </LandingScrollMotion>

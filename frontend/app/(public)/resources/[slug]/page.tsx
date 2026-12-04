@@ -15,10 +15,12 @@ import {
 } from '@/lib/blogs';
 import { authorPath } from '@/lib/authors';
 import { faqJsonLd } from '@/lib/seo';
-import { normalizeInternalLinks } from '@/lib/blog-links';
+import { normalizeArticleLinks } from '@/lib/blog-links';
+import { faqAnswerToHtml } from '@/lib/faq-links';
 import { JsonLd } from '@/components/seo/json-ld';
 import { BlogFaqs, BlogKeyTakeaways } from '../_components/blog-answers';
 import { BlogAuthorBox } from '../_components/blog-author-box';
+import { ArticleCta } from '../_components/article-cta';
 import { landingFontVariables } from '@/components/landing/fonts';
 
 const SITE_URL = 'https://blackmontadvisory.com';
@@ -218,7 +220,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     // Only when the FAQ is actually rendered below — structured data must
     // match visible content.
     ...(faqs.length
-      ? [faqJsonLd(faqs.map(({ question, answer }) => ({ q: question, a: answer })))]
+      ? [faqJsonLd(faqs.map(({ question, answer }) => ({ q: question, a: faqAnswerToHtml(answer, SITE_URL) })))]
       : []),
   ];
 
@@ -296,11 +298,15 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
               {/* Article body, authored in the admin editor. Any h1 in it is
                   demoted so the title above stays the page's only h1, and
-                  internal links lose any stored nofollow/new-tab attributes. */}
+                  links get new-tab and rel attributes (lib/blog-links.ts). */}
               <div
                 className={ARTICLE_CLASS}
-                dangerouslySetInnerHTML={{ __html: normalizeInternalLinks(clampHeadings(blog.content)) }}
+                dangerouslySetInnerHTML={{ __html: normalizeArticleLinks(clampHeadings(blog.content)) }}
               />
+
+              {/* Closing CTA. Renders nothing for articles without one. */}
+              <ArticleCta primary={blog.primaryCta} secondary={blog.secondaryCta}
+                articleTitle={blog.title} articleUrl={`${SITE_URL}/resources/${blog.url}`} />
 
               {faqs.length > 0 && <BlogFaqs items={faqs} />}
 

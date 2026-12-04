@@ -31,6 +31,8 @@ import BlogSearchPreview from './blog-search-preview';
 import BlogTakeawaysField from './blog-takeaways-field';
 import BlogFaqField from './blog-faq-field';
 import BlogAuthorField from './blog-author-field';
+import BlogCtaField from './blog-cta-field';
+import { isSafeCtaUrl, type ArticlePrimaryCta, type ArticleSecondaryCta } from '@/lib/article-cta';
 import { BlogEditor } from './blog-editor';
 import { ImageField } from './image-field';
 import { HEADING_CLASS, HINT_CLASS, INPUT_CLASS, LABEL_CLASS, SECTION_CLASS, TEXTAREA_CLASS } from './form-styles';
@@ -54,6 +56,8 @@ export interface BlogInitialData {
   faqs?: BlogFaq[];
   /** Author id, or '' for none. */
   author?: string;
+  primaryCta?: ArticlePrimaryCta | null;
+  secondaryCta?: ArticleSecondaryCta | null;
 }
 
 interface BlogFormProps {
@@ -96,6 +100,8 @@ export default function BlogForm({
   const [keyTakeaways, setKeyTakeaways] = useState<string[]>([]);
   const [faqs, setFaqs] = useState<BlogFaq[]>([]);
   const [author, setAuthor] = useState('');
+  const [primaryCta, setPrimaryCta] = useState<ArticlePrimaryCta | null>(null);
+  const [secondaryCta, setSecondaryCta] = useState<ArticleSecondaryCta>({ label: '', url: '' });
 
   const [isSlugManuallyEdited, setIsSlugManuallyEdited] = useState(false);
   const [isSlugAvailable, setIsSlugAvailable] = useState(true);
@@ -121,6 +127,8 @@ export default function BlogForm({
     setKeyTakeaways(initialData?.keyTakeaways ?? []);
     setFaqs(initialData?.faqs ?? []);
     setAuthor(initialData?.author ?? '');
+    setPrimaryCta(initialData?.primaryCta ?? null);
+    setSecondaryCta(initialData?.secondaryCta ?? { label: '', url: '' });
     setImage(null);
     setRemoveImage(false);
     setIsSlugManuallyEdited(false);
@@ -202,6 +210,15 @@ export default function BlogForm({
       toast.error('Content is required');
       return;
     }
+    const secondaryUrl = secondaryCta.url.trim();
+    if (secondaryUrl && !isSafeCtaUrl(secondaryUrl)) {
+      toast.error('Secondary CTA URL must start with / or http(s)://');
+      return;
+    }
+    if (secondaryUrl && !secondaryCta.label.trim()) {
+      toast.error('Secondary CTA needs link text');
+      return;
+    }
 
     const formData = new FormData();
     formData.append('title', trimmedTitle);
@@ -222,6 +239,17 @@ export default function BlogForm({
       faqs.map((faq) => ({ question: faq.question.trim(), answer: faq.answer.trim() }))
         .filter((faq) => faq.question && faq.answer),
     ));
+
+    // Empty string clears a CTA; the API stores null and the site shows nothing.
+    formData.append('primaryCta', primaryCta ? JSON.stringify({
+      formType: primaryCta.formType,
+      label: primaryCta.label?.trim() ?? '',
+      heading: primaryCta.heading?.trim() ?? '',
+      text: primaryCta.text?.trim() ?? '',
+    }) : '');
+    formData.append('secondaryCta', secondaryUrl
+      ? JSON.stringify({ label: secondaryCta.label.trim(), url: secondaryUrl })
+      : '');
 
     if (image) {
       formData.append('image', image);
@@ -327,6 +355,15 @@ export default function BlogForm({
             </div>
             <BlogTakeawaysField value={keyTakeaways} onChange={setKeyTakeaways} disabled={saving} />
             <BlogFaqField value={faqs} onChange={setFaqs} disabled={saving} />
+          </section>
+
+          <section aria-labelledby='blog-cta-title' className={SECTION_CLASS}>
+            <div className='flex flex-col gap-2'>
+              <h2 id='blog-cta-title' className={HEADING_CLASS}>Call to action</h2>
+              <p className='m-0 text-sm leading-[1.75] text-ink'>Shown after the article body. Both optional: leave as None and no CTA appears. One primary and one secondary at most.</p>
+            </div>
+            <BlogCtaField primary={primaryCta} onPrimaryChange={setPrimaryCta} secondary={secondaryCta}
+              onSecondaryChange={setSecondaryCta} disabled={saving} />
           </section>
         </div>
 
