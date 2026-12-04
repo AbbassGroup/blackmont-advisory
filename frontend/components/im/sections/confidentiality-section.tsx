@@ -8,6 +8,7 @@ const IM_BODY = [
   'You bear sole responsibility for verifying all information related to the business. We strongly recommend that you conduct your own due diligence and you do so with the assistance of independent legal, financial, and accounting professionals before entering into any agreement.',
   "You are not permitted to make direct contact with the Vendor, the Vendor's employees, or the Vendor's suppliers. All communications with the Vendor or requests for information from the Vendor, as well as arrangement of inspections must be conducted through Blackmont Advisory.",
   'This memorandum is confidential and issued pursuant to the Confidentiality Agreement. In the event you cease to have an interest in the proposed acquisition, you are required to promptly destroy or return this memorandum and any related materials about the business.',
+  'You must not download, copy, reproduce, extract, screenshot, distribute or otherwise retain any information or materials contained in the data room without prior written authorisation from Blackmont Advisory.',
   'To the extent permitted by law, Blackmont Advisory and its representatives expressly disclaim all liability, whether direct or indirect, arising from or purporting to arise from reliance on the contents of this report or any subsequent files or documents.',
 ];
 

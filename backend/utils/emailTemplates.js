@@ -240,7 +240,164 @@ Please prepare and send the agreement to the customer.
   };
 };
 
-const viewImTemplate = (title, docsJson) => {
+// Content shield for the PDF IM viewer — mirrors frontend/lib/content-shield.ts
+// (keep the two in step). Browsers cannot block OS screen capture, so the
+// document is hidden whenever the window loses focus or a screenshot shortcut
+// is being pressed, and suspicious actions are reported to the broker's log.
+const imShieldStyles = `
+    html[data-im-shield] body > *:not(#im-shield) { visibility: hidden !important; }
+    #im-shield { display: none; position: fixed; inset: 0; z-index: 2147483647; pointer-events: auto; background: #0f1623; color: #fff; align-items: center; justify-content: center; padding: 24px; font-family: Arial, sans-serif; text-align: center; }
+    html[data-im-shield] #im-shield { display: flex; }
+    #im-shield .im-shield-box { max-width: 440px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    #im-shield h2 { font-size: 23px; line-height: 1.4; margin: 0; }
+    #im-shield p { font-size: 15px; line-height: 1.75; margin: 0 0 8px; color: rgba(255,255,255,0.85); }
+    #im-shield button { min-height: 44px; padding: 10px 28px; background: #c9a84c; color: #0f1623; border: 1px solid #c9a84c; font-size: 15px; font-weight: bold; cursor: pointer; }
+    #im-shield button:hover { background: #fff; }
+    #im-shield button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }`;
+
+const imShieldMarkup = `
+  <div id="im-shield" role="dialog" aria-modal="true" aria-labelledby="im-shield-title" aria-describedby="im-shield-desc">
+    <div class="im-shield-box">
+      <h2 id="im-shield-title">Memorandum hidden</h2>
+      <p id="im-shield-desc">For confidentiality, this Information Memorandum is hidden while this window isn't in use. Screenshots and screen recordings are not permitted.</p>
+      <button type="button" id="im-shield-continue">Continue reading</button>
+    </div>
+  </div>`;
+
+const imShieldScript = (listingId) => `
+    (function () {
+      var ACTIVITY_URL = '/api/listings/' + ${JSON.stringify(String(listingId || ''))} + '/im-activity';
+      var TOKEN = new URLSearchParams(location.search).get('token') || '';
+      var ATTR = 'data-im-shield';
+      var root = document.documentElement;
+      var overlay = document.getElementById('im-shield');
+      var button = document.getElementById('im-shield-continue');
+      if (!overlay || !button) return;
+      var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+      var isWindows = /win/i.test(platform);
+      var locked = false, peeking = false, disposed = false, focusUnreliable = false;
+      var combo = false, comboKeySeen = false, comboAt = 0, lastFocus = null;
+      var lastSent = {}, THROTTLE = { left_page: 30000 };
+
+      function report(type) {
+        if (!TOKEN || !${JSON.stringify(Boolean(listingId))}) return;
+        var now = Date.now();
+        if (now - (lastSent[type] || 0) < (THROTTLE[type] || 3000)) return;
+        lastSent[type] = now;
+        try {
+          fetch(ACTIVITY_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: TOKEN, type: type, viewer: 'pdf' }), keepalive: true, credentials: 'same-origin' }).catch(function () {});
+        } catch (e) {}
+      }
+      function apply() {
+        if (disposed) return;
+        if (locked || peeking) root.setAttribute(ATTR, ''); else root.removeAttribute(ATTR);
+      }
+      function capturing() { return combo || Date.now() - comboAt < 1500; }
+      function lock(type) {
+        if (type) report(type);
+        if (disposed || locked) return;
+        locked = true; peeking = false; combo = false;
+        lastFocus = document.activeElement;
+        overlay.removeAttribute('aria-hidden');
+        apply();
+        try { button.focus({ preventScroll: true }); } catch (e) {}
+      }
+      function resume() {
+        if (disposed) return;
+        if (locked && !document.hasFocus()) focusUnreliable = true;
+        var wasLocked = locked;
+        locked = false; peeking = false; combo = false;
+        apply();
+        if (wasLocked && lastFocus && lastFocus !== document.body && lastFocus.tagName !== 'IFRAME' && document.contains(lastFocus) && lastFocus.focus) {
+          try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+        }
+        lastFocus = null;
+      }
+      function peek() { if (!locked && !peeking) { peeking = true; apply(); } }
+      function unpeek() { if (peeking && !locked) { peeking = false; apply(); } }
+      function isEditable(t) { return !!(t && t.closest && t.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]')); }
+      function isModifier(k) { return k === 'Meta' || k === 'OS' || k === 'Shift' || k === 'Control' || k === 'Alt' || k === 'AltGraph'; }
+      function clearClipboard() {
+        try { if (navigator.clipboard) navigator.clipboard.writeText('Screen capture is not permitted on this confidential document.').catch(function () {}); } catch (e) {}
+      }
+
+      function onKeyDown(e) {
+        if (disposed) return;
+        var k = e.key || '', c = e.code || '', mod = e.ctrlKey || e.metaKey, lower = k.toLowerCase();
+        if (k === 'PrintScreen' || c === 'PrintScreen') { e.preventDefault(); clearClipboard(); lock('screenshot_key'); return; }
+        if (e.metaKey && e.shiftKey && !combo) { combo = true; comboKeySeen = false; comboAt = Date.now(); peek(); }
+        else if (combo && !isModifier(k)) comboKeySeen = true;
+        if (isWindows && (k === 'Meta' || k === 'OS')) peek();
+        if (e.metaKey && e.shiftKey && (/^Digit[3-6]$/.test(c) || c === 'KeyS')) { e.preventDefault(); lock('screenshot_shortcut'); return; }
+        if (mod && !e.altKey && !e.shiftKey && (c === 'KeyP' || lower === 'p')) { e.preventDefault(); report('print_attempt'); return; }
+        if (mod && !e.altKey && (c === 'KeyS' || lower === 's')) { e.preventDefault(); report('save_attempt'); return; }
+        if (k === 'F12' || (e.ctrlKey && e.shiftKey && /^Key[IJC]$/.test(c)) || (e.metaKey && e.altKey && /^Key[IJCU]$/.test(c)) || (e.ctrlKey && !e.shiftKey && !e.altKey && (c === 'KeyU' || lower === 'u'))) { e.preventDefault(); report('devtools_attempt'); return; }
+        if (mod && !e.altKey && !e.shiftKey && (c === 'KeyC' || c === 'KeyX' || lower === 'c' || lower === 'x') && !isEditable(e.target)) report('copy_attempt');
+        if (locked && (k === 'Escape' || (e.target !== button && (k === 'Enter' || k === ' ')))) { e.preventDefault(); e.stopPropagation(); resume(); }
+      }
+      function onKeyUp(e) {
+        if (disposed) return;
+        var k = e.key || '';
+        if (k === 'PrintScreen' || e.code === 'PrintScreen') { clearClipboard(); lock('screenshot_key'); return; }
+        if (k !== 'Meta' && k !== 'OS' && k !== 'Shift') return;
+        if (combo && !(e.metaKey && e.shiftKey)) {
+          combo = false;
+          // Cmd+Shift+3/4/5 (macOS) and Win+Shift+S never reach the page: a
+          // Meta+Shift press released with no other key seen is a capture shortcut.
+          if (!comboKeySeen) { lock('screenshot_shortcut'); return; }
+        }
+        if (!(isWindows ? e.metaKey : e.metaKey && e.shiftKey)) unpeek();
+      }
+      function onPointerDown(e) { if (peeking && !e.metaKey) { combo = false; unpeek(); } }
+      function onBlur() {
+        setTimeout(function () {
+          if (disposed || locked) return;
+          var active = document.activeElement;
+          // Focus moved into an embed, not away from the page: take it back so
+          // key presses (screenshot chords) stay visible to this page.
+          if (active && active.tagName === 'IFRAME') { try { active.blur(); } catch (e) {} return; }
+          if (!focusUnreliable && document.hasFocus()) return;
+          lock(capturing() ? 'screenshot_shortcut' : 'left_page');
+        }, 0);
+      }
+      function onVisibility() { if (document.visibilityState === 'hidden') lock(capturing() ? 'screenshot_shortcut' : 'left_page'); }
+      function onPageHide() { lock(); }
+      function onCopy(e) { if (disposed || isEditable(e.target)) return; e.preventDefault(); report('copy_attempt'); }
+      function onContextMenu(e) { if (!disposed && !isEditable(e.target)) e.preventDefault(); }
+      function onDragStart(e) { if (!disposed && !isEditable(e.target)) e.preventDefault(); }
+      function onBeforePrint() { if (!disposed) report('print_attempt'); }
+
+      var poll = setInterval(function () {
+        if (disposed || locked || focusUnreliable) return;
+        var active = document.activeElement;
+        if (active && active.tagName === 'IFRAME' && !document.hasFocus()) lock(capturing() ? 'screenshot_shortcut' : 'left_page');
+      }, 400);
+
+      button.addEventListener('click', resume);
+      window.addEventListener('keydown', onKeyDown, true);
+      window.addEventListener('keyup', onKeyUp, true);
+      window.addEventListener('pointerdown', onPointerDown, true);
+      window.addEventListener('blur', onBlur);
+      window.addEventListener('pagehide', onPageHide);
+      window.addEventListener('beforeprint', onBeforePrint);
+      document.addEventListener('visibilitychange', onVisibility);
+      document.addEventListener('copy', onCopy, true);
+      document.addEventListener('cut', onCopy, true);
+      document.addEventListener('contextmenu', onContextMenu, true);
+      document.addEventListener('dragstart', onDragStart, true);
+
+      // Opened in a background tab or without focus: start hidden.
+      if (document.visibilityState === 'hidden' || !document.hasFocus()) lock();
+
+      // Called by the idle timeout before it replaces the page.
+      window.__imShieldDispose = function () {
+        disposed = true;
+        clearInterval(poll);
+        root.removeAttribute(ATTR);
+      };
+    })();`;
+
+const viewImTemplate = (title, docsJson, { listingId } = {}) => {
   return `<!DOCTYPE html>
 <html>
 <head>
@@ -357,6 +514,7 @@ const viewImTemplate = (title, docsJson) => {
     @keyframes spin { to { transform: rotate(360deg); } }
     
     @media print { body { display: none !important; } }
+${imShieldStyles}
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
@@ -380,6 +538,7 @@ const viewImTemplate = (title, docsJson) => {
     </div>
     <div id="scroll-area"></div>
   </div>
+${imShieldMarkup}
   <script>
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -569,6 +728,8 @@ const viewImTemplate = (title, docsJson) => {
       function lock() {
         if (locked) return;
         locked = true;
+        // Drop the content shield first, or it would hide the timeout screen.
+        if (window.__imShieldDispose) window.__imShieldDispose();
         document.body.innerHTML =
           '<div style="font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;background:#f9f9f9">' +
           '<div style="background:#fff;padding:48px 40px;border-radius:10px;box-shadow:0 2px 16px rgba(0,0,0,.08);text-align:center;max-width:440px;margin:20px">' +
@@ -603,6 +764,7 @@ const viewImTemplate = (title, docsJson) => {
       if ((e.ctrlKey || e.metaKey) && ['s','p','a','c'].includes(e.key.toLowerCase())) e.preventDefault();
       if (e.key === 'PrintScreen') e.preventDefault();
     });
+${imShieldScript(listingId)}
   </script>
 </body>
 </html>`;
