@@ -8,8 +8,7 @@ import { AuthField, AuthMessage } from '@/app/(admin)/_components/auth-shell';
 import { DocumentState } from '@/components/documents/document-state';
 import { LandingButton } from '@/components/landing/presentation';
 import { SessionLoading } from '@/components/portal/session-loading';
-import { ContentShield, ImReader, type ImTemplate } from '@/components/im';
-import type { ShieldActivity } from '@/lib/content-shield';
+import { ImReader, type ImTemplate } from '@/components/im';
 
 type GateError = '' | 'mismatch' | 'expired' | 'denied' | 'generic' | 'timeout' | 'not_found_listing' | 'not_found_template';
 // After this long with no activity (or with the tab in the background) the
@@ -79,13 +78,7 @@ function SecureImViewer({ listingId, token }: { listingId: string; token: string
     };
   }, [template]);
 
-  // Suspicious actions (screenshot keys, print/copy attempts, leaving the page)
-  // go to the broker's IM history. Fire-and-forget: never disturbs the reader.
-  const reportActivity = (type: ShieldActivity) => {
-    apiClient.post(`/api/listings/${listingId}/im-activity`, { token, type, viewer: 'web' }).catch(() => {});
-  };
-
-  if (template) return <ContentShield onActivity={reportActivity}><ImReader sections={template.sections} brokerEmail={template.brokerEmail} templateId={template._id} /></ContentShield>;
+  if (template) return <ImReader sections={template.sections} brokerEmail={template.brokerEmail} templateId={template._id} />;
   if (error === 'expired') return <DocumentState title='This link has expired' description='This Information Memorandum is no longer available. If you believe this is an error, please contact the broker directly.' />;
 
   return (

@@ -1,7 +1,7 @@
 'use client';
 
 import { Fragment, useEffect, useId, useState } from 'react';
-import { Loader2, ChevronDown, ChevronRight, ShieldAlert, X } from 'lucide-react';
+import { Loader2, ChevronDown, ChevronRight, X } from 'lucide-react';
 import { LandingButton } from '@/components/landing/presentation';
 import { landingFontVariables } from '@/components/landing/fonts';
 import { cn } from '@/lib/utils';
@@ -30,33 +30,7 @@ export type ImViewLog = {
   businessName?: string;
   /** 'grant' = access granted (not a view); 'view'/undefined = an actual open. */
   type?: string;
-  /** Suspicious activity for this enquiry (broker endpoint only; absent for vendors). */
-  activity?: ImActivitySummary;
 };
-
-export type ImActivitySummary = {
-  total: number;
-  counts: Record<string, number>;
-  lastAt: string | null;
-  recent: { _id: string; type: string; viewer?: string; createdAt: string }[];
-};
-
-const ACTIVITY_LABELS: Record<string, string> = {
-  screenshot_key: 'Pressed Print Screen',
-  screenshot_shortcut: 'Used a screenshot shortcut',
-  print_attempt: 'Tried to print',
-  save_attempt: 'Tried to save the page',
-  copy_attempt: 'Tried to copy content',
-  devtools_attempt: 'Tried to open developer tools',
-  left_page: 'Switched away from the memorandum',
-};
-const activityLabel = (type: string) => ACTIVITY_LABELS[type] || type;
-
-/** Alerts = capture / extraction attempts; switching away is shown separately. */
-function splitActivity(activity: ImActivitySummary | undefined) {
-  const leftPage = activity?.counts.left_page || 0;
-  return { alerts: (activity?.total || 0) - leftPage, leftPage };
-}
 
 type GroupedPerson = {
   key: string;
@@ -71,7 +45,6 @@ type GroupedPerson = {
   lastViewedAt: string | null; // null until they actually view
   lastActivityAt: string; // last of any log (grant or view), for ordering
   views: ImViewLog[];
-  activity?: ImActivitySummary;
 };
 
 interface ImHistoryDialogProps {
@@ -143,7 +116,6 @@ function groupLogsByPerson(logs: ImViewLog[]): GroupedPerson[] {
     }
 
     const person = map.get(key)!;
-    if (!person.activity && log.activity) person.activity = log.activity;
 
     // Track latest activity (grant or view) so just-approved people sort to top.
     if (new Date(log.createdAt) > new Date(person.lastActivityAt)) {
@@ -230,8 +202,7 @@ export function ImHistoryDialog({
   }, [logs]);
 
   const grouped = groupLogsByPerson(logs);
-  const showSecurity = logs.some((log) => log.activity !== undefined);
-  const columnCount = (hideEmail ? 7 : 8) + (showSecurity ? 1 : 0);
+  const columnCount = hideEmail ? 7 : 8;
   const isRevoked = (person: GroupedPerson) => person.enquiryId in localRevoked ? localRevoked[person.enquiryId] : person.imRevoked;
 
   const handleToggleAccess = async (person: GroupedPerson) => {
@@ -291,8 +262,8 @@ export function ImHistoryDialog({
               <p className='mt-2 mb-0 text-sm leading-[1.75] text-ink'>Prospects will appear here when IM access is granted or they open their memorandum.</p>
             </div>
           ) : (
-            <table className={cn('w-full text-left text-sm leading-[1.65]', hideEmail ? 'min-w-[900px]' : showSecurity ? 'min-w-[1220px]' : 'min-w-[1060px]')}>
-              <caption className='sr-only'>{showSecurity ? 'Prospects, memorandum views, security alerts, access expiry and access controls.' : 'Prospects, memorandum views, access expiry and access controls.'}</caption>
+            <table className={cn('w-full text-left text-sm leading-[1.65]', hideEmail ? 'min-w-[900px]' : 'min-w-[1060px]')}>
+              <caption className='sr-only'>Prospects, memorandum views, access expiry and access controls.</caption>
               <thead className='sticky top-0 z-10 border-b border-advisory-rule bg-canvas text-midnight'>
                 <tr>
                   <th scope='col' className='w-14 px-2 py-4'><span className='sr-only'>View details</span></th>
@@ -301,7 +272,6 @@ export function ImHistoryDialog({
                   {!hideEmail && <th scope='col' className='px-4 py-4 font-semibold'>Email</th>}
                   <th scope='col' className='px-4 py-4 font-semibold'>Views</th>
                   <th scope='col' className='px-4 py-4 font-semibold'>Last viewed</th>
-                  {showSecurity && <th scope='col' className='px-4 py-4 font-semibold'>Security</th>}
                   <th scope='col' className='px-4 py-4 font-semibold'>Expiry</th>
                   <th scope='col' className='px-4 py-4 text-center font-semibold'>Access</th>
                 </tr>
@@ -313,30 +283,17 @@ export function ImHistoryDialog({
                   const expanded = expandedPerson === person.key;
                   const expiry = getExpiryInfo(person, revoked);
                   const detailId = `${prefix}-views-${index}`;
-                  const { alerts, leftPage } = splitActivity(person.activity);
-                  const hasActivity = showSecurity && (person.activity?.total || 0) > 0;
-                  const expandable = person.viewCount > 1 || hasActivity;
                   return (
                     <Fragment key={person.key}>
                       <tr className={cn('transition-colors duration-150 motion-reduce:transition-none', revoked ? 'bg-red-50/40 hover:bg-red-50/60' : 'hover:bg-canvas/50')}>
                         <td className='px-2 py-3 align-top'>
-                          {expandable && <button type='button' aria-expanded={expanded} aria-controls={expanded ? detailId : undefined} aria-label={`${expanded ? 'Hide' : 'Show'} ${hasActivity ? 'views and security activity' : 'individual views'} for ${person.name}`} onClick={() => setExpandedPerson(expanded ? null : person.key)} className='inline-flex size-10 cursor-pointer items-center justify-center text-ink hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt'>{expanded ? <ChevronDown aria-hidden='true' className='size-4' /> : <ChevronRight aria-hidden='true' className='size-4' />}</button>}
+                          {person.viewCount > 1 && <button type='button' aria-expanded={expanded} aria-controls={expanded ? detailId : undefined} aria-label={`${expanded ? 'Hide' : 'Show'} individual views for ${person.name}`} onClick={() => setExpandedPerson(expanded ? null : person.key)} className='inline-flex size-10 cursor-pointer items-center justify-center text-ink hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt'>{expanded ? <ChevronDown aria-hidden='true' className='size-4' /> : <ChevronRight aria-hidden='true' className='size-4' />}</button>}
                         </td>
                         <td className='min-w-40 px-4 py-5 align-top font-medium text-midnight'>{person.businessName}</td>
                         <td className='min-w-32 px-4 py-5 align-top text-midnight'>{person.name}</td>
                         {!hideEmail && <td className='break-all px-4 py-5 align-top'>{person.email}</td>}
                         <td className='px-4 py-5 align-top whitespace-nowrap tabular-nums'>{person.viewCount} {person.viewCount === 1 ? 'view' : 'views'}</td>
                         <td className='px-4 py-5 align-top'>{person.lastViewedAt ? <FormatLocalTime dateStr={person.lastViewedAt} /> : <span className='whitespace-nowrap'>Not viewed yet</span>}</td>
-                        {showSecurity && (
-                          <td className='px-4 py-5 align-top'>
-                            <div className='flex flex-col items-start gap-1'>
-                              {alerts > 0
-                                ? <span className='inline-flex items-center gap-1.5 whitespace-nowrap bg-red-50 px-2.5 py-1 text-xs leading-[1.5] font-medium text-red-800'><ShieldAlert aria-hidden='true' className='size-3.5' />{alerts} {alerts === 1 ? 'alert' : 'alerts'}</span>
-                                : <span className='whitespace-nowrap text-ink'>No alerts</span>}
-                              {leftPage > 0 && <span className='whitespace-nowrap text-xs text-ink'>Switched away {leftPage}×</span>}
-                            </div>
-                          </td>
-                        )}
                         <td className='px-4 py-5 align-top'>{expiry ? <span className={cn('inline-flex whitespace-nowrap px-2.5 py-1 text-xs leading-[1.5] font-medium', expiry.color)}>{expiry.label}</span> : '—'}</td>
                         <td className='px-4 py-3 align-top'>
                           <div className='flex min-h-10 items-center justify-center gap-2'>
@@ -345,30 +302,7 @@ export function ImHistoryDialog({
                           </div>
                         </td>
                       </tr>
-                      {expanded && (
-                        <tr className='bg-canvas/60'>
-                          <td colSpan={columnCount} className='px-6 py-4 min-[681px]:px-8'>
-                            <div id={detailId} className='flex flex-col gap-6 min-[900px]:flex-row min-[900px]:gap-12'>
-                              {person.views.length > 0 && (
-                                <div>
-                                  <p className='mt-0 mb-3 text-xs font-semibold text-midnight'>Individual views for {person.name}</p>
-                                  <ol className='m-0 flex list-none flex-col gap-3 p-0'>{person.views.map((view, viewIndex) => <li key={view._id} className='flex flex-wrap items-start gap-x-5 gap-y-1 text-xs leading-[1.75] text-ink'><span className='min-w-16'>View {person.views.length - viewIndex}</span><FormatLocalTime dateStr={view.createdAt} /></li>)}</ol>
-                                </div>
-                              )}
-                              {hasActivity && person.activity && (
-                                <div className='min-w-0'>
-                                  <p className='mt-0 mb-3 text-xs font-semibold text-midnight'>Security activity for {person.name}</p>
-                                  <ul className='m-0 mb-4 flex list-none flex-wrap gap-2 p-0'>
-                                    {Object.entries(person.activity.counts).map(([type, count]) => <li key={type} className={cn('px-2.5 py-1 text-xs leading-[1.5]', type === 'left_page' ? 'bg-white text-ink' : 'bg-red-50 text-red-800')}>{activityLabel(type)}: <span className='font-semibold tabular-nums'>{count}</span></li>)}
-                                  </ul>
-                                  <p className='mt-0 mb-2 text-xs text-ink'>Most recent {person.activity.recent.length === 1 ? 'event' : `${person.activity.recent.length} events`}</p>
-                                  <ol className='m-0 flex list-none flex-col gap-3 p-0'>{person.activity.recent.map((event) => <li key={event._id} className='flex flex-wrap items-start gap-x-5 gap-y-1 text-xs leading-[1.75] text-ink'><span className={cn('min-w-56', event.type !== 'left_page' && 'font-medium text-red-800')}>{activityLabel(event.type)}{event.viewer === 'pdf' ? ' (PDF)' : ''}</span><FormatLocalTime dateStr={event.createdAt} /></li>)}</ol>
-                                </div>
-                              )}
-                            </div>
-                          </td>
-                        </tr>
-                      )}
+                      {expanded && <tr className='bg-canvas/60'><td colSpan={columnCount} className='px-6 py-4 min-[681px]:px-8'><div id={detailId}><p className='mt-0 mb-3 text-xs font-semibold text-midnight'>Individual views for {person.name}</p><ol className='m-0 flex list-none flex-col gap-3 p-0'>{person.views.map((view, viewIndex) => <li key={view._id} className='flex flex-wrap items-start gap-x-5 gap-y-1 text-xs leading-[1.75] text-ink'><span className='min-w-16'>View {person.views.length - viewIndex}</span><FormatLocalTime dateStr={view.createdAt} /></li>)}</ol></div></td></tr>}
                     </Fragment>
                   );
                 })}
@@ -376,7 +310,7 @@ export function ImHistoryDialog({
             </table>
           )}
         </div>
-        {!loading && !error && grouped.length > 0 && <p className='m-0 shrink-0 border-t border-advisory-rule px-6 py-4 text-xs leading-[1.75] text-ink min-[681px]:px-8'>Times shown in {TZ.replaceAll('_', ' ')}. Expand a row to see individual views{showSecurity ? ' and security activity' : ''}.</p>}
+        {!loading && !error && grouped.length > 0 && <p className='m-0 shrink-0 border-t border-advisory-rule px-6 py-4 text-xs leading-[1.75] text-ink min-[681px]:px-8'>Times shown in {TZ.replaceAll('_', ' ')}. Expand a row to see individual views.</p>}
       </DialogContent>
     </Dialog>
   );

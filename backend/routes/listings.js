@@ -1,7 +1,6 @@
 const express = require('express');
 const Enquiry = require('../models/Enquiry');
 const ImViewLog = require('../models/ImViewLog');
-const ImActivityLog = require('../models/ImActivityLog');
 const jwt = require('jsonwebtoken');
 const ImNotificationPref = require('../models/ImNotificationPref');
 const sendEmail = require('../utils/sendEmail');
@@ -23,13 +22,6 @@ const { generateListingSlug, ensureSlugs, OBJECT_ID_RE } = require('../utils/lis
 
 // Allowed "For Sale" / "Under Offer" / "Coming Soon" tag values (see models/Listing.js).
 const SALE_STATUSES = Listing.schema.path('saleStatus').enumValues;
-
-// Suspicious-activity logging from the IM viewers (see models/ImActivityLog.js).
-const IM_ACTIVITY_TYPES = ImActivityLog.schema.path('type').enumValues;
-const IM_ACTIVITY_THROTTLE_MS = { left_page: 60 * 1000 };
-const IM_ACTIVITY_DEFAULT_THROTTLE_MS = 5 * 1000;
-const IM_ACTIVITY_DAILY_CAP = 300; // per enquiry, guards against a scripted flood
-const IM_ACTIVITY_RECENT_LIMIT = 20; // events listed per person in the broker's history
 
 const upload = multer({
   dest: path.join(__dirname, '../uploads/'),
@@ -502,7 +494,7 @@ router.get('/:id/im', async (req, res) => {
       idx: i,
     })));
 
-    const html = viewImTemplate(title, docsJson, { listingId: String(listing._id) });
+    const html = viewImTemplate(title, docsJson);
 
     res.setHeader('Content-Type', 'text/html');
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -584,60 +576,6 @@ router.post('/:id/im-template/verify', async (req, res) => {
     });
   } catch (err) {
     console.error('IM template verify error:', err);
-    return res.status(500).json({ error: 'server_error' });
-  }
-});
-
-// POST /:id/im-activity — public, token-authenticated. The IM viewers (web
-// template + PDF) report suspicious actions here (screenshot keys, print /
-// save / copy attempts, developer tools, leaving the page). Broker/admin
-// previews are ignored. Repeats are throttled per type and capped per day so a
-// noisy or scripted client can't flood the log. Always answers 204 on success.
-router.post('/:id/im-activity', async (req, res) => {
-  try {
-    const { token, type, viewer } = req.body || {};
-    if (!token || !IM_ACTIVITY_TYPES.includes(type) || !OBJECT_ID_RE.test(req.params.id)) {
-      return res.status(400).json({ error: 'invalid_request' });
-    }
-
-    let decoded;
-    try {
-      decoded = jwt.verify(token, process.env.JWT_SECRET);
-    } catch {
-      return res.status(403).json({ error: 'invalid_token' });
-    }
-
-    if (decoded.role === 'admin' || decoded.role === 'superadmin') return res.status(204).end();
-    if (!decoded.enquiryId) return res.status(403).json({ error: 'invalid_token' });
-
-    const enquiry = await Enquiry.findById(decoded.enquiryId).select('firstName lastName email listingId').lean();
-    if (!enquiry) return res.status(403).json({ error: 'access_denied' });
-    // listingId is captured at approval; older enquiries may not have it.
-    if (enquiry.listingId && String(enquiry.listingId) !== req.params.id) {
-      return res.status(403).json({ error: 'access_denied' });
-    }
-
-    const now = Date.now();
-    const throttleMs = IM_ACTIVITY_THROTTLE_MS[type] || IM_ACTIVITY_DEFAULT_THROTTLE_MS;
-    const [recentSameType, todayCount] = await Promise.all([
-      ImActivityLog.exists({ enquiryId: enquiry._id, listingId: req.params.id, type, createdAt: { $gte: new Date(now - throttleMs) } }),
-      ImActivityLog.countDocuments({ enquiryId: enquiry._id, createdAt: { $gte: new Date(now - 24 * 60 * 60 * 1000) } }),
-    ]);
-    if (recentSameType || todayCount >= IM_ACTIVITY_DAILY_CAP) return res.status(204).end();
-
-    await ImActivityLog.create({
-      listingId: req.params.id,
-      enquiryId: enquiry._id,
-      email: enquiry.email,
-      name: `${enquiry.firstName || ''} ${enquiry.lastName || ''}`.trim(),
-      type,
-      viewer: viewer === 'pdf' ? 'pdf' : 'web',
-      ip: String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.ip,
-      userAgent: req.get('User-Agent'),
-    });
-    return res.status(204).end();
-  } catch (err) {
-    console.error('IM activity log error:', err.message);
     return res.status(500).json({ error: 'server_error' });
   }
 });
@@ -753,25 +691,6 @@ router.get('/im-views/all', auth, async (req, res) => {
       };
     }
 
-    // Suspicious activity per enquiry (screenshot keys, print/copy attempts…).
-    const activityMap = {};
-    if (enquiryIds.length > 0) {
-      const activity = await ImActivityLog.find({ listingId: { $in: listingObjectIds }, enquiryId: { $in: enquiryIds } })
-        .sort({ createdAt: -1 })
-        .limit(5000)
-        .select('enquiryId type viewer createdAt')
-        .lean();
-      for (const event of activity) {
-        const key = event.enquiryId.toString();
-        const summary = activityMap[key] || (activityMap[key] = { total: 0, counts: {}, lastAt: event.createdAt, recent: [] });
-        summary.total += 1;
-        summary.counts[event.type] = (summary.counts[event.type] || 0) + 1;
-        if (summary.recent.length < IM_ACTIVITY_RECENT_LIMIT) {
-          summary.recent.push({ _id: event._id, type: event.type, viewer: event.viewer, createdAt: event.createdAt });
-        }
-      }
-    }
-
     // Attach enriched data to each log
     const enrichedLogs = logs.map(log => {
       const eqData = log.enquiryId ? enquiryMap[log.enquiryId.toString()] : null;
@@ -782,7 +701,6 @@ router.get('/im-views/all', auth, async (req, res) => {
         imRevoked: eqData?.effectivelyRevoked || false,
         imSharedAt: eqData?.imSharedAt || null,
         autoExpired: eqData?.autoExpired || false,
-        activity: (log.enquiryId && activityMap[log.enquiryId.toString()]) || { total: 0, counts: {}, lastAt: null, recent: [] },
       };
     });
 

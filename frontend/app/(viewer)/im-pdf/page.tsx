@@ -5,7 +5,6 @@ import dynamic from 'next/dynamic';
 import { useSearchParams } from 'next/navigation';
 import { DocumentState, PdfLoading } from '@/components/documents/document-state';
 import { LandingTheme } from '@/components/landing/landing-theme';
-import { ContentShield } from '@/components/im/content-shield';
 
 const PdfPages = dynamic(() => import('@/components/im/pdf-pages').then((module) => module.PdfPages), { ssr: false, loading: () => <PdfLoading /> });
 
@@ -16,7 +15,7 @@ function PdfFrame({ children }: { children: React.ReactNode }) {
 function ImPdfViewer() {
   const src = useSearchParams().get('src') || '';
   if (!src) return <DocumentState title='No document specified' description='This link does not include a document to display. Please contact your broker for the correct link.' />;
-  return <ContentShield><PdfFrame><PdfPages url={src} /></PdfFrame></ContentShield>;
+  return <PdfFrame><PdfPages url={src} /></PdfFrame>;
 }
 
 export default function ImPdfViewerPage() {
