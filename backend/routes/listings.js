@@ -711,7 +711,7 @@ router.get('/im-views/all', auth, async (req, res) => {
   }
 });
 
-// PATCH /api/listings/:listingId/im-revoke/:enquiryId — toggle IM access for a specific person
+// PATCH /api/listings/im-revoke/:enquiryId — toggle IM access for a specific person
 router.patch('/im-revoke/:enquiryId', auth, async (req, res) => {
   try {
     const { revoked } = req.body;
@@ -719,10 +719,40 @@ router.patch('/im-revoke/:enquiryId', auth, async (req, res) => {
       return res.status(400).json({ error: '"revoked" must be a boolean' });
     }
 
+    const existing = await Enquiry.findById(req.params.enquiryId).lean();
+    if (!existing) return res.status(404).json({ error: 'Enquiry not found' });
+    const listing = existing.listingId ? await Listing.findById(existing.listingId).lean() : null;
+    const ownsListing = listing && (req.user.role === 'superadmin' || (listing.brokers || []).some(
+      (broker) => (broker.email || '').trim().toLowerCase() === (req.user.email || '').trim().toLowerCase(),
+    ));
+    if (!ownsListing) return res.status(403).json({ error: 'Forbidden: you do not own this deal' });
+    if (existing.ndaStatus !== 'approved') {
+      return res.status(400).json({ error: 'IM access requires an approved NDA' });
+    }
+
     // When re-enabling access, reset imSharedAt to give a fresh 30-day window
     const updateData = { imRevoked: revoked };
     if (!revoked) {
       updateData.imSharedAt = new Date();
+    }
+
+    // A prospect row represents one buyer, who may have submitted multiple
+    // approved NDAs. Update all their links for this deal together. The vendor
+    // history dialog continues to manage individual enquiries as before.
+    if (req.body.allForProspect === true) {
+      const email = (existing.email || '').trim().toLowerCase();
+      if (!email) return res.status(400).json({ error: 'Prospect email is required' });
+      await Enquiry.updateMany({
+        listingId: existing.listingId,
+        source: 'Confidentiality Agreement',
+        ndaStatus: 'approved',
+        $expr: { $eq: [{ $toLower: { $trim: { input: { $ifNull: ['$email', ''] } } } }, email] },
+      }, { $set: updateData });
+      return res.json({
+        success: true,
+        imRevoked: revoked,
+        imSharedAt: updateData.imSharedAt || existing.imSharedAt || existing.updatedAt || null,
+      });
     }
 
     const enquiry = await Enquiry.findByIdAndUpdate(

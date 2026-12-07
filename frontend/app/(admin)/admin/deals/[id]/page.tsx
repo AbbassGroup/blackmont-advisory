@@ -12,6 +12,8 @@ import { LandingButton, LandingButtonLink } from '@/components/landing/presentat
 import { ImHistoryDialog, type ImViewLog } from '@/components/admin/im-history-dialog';
 import { VendorAccessDialog } from '@/components/admin/vendor-access-dialog';
 import { ProspectNotesDialog, type ProspectNote } from '@/components/admin/prospect-notes-dialog';
+import { Switch } from '@/components/ui/switch';
+import { getImAccessStatus, type ImAccess } from '@/lib/im-access';
 
 const CATEGORIES = [
   { label: 'Hot', color: 'border-red-200 bg-red-50 text-red-800' },
@@ -19,7 +21,7 @@ const CATEGORIES = [
   { label: 'Cold', color: 'border-sky-200 bg-sky-50 text-sky-900' },
 ];
 
-type Prospect = { _id: string; firstName: string; lastName: string; phone?: string; email?: string };
+type Prospect = ImAccess & { _id: string; firstName: string; lastName: string; phone?: string; email?: string; enquiryId?: string };
 const prospectName = (prospect: Prospect) => `${prospect.firstName || ''} ${prospect.lastName || ''}`.trim() || 'Unnamed prospect';
 
 export default function ProspectsPage() {
@@ -29,6 +31,9 @@ export default function ProspectsPage() {
   const [prospects, setProspects] = useState<Prospect[]>([]);
   const [categories, setCategories] = useState<Record<string, string>>({});
   const [categoryBusy, setCategoryBusy] = useState<Set<string>>(new Set());
+  const [accessBusy, setAccessBusy] = useState<Set<string>>(new Set());
+  const accessRequests = useRef(new Set<string>());
+  const [accessNow, setAccessNow] = useState(() => Date.now());
   const [dealTitle, setDealTitle] = useState('Deal');
   const [loading, setLoading] = useState(true);
   const [listError, setListError] = useState(false);
@@ -55,6 +60,13 @@ export default function ProspectsPage() {
   const [notesSaving, setNotesSaving] = useState(false);
   const historyRequest = useRef(0);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    const timer = setInterval(() => setAccessNow(Date.now()), 60_000);
+    const refresh = () => setAccessNow(Date.now());
+    window.addEventListener('focus', refresh);
+    return () => { clearInterval(timer); window.removeEventListener('focus', refresh); };
+  }, []);
 
   useEffect(() => () => {
     historyRequest.current += 1;
@@ -157,6 +169,31 @@ export default function ProspectsPage() {
     finally { setNotesSaving(false); }
   };
 
+  const handleAccessToggle = async (prospect: Prospect) => {
+    const enquiryId = prospect.enquiryId;
+    if (!user?.token || !enquiryId || accessRequests.current.has(enquiryId)) return;
+    const revoked = getImAccessStatus(prospect).enabled;
+    accessRequests.current.add(enquiryId);
+    setAccessBusy((current) => new Set(current).add(enquiryId));
+    try {
+      const { data } = await apiClient.patch(
+        `/api/listings/im-revoke/${enquiryId}`,
+        { revoked, allForProspect: true },
+        { headers: { Authorization: `Bearer ${user.token}` } },
+      );
+      setProspects((current) => current.map((item) => item.enquiryId === enquiryId
+        ? { ...item, imRevoked: data.imRevoked, imSharedAt: data.imSharedAt }
+        : item));
+      setAccessNow(Date.now());
+      toast.success(revoked ? `IM access revoked for ${prospectName(prospect)}` : `IM access restored for ${prospectName(prospect)} (30-day access renewed)`);
+    } catch {
+      toast.error('Failed to update IM access. Please try again.');
+    } finally {
+      accessRequests.current.delete(enquiryId);
+      setAccessBusy((current) => { const next = new Set(current); next.delete(enquiryId); return next; });
+    }
+  };
+
   const handleUpdateNote = async (noteId: string, body: string) => {
     if (!user?.token || !activeProspect || notesSaving) return false;
     const prospectId = activeProspect._id;
@@ -199,7 +236,10 @@ export default function ProspectsPage() {
   const priority: Record<string, number> = { Hot: 0, Warm: 1, Cold: 2 };
   const sortedProspects = [...prospects]
     .filter((prospect) => `${prospectName(prospect)} ${prospect.email || ''} ${prospect.phone || ''}`.toLowerCase().includes(query))
-    .sort((first, second) => (priority[categories[first._id]] ?? 3) - (priority[categories[second._id]] ?? 3));
+    .sort((first, second) => {
+      const accessOrder = Number(getImAccessStatus(second, accessNow).enabled) - Number(getImAccessStatus(first, accessNow).enabled);
+      return accessOrder || (priority[categories[first._id]] ?? 3) - (priority[categories[second._id]] ?? 3);
+    });
 
   return (
     <AdminPageLayout title='Registered buyers' description='Manage buyer interest, prospect notes and IM access.' action={<LandingButtonLink href='/admin/deals' variant='outline' size='compact'><ArrowLeft aria-hidden='true' className='size-4' /> All deals</LandingButtonLink>}>
@@ -237,16 +277,18 @@ export default function ProspectsPage() {
           <div className='p-6 min-[681px]:p-8'><h2 className='m-0 text-base font-semibold text-midnight'>{query ? 'No matching prospects' : 'No prospects found for this deal'}</h2><p className='mt-2 mb-0 text-sm leading-[1.75] text-ink'>{query ? 'Try another name, email address or phone number.' : 'Prospects appear here once their NDA has been approved.'}</p>{query && <LandingButton variant='outline' size='compact' className='mt-5' onClick={() => setSearch('')}>Clear search</LandingButton>}</div>
         ) : (
           <div role='region' aria-label='Registered buyer table' tabIndex={0} className='min-w-0 overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gilt'>
-            <table className='w-full min-w-[900px] text-left text-sm leading-[1.65]'>
-              <caption className='sr-only'>Approved prospects, contact details, interest categories and notes.</caption>
-              <thead className='border-b border-advisory-rule bg-canvas text-midnight'><tr>{['Name', 'Phone', 'Email', 'Category', 'Notes'].map((heading) => <th key={heading} scope='col' className='px-5 py-4 font-semibold'>{heading}</th>)}</tr></thead>
+            <table className='w-full min-w-[1150px] text-left text-sm leading-[1.65]'>
+              <caption className='sr-only'>Approved prospects, contact details, interest categories, notes, IM expiry and access controls.</caption>
+              <thead className='border-b border-advisory-rule bg-canvas text-midnight'><tr>{['Name', 'Phone', 'Email', 'Category', 'Notes', 'Expiry', 'Actions'].map((heading) => <th key={heading} scope='col' className='px-5 py-4 font-semibold'>{heading}</th>)}</tr></thead>
               <tbody className='divide-y divide-advisory-rule'>
                 {sortedProspects.map((prospect) => {
                   const name = prospectName(prospect);
                   const category = CATEGORIES.find((item) => item.label === categories[prospect._id]);
                   const noteCount = notesMap[prospect._id]?.length || 0;
+                  const access = getImAccessStatus(prospect, accessNow);
+                  const togglingAccess = accessBusy.has(prospect.enquiryId || '');
                   return (
-                    <tr key={prospect._id} className='transition-colors duration-150 hover:bg-canvas/50 motion-reduce:transition-none'>
+                    <tr key={prospect._id} className={cn('transition-colors duration-150 motion-reduce:transition-none', access.enabled ? 'hover:bg-canvas/50' : 'bg-red-50/40 hover:bg-red-50/60')}>
                       <td className='min-w-44 px-5 py-5 align-top font-semibold text-midnight'>{name}</td>
                       <td className='px-5 py-5 align-top whitespace-nowrap text-ink'>{prospect.phone || '—'}</td>
                       <td className='break-all px-5 py-5 align-top text-ink'>{prospect.email || '—'}</td>
@@ -261,6 +303,15 @@ export default function ProspectsPage() {
                           <StickyNote aria-hidden='true' className='size-4 shrink-0' />{notesLoading ? 'Loading notes…' : notesError ? 'View notes' : noteCount ? `${noteCount} ${noteCount === 1 ? 'note' : 'notes'}` : 'Add note'}
                         </button>
                       </td>
+                      <td className='px-5 py-5 align-top'>
+                        <span className={cn('inline-flex whitespace-nowrap px-2.5 py-1 text-xs leading-[1.5] font-medium', access.color)} title={access.expiresAt !== null ? `Expires ${new Date(access.expiresAt).toLocaleString('en-AU')}` : undefined}>{access.label}</span>
+                      </td>
+                      <td className='px-5 py-3 align-top'>
+                        <div className='flex min-h-10 items-center gap-3' aria-busy={togglingAccess}>
+                          <Switch checked={access.enabled} onCheckedChange={() => void handleAccessToggle(prospect)} disabled={!prospect.enquiryId || !user?.token || togglingAccess} aria-label={`IM access for ${name}`} title={access.enabled ? 'Revoke IM access' : 'Restore IM access for 30 days'} className='shadow-none focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-gilt' />
+                          {togglingAccess ? <Loader2 aria-label='Updating IM access' className='size-4 animate-spin motion-reduce:animate-none' /> : <span className='whitespace-nowrap text-xs text-ink'>IM access</span>}
+                        </div>
+                      </td>
                     </tr>
                   );
                 })}
@@ -270,7 +321,7 @@ export default function ProspectsPage() {
         )}
       </section>
 
-      {imDialogOpen && <ImHistoryDialog open onOpenChange={(open) => { if (!open) { historyRequest.current += 1; setImDialogOpen(false); } }} logs={imLogs} loading={imLoading} error={imError} onRetry={() => void openImHistory()} businessName={dealTitle} token={user?.token || ''} />}
+      {imDialogOpen && <ImHistoryDialog open onOpenChange={(open) => { if (!open) { historyRequest.current += 1; setImDialogOpen(false); } }} logs={imLogs} loading={imLoading} error={imError} onRetry={() => void openImHistory()} businessName={dealTitle} token={user?.token || ''} showAccessControls={false} />}
       {vendorDialogOpen && <VendorAccessDialog open onOpenChange={setVendorDialogOpen} listingId={dealId} token={user?.token || ''} />}
       {notesOpen && activeProspect && <ProspectNotesDialog key={activeProspect._id} open onOpenChange={setNotesOpen} prospectName={prospectName(activeProspect)} notes={notesMap[activeProspect._id] || []} loading={notesLoading} error={notesError} onRetry={() => setNotesAttempt((value) => value + 1)} saving={notesSaving} onCreate={handleCreateNote} onUpdate={handleUpdateNote} onDelete={handleDeleteNote} />}
     </AdminPageLayout>
