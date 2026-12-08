@@ -15,6 +15,7 @@ import { OwnershipTransfer } from './_components/ownership-transfer';
 import { BuyerChecks } from './_components/buyer-checks';
 import { IndustryFaqs } from './_components/faqs';
 import { IndustryNextSteps } from './_components/next-steps';
+import { IndustryBuyerRegister } from './_components/buyer-register';
 import { IndustryRelatedGuides } from './_components/related-guides';
 import { INDUSTRY_CASE_STUDIES } from '@/lib/data/industry-case-studies';
 import {
@@ -25,7 +26,7 @@ import {
 } from '@/lib/data/industry-benchmarks';
 import { indexableGuides } from '@/lib/data/guides';
 import { CityLinks } from '@/components/landing/location-page/sections';
-import { aOrAn, industryLabel, industryStateLinks } from '@/lib/data/industry-states';
+import { aOrAn, industryLabel, industryStateLinks, lowerLabel } from '@/lib/data/industry-states';
 
 type IndustryPageProps = {
   params: Promise<{ industry: string }>;
@@ -115,13 +116,15 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
 
       <BuyerChecks items={page.buyerChecks} />
 
+      <IndustryBuyerRegister label={label} place='Australia' />
+
       <IndustryFaqs items={page.faqs} />
 
       {stateLinks.length > 0 && (
         <CityLinks
           id='by-state'
           tone='white'
-          heading={`Selling ${aOrAn(label)} ${label.toLowerCase()} by state`}
+          heading={`Selling ${aOrAn(label)} ${lowerLabel(label)} by state`}
           intro='Local market notes and the lease, licensing and transfer rules for each state.'
           cities={stateLinks}
         />

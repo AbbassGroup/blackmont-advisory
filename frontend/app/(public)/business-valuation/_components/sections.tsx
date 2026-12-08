@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils';
 import {
   LandingButtonLink,
   LandingContainer,
+  LandingTextLink,
 } from '@/components/landing/presentation';
 import {
   SectionShell,
@@ -21,6 +22,7 @@ import {
   cardTitle,
 } from '@/components/landing/tabbed-page/section-shell';
 import { EBITDA_BRACKETS } from '@/lib/data/valuation-brackets';
+import { indexableIndustryPages } from '@/lib/data/industry-benchmarks';
 import { ValuationTool } from './valuation-tool';
 
 /* ── Calculator ──────────────────────────────────────────────── */
@@ -242,6 +244,107 @@ export function ValueDrivers() {
           );
         })}
       </ul>
+    </SectionShell>
+  );
+}
+
+/* ── Valuation methods ───────────────────────────────────────── */
+
+const METHODS = [
+  {
+    title: 'Earnings multiple',
+    use: 'Most Australian SMEs',
+    text: 'Normalised EBITDA (or owner earnings for smaller businesses) multiplied by a figure that reflects industry, size and risk. This is the method our calculator uses, and the one most buyers and banks work from.',
+  },
+  {
+    title: 'Comparable sales',
+    use: 'A check on the multiple',
+    text: 'What similar businesses have actually sold for. Useful as a sense check, but private sale prices are rarely published, so the evidence is thinner than it is for property.',
+  },
+  {
+    title: 'Asset-based',
+    use: 'Asset-heavy or low-profit businesses',
+    text: 'The value of the equipment, stock and property, less liabilities. It sets a floor for businesses whose worth sits in what they own rather than what they earn.',
+  },
+  {
+    title: 'Discounted cash flow',
+    use: 'Larger businesses with predictable earnings',
+    text: 'Future cash flows brought back to today’s value. It suits businesses with long contracts and reliable forecasts, and is used more by private equity than by buyers of small businesses.',
+  },
+];
+
+export function Methods() {
+  return (
+    <SectionShell
+      id='methods'
+      tone='canvas'
+      heading='Business valuation methods used in Australia'
+      intro='There is no single right number. A professional valuation uses one main method and checks it against the others.'
+    >
+      <ul className='m-0 grid list-none gap-4 p-0 min-[681px]:grid-cols-2 min-[681px]:gap-5 min-[1121px]:grid-cols-4 min-[1121px]:gap-6'>
+        {METHODS.map(({ title, use, text }) => (
+          <li key={title} className='border-t-2 border-gilt bg-white p-6'>
+            <h3 className={cardTitle}>{title}</h3>
+            <p className='m-0 mb-3 text-xs font-bold tracking-[0.12em] text-gilt uppercase'>
+              {use}
+            </p>
+            <p className={bodyText}>{text}</p>
+          </li>
+        ))}
+      </ul>
+      <p className={`${bodyText} mt-8 max-w-[960px]`}>
+        For how each method works, when it applies and the mistakes that lead
+        to a wrong number, read{' '}
+        <LandingTextLink href='/resources/how-much-is-my-business-worth-valuation-methods'>
+          business valuation methods explained
+        </LandingTextLink>
+        .
+      </p>
+    </SectionShell>
+  );
+}
+
+/* ── Value by industry ───────────────────────────────────────── */
+
+export function IndustryValues() {
+  const industries = indexableIndustryPages();
+  return (
+    <SectionShell
+      id='by-industry'
+      heading='Business valuation by industry'
+      intro='Typical earnings multiples and sale prices for Australian businesses, by sector. Where your business lands depends on its size and risk.'
+    >
+      <div className='overflow-x-auto border border-advisory-rule bg-white'>
+        <table className='w-full min-w-[520px] border-collapse text-left text-[15px] leading-[1.5]'>
+          <caption className='sr-only'>Typical business valuation multiples by industry in Australia</caption>
+          <thead>
+            <tr className='bg-midnight text-white'>
+              <th scope='col' className='px-5 py-3 font-semibold'>Industry</th>
+              <th scope='col' className='px-5 py-3 font-semibold text-gilt'>Typical multiple</th>
+              <th scope='col' className='px-5 py-3 font-semibold'>Typical sale price</th>
+            </tr>
+          </thead>
+          <tbody>
+            {industries.map(({ name, multi, price, page }) => (
+              <tr key={page.slug} className='border-t border-advisory-rule even:bg-canvas/60'>
+                <th scope='row' className='px-5 py-2.5 font-semibold'>
+                  <LandingTextLink href={`/selling-a/${page.slug}`}>{name}</LandingTextLink>
+                </th>
+                <td className='px-5 py-2.5 text-ink tabular-nums'>{multi}</td>
+                <td className='px-5 py-2.5 text-ink tabular-nums'>{price}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className={`${bodyText} mt-6 max-w-[960px]`}>
+        Ranges are indicative, drawn from Australian broker and valuer data. For
+        what moves a business up or down its range, see{' '}
+        <LandingTextLink href='/resources/ebitda-multiples-by-industry-what-your-business-might-sell-for'>
+          EBITDA multiples by industry
+        </LandingTextLink>
+        .
+      </p>
     </SectionShell>
   );
 }

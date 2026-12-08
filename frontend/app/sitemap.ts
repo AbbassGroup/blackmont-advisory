@@ -14,6 +14,9 @@ import { BROKER_LOCATIONS } from '@/lib/data/broker-locations';
 
 const BASE_URL = 'https://blackmontadvisory.com';
 
+// Blog slugs that 301 elsewhere (see redirects in next.config.ts).
+const REDIRECTED_BLOGS = new Set(['how-long-to-sell-a-business-timeline']);
+
 /**
  * Every public listing, plus the synthetic pinned one (it isn't in the API).
  * Native fetch so Next caches it; an hour is plenty for a sitemap.
@@ -70,7 +73,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let blogEntries: MetadataRoute.Sitemap = [];
   try {
     const slugs = await fetchAllPublicBlogSlugs();
-    blogEntries = slugs.map(({ url, updatedAt }) => ({
+    blogEntries = slugs.filter(({ url }) => !REDIRECTED_BLOGS.has(url)).map(({ url, updatedAt }) => ({
       url: `${BASE_URL}/resources/${url}`,
       ...(updatedAt ? { lastModified: new Date(updatedAt) } : {}),
     }));

@@ -43,7 +43,15 @@ export function ReadingTheNumbers() {
           <p className='m-0'>
             These figures are indicative ranges drawn from the Australian SME
             market. Treat them as a starting point for a conversation, not as an
-            appraisal of your business.
+            appraisal of your business. For how buyers get to a number, see{' '}
+            <LandingTextLink href='/resources/how-much-is-my-business-worth-valuation-methods'>
+              business valuation methods explained
+            </LandingTextLink>{' '}
+            and{' '}
+            <LandingTextLink href='/resources/how-private-equity-firms-value-a-business'>
+              how private equity firms value a business
+            </LandingTextLink>
+            .
           </p>
         </div>
 

@@ -10,10 +10,10 @@ export const PROFESSIONAL_SERVICES_FIRM: IndustryStateSet = {
   victoria: {
     keyword: 'sell a professional services firm victoria',
     keywords: ['sell an accounting practice melbourne', 'sell a consulting firm melbourne', 'sell a law firm melbourne', 'm&a advisor melbourne'],
-    title: 'Sell a Professional Services Firm, VIC | Blackmont Advisory',
+    title: 'Sell a Professional Services Firm in Melbourne | Blackmont',
     description:
       'Selling an accounting, advisory, legal, IT or consulting firm in Victoria? See what Melbourne firms sell for, what buyers check and how to sell confidentially.',
-    h1: 'Selling a Professional Services Firm in Victoria',
+    h1: 'Selling a Professional Services Firm in Melbourne and Victoria',
     intro:
       'Professional services firms in Victoria typically sell for 2× to 4× EBITDA, most often between $300,000 and $1.5 million, and take around 90 to 180 days to sell. In Melbourne, recurring fees and clients loyal to the firm, not the founder, drive the price.',
     points: [
@@ -60,10 +60,10 @@ export const PROFESSIONAL_SERVICES_FIRM: IndustryStateSet = {
   'new-south-wales': {
     keyword: 'sell a professional services firm nsw',
     keywords: ['sell an accounting practice sydney', 'sell a consulting firm sydney', 'sell a law firm sydney', 'm&a advisor sydney'],
-    title: 'Sell a Professional Services Firm, NSW | Blackmont Advisory',
+    title: 'Sell a Professional Services Firm in Sydney, NSW | Blackmont',
     description:
       'Selling an accounting, legal, IT or consulting firm in NSW? See what Sydney firms sell for, transfer rules, and how a confidential sale works.',
-    h1: 'Selling a Professional Services Firm in New South Wales',
+    h1: 'Selling a Professional Services Firm in Sydney and New South Wales',
     intro:
       'Professional services firms in NSW typically sell for 2× to 4× EBITDA, most often between $300,000 and $1.5 million, and take around 90 to 180 days to sell. In Sydney, buyers focus on recurring revenue and how dependent clients are on the owners.',
     points: [
@@ -110,10 +110,10 @@ export const PROFESSIONAL_SERVICES_FIRM: IndustryStateSet = {
   queensland: {
     keyword: 'sell a professional services firm queensland',
     keywords: ['sell an accounting practice brisbane', 'sell a consulting firm brisbane', 'sell a law firm brisbane', 'm&a advisor brisbane'],
-    title: 'Sell a Professional Services Firm, QLD | Blackmont Advisory',
+    title: 'Sell a Professional Services Firm in Brisbane | Blackmont',
     description:
       'Selling an accounting, legal, IT or consulting firm in Queensland? See what Brisbane firms sell for, what buyers check, and how to sell your firm privately.',
-    h1: 'Selling a Professional Services Firm in Queensland',
+    h1: 'Selling a Professional Services Firm in Brisbane and Queensland',
     intro:
       'Professional services firms in Queensland typically sell for 2× to 4× EBITDA, most often between $300,000 and $1.5 million, and take around 90 to 180 days to sell. Brisbane’s growth has brought more acquisitive firms into the market.',
     points: [
@@ -160,10 +160,10 @@ export const PROFESSIONAL_SERVICES_FIRM: IndustryStateSet = {
   'western-australia': {
     keyword: 'sell a professional services firm perth',
     keywords: ['sell an accounting practice perth', 'sell a consulting firm perth', 'sell a law firm perth', 'm&a advisor perth'],
-    title: 'Sell a Professional Services Firm, WA | Blackmont Advisory',
+    title: 'Sell a Professional Services Firm in Perth, WA | Blackmont',
     description:
       'Selling an accounting, legal, engineering or consulting firm in WA? See what Perth firms sell for, client transfer rules, and how to sell privately.',
-    h1: 'Selling a Professional Services Firm in Western Australia',
+    h1: 'Selling a Professional Services Firm in Perth and Western Australia',
     intro:
       'Professional services firms in Western Australia typically sell for 2× to 4× EBITDA, most often between $300,000 and $1.5 million, and take around 90 to 180 days to sell. In Perth, buyers also check how exposed the firm is to the resources cycle.',
     points: [

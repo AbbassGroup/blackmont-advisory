@@ -10,10 +10,10 @@ export const CAFE_OR_RESTAURANT: IndustryStateSet = {
   victoria: {
     keyword: 'sell a cafe victoria',
     keywords: ['sell a cafe melbourne', 'sell a restaurant melbourne', 'cafe business broker melbourne', 'restaurant for sale victoria'],
-    title: 'Sell a Café or Restaurant in Victoria | Blackmont Advisory',
+    title: 'Sell a Café or Restaurant in Melbourne, VIC | Blackmont',
     description:
       'Selling a café or restaurant in Victoria? See what Melbourne venues sell for, the lease, food and liquor rules, and how to sell confidentially. Talk to us.',
-    h1: 'Selling a Café or Restaurant in Victoria',
+    h1: 'Selling a Café or Restaurant in Melbourne and Victoria',
     intro:
       'Cafés and restaurants in Victoria typically sell for 0.8× to 1.5× EBITDA, most often between $150,000 and $500,000, and take around 90 to 150 days to sell. In Melbourne, more than anywhere, the lease and the location decide the price.',
     points: [
@@ -60,10 +60,10 @@ export const CAFE_OR_RESTAURANT: IndustryStateSet = {
   'new-south-wales': {
     keyword: 'sell a cafe nsw',
     keywords: ['sell a cafe sydney', 'sell a restaurant sydney', 'cafe business broker sydney', 'restaurant for sale nsw'],
-    title: 'Sell a Café or Restaurant in NSW | Blackmont Advisory',
+    title: 'Sell a Café or Restaurant in Sydney, NSW | Blackmont',
     description:
       'Selling a café or restaurant in NSW? See what Sydney venues sell for, the lease, food and liquor rules buyers check, and how a confidential sale works.',
-    h1: 'Selling a Café or Restaurant in New South Wales',
+    h1: 'Selling a Café or Restaurant in Sydney and New South Wales',
     intro:
       'Cafés and restaurants in NSW typically sell for 0.8× to 1.5× EBITDA, most often between $150,000 and $500,000, and take around 90 to 150 days to sell. In Sydney, high rents make the lease and rent-to-revenue ratio the first thing buyers test.',
     points: [
@@ -110,10 +110,10 @@ export const CAFE_OR_RESTAURANT: IndustryStateSet = {
   queensland: {
     keyword: 'sell a cafe queensland',
     keywords: ['sell a cafe brisbane', 'sell a restaurant gold coast', 'cafe business broker brisbane', 'restaurant for sale queensland'],
-    title: 'Sell a Café or Restaurant in Queensland | Blackmont Advisory',
+    title: 'Sell a Café or Restaurant in Brisbane, QLD | Blackmont',
     description:
       'Selling a café or restaurant in Queensland? See what Brisbane and coastal venues sell for, the lease, food and liquor rules, and how a private sale works.',
-    h1: 'Selling a Café or Restaurant in Queensland',
+    h1: 'Selling a Café or Restaurant in Brisbane and Queensland',
     intro:
       'Cafés and restaurants in Queensland typically sell for 0.8× to 1.5× EBITDA, most often between $150,000 and $500,000, and take around 90 to 150 days to sell. On the coast, buyers also look hard at how seasonal the trade is.',
     points: [
@@ -160,10 +160,10 @@ export const CAFE_OR_RESTAURANT: IndustryStateSet = {
   'western-australia': {
     keyword: 'sell a cafe perth',
     keywords: ['sell a cafe western australia', 'sell a restaurant perth', 'cafe business broker perth', 'restaurant for sale wa'],
-    title: 'Sell a Café or Restaurant in Perth, WA | Blackmont Advisory',
+    title: 'Sell a Café or Restaurant in Perth, WA | Blackmont',
     description:
       'Selling a café or restaurant in Western Australia? See what Perth venues sell for, the WA lease, food and liquor rules, and how a confidential sale works.',
-    h1: 'Selling a Café or Restaurant in Western Australia',
+    h1: 'Selling a Café or Restaurant in Perth and Western Australia',
     intro:
       'Cafés and restaurants in Western Australia typically sell for 0.8× to 1.5× EBITDA, most often between $150,000 and $500,000, and take around 90 to 150 days to sell. In Perth, buyers focus on rent, lease security and steady weekday trade.',
     points: [

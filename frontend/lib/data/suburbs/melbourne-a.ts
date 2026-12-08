@@ -81,7 +81,7 @@ export const MELBOURNE_A: SuburbEntry[] = [
     },
     buy: {
       keyword: 'buy a business melbourne cbd',
-      title: 'Buy a Business Melbourne CBD | Blackmont Advisory',
+      title: 'Businesses for Sale in the Melbourne CBD | Blackmont',
       description:
         'Want to buy a business in the Melbourne CBD? Blackmont Advisory finds, values and negotiates city businesses for you. Start your search with us today.',
       h1: 'Buy a Business in the Melbourne CBD',
@@ -216,7 +216,7 @@ export const MELBOURNE_A: SuburbEntry[] = [
     },
     buy: {
       keyword: 'buy a business southbank',
-      title: 'Buy a Business Southbank | Blackmont Advisory',
+      title: 'Businesses for Sale in Southbank: Listed & Off-Market',
       description:
         'Want to buy a business in Southbank? Blackmont Advisory searches, values and negotiates for you, so you pay a fair price. Start your search with us today.',
       h1: 'Buy a Business in Southbank',
@@ -351,7 +351,7 @@ export const MELBOURNE_A: SuburbEntry[] = [
     },
     buy: {
       keyword: 'buy a business docklands',
-      title: 'Buy a Business Docklands | Blackmont Advisory',
+      title: 'Businesses for Sale in Docklands: Listed & Off-Market',
       description:
         'Looking to buy a business in Docklands? Blackmont Advisory finds, checks and negotiates the right one for you, from waterfront venues to service firms.',
       h1: 'Buy a Business in Docklands',
@@ -487,7 +487,7 @@ export const MELBOURNE_A: SuburbEntry[] = [
     },
     buy: {
       keyword: 'buy a business south melbourne',
-      title: 'Buy a Business South Melbourne | Blackmont Advisory',
+      title: 'Businesses for Sale in South Melbourne: Listed & Off-Market',
       description:
         'Want to buy a business in South Melbourne? Blackmont Advisory finds, values and negotiates the right business for you, at a fair price. Tell us your brief.',
       h1: 'Buy a Business in South Melbourne',
@@ -622,7 +622,7 @@ export const MELBOURNE_A: SuburbEntry[] = [
     },
     buy: {
       keyword: 'buy a business port melbourne',
-      title: 'Buy a Business Port Melbourne | Blackmont Advisory',
+      title: 'Businesses for Sale in Port Melbourne: Listed & Off-Market',
       description:
         'Looking to buy a business in Port Melbourne? From bayside retail to trade and industrial, Blackmont Advisory finds, checks and negotiates it for you.',
       h1: 'Buy a Business in Port Melbourne',

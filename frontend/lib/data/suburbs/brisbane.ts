@@ -79,7 +79,7 @@ export const BRISBANE: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business brisbane cbd',
       imageAlt: 'Glass office towers, representing the chance to buy a business in the Brisbane CBD',
-      title: 'Buy a Business Brisbane CBD | Blackmont Advisory',
+      title: 'Businesses for Sale in the Brisbane CBD: Listed & Off-Market',
       description:
         'Want to buy a business in the Brisbane CBD? We search on and off market, test the numbers and negotiate for you, working only for you. Start with a chat.',
       h1: 'Buy a Business in the Brisbane CBD',
@@ -214,7 +214,7 @@ export const BRISBANE: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business fortitude valley',
       imageAlt: 'Glass office buildings, representing the chance to buy a business in Fortitude Valley',
-      title: 'Buy a Business Fortitude Valley | Blackmont Advisory',
+      title: 'Businesses for Sale in Fortitude Valley: Listed & Off-Market',
       description:
         'Want to buy a business in Fortitude Valley? We find venues, studios and shops, test the trading figures and negotiate for you. Book a private chat.',
       h1: 'Buy a Business in Fortitude Valley',
@@ -349,7 +349,7 @@ export const BRISBANE: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business south brisbane',
       imageAlt: 'Glass office towers, representing the chance to buy a business in South Brisbane',
-      title: 'Buy a Business South Brisbane | Blackmont Advisory',
+      title: 'Businesses for Sale in South Brisbane: Listed & Off-Market',
       description:
         'Looking to buy a business in South Brisbane? We help you find, value and negotiate the right café, practice or service firm, working only for you.',
       h1: 'Buy a Business in South Brisbane',
@@ -485,7 +485,7 @@ export const BRISBANE: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business newstead',
       imageAlt: 'Glass office buildings, representing the chance to buy a business in Newstead',
-      title: 'Buy a Business Newstead | Blackmont Advisory',
+      title: 'Businesses for Sale in Newstead: Listed & Off-Market',
       description:
         'Want to buy a business in Newstead? We search for cafés, studios and service firms, check the numbers and negotiate the deal for you. Start your search now.',
       h1: 'Buy a Business in Newstead',
@@ -619,7 +619,7 @@ export const BRISBANE: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business west end',
       imageAlt: 'Glass office towers, representing the chance to buy a business in West End, Brisbane',
-      title: 'Buy a Business West End | Blackmont Advisory',
+      title: 'Businesses for Sale in West End: Listed & Off-Market',
       description:
         'Looking to buy a business in West End? We find independent cafés, bars and shops, verify the numbers and negotiate for you. Book a chat today.',
       h1: 'Buy a Business in West End',

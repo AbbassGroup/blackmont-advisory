@@ -118,6 +118,53 @@ export function Fees() {
   );
 }
 
+/* ── Business size ───────────────────────────────────────────── */
+
+const SIZES = [
+  {
+    title: 'Owner-operated businesses',
+    text: 'Cafés, salons, trades and services where the owner works in the business. Buyers are usually owner-operators, and the price rests on verified earnings and a well-planned handover.',
+  },
+  {
+    title: 'Mid-size businesses',
+    text: 'Companies with a manager or team in place and earnings that do not depend on the owner. Buyers include experienced operators, competitors, private investors and family offices, so we run a structured process: an information memorandum, a data room and competing offers.',
+  },
+  {
+    title: 'Larger deals and M&A',
+    text: 'Businesses that interest private equity and strategic acquirers. Deals often include earn-outs, vendor finance or the owner keeping a stake, so the terms need as much negotiation as the price.',
+    link: { href: '/resources/how-private-equity-firms-value-a-business', label: 'How private equity values a business' },
+  },
+];
+
+export function BusinessSizes() {
+  return (
+    <SectionShell
+      id='business-size'
+      tone='canvas'
+      heading='Business brokers for small and mid-size businesses'
+      intro='The right sale process depends on the size of the business. We sell owner-run businesses and established mid-size companies, and run each sale to suit the buyers it will attract.'
+    >
+      <ul className='m-0 grid list-none gap-4 p-0 min-[931px]:grid-cols-3 min-[931px]:gap-6'>
+        {SIZES.map(({ title, text, link }) => (
+          <li key={title} className='flex flex-col border-t-2 border-gilt bg-white p-6'>
+            <h3 className={cardTitle}>{title}</h3>
+            <p className={bodyText}>{text}</p>
+            {link && (
+              <LandingLink
+                href={link.href}
+                className='mt-4 inline-flex items-center gap-2 text-sm font-bold text-midnight underline decoration-gilt underline-offset-4'
+              >
+                {link.label}
+                <ArrowRight size={16} aria-hidden='true' />
+              </LandingLink>
+            )}
+          </li>
+        ))}
+      </ul>
+    </SectionShell>
+  );
+}
+
 /* ── Choosing a broker ───────────────────────────────────────── */
 
 const CHECKS: { icon: LucideIcon; title: string; text: string }[] = [

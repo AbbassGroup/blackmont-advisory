@@ -12,6 +12,9 @@ import {
   TipsSection,
   type CityLink,
 } from '@/components/landing/location-page/sections';
+import { LocalMarket } from '@/components/landing/location-page/local-market';
+import { RelatedServices } from '@/components/landing/location-page/related-services';
+import { brokerLocationBySlug } from '@/lib/data/broker-locations';
 import { BUY_STEPS, SELL_STEPS } from '@/lib/data/location-pages';
 import type { SuburbPage } from '@/lib/data/suburb-pages';
 import { absoluteUrl, breadcrumbJsonLd, buildMetadata, faqJsonLd, SITE_URL } from '@/lib/seo';
@@ -124,6 +127,7 @@ export function SuburbLanding({ page, mode, siblings }: { page: SuburbPage; mode
       />
       <CredentialsBar />
       <LocationOverview page={page} panelLabel={`Why ${sell ? 'sell' : 'buy'} with Blackmont in ${suburb}`} />
+      {page.local && <LocalMarket local={page.local} suburb={suburb} state={page.place.state} mode={mode} />}
       <StepsSection
         heading={sell ? `How we sell a ${suburb} business` : `How to buy a business in ${suburb}`}
         intro={
@@ -139,6 +143,34 @@ export function SuburbLanding({ page, mode, siblings }: { page: SuburbPage; mode
         heading={`${sell ? 'Selling' : 'Buying'} a business in ${suburb}: FAQs`}
         intro={sell ? `What ${suburb} owners ask before they sell.` : `What buyers ask about ${suburb}.`}
         tone='canvas'
+      />
+      <RelatedServices
+        place={suburb}
+        links={[
+          sell
+            ? {
+                href: `${MODES.buy.base}/${page.slug}`,
+                label: `Buy a business in ${suburb}`,
+                detail: `Businesses for sale in ${suburb}, listed and off-market, with an advisor acting for the buyer.`,
+              }
+            : {
+                href: `${MODES.sell.base}/${page.slug}`,
+                label: `Sell a business in ${suburb}`,
+                detail: `A confidential, senior-led sale for ${suburb} business owners.`,
+              },
+          // A region with its own broker page (e.g. Central Coast) links there, not to the city.
+          brokerLocationBySlug(page.slug)
+            ? {
+                href: `/business-brokers/${page.slug}`,
+                label: `Business brokers ${suburb}`,
+                detail: `Who we are, how we work and what we charge in ${suburb}.`,
+              }
+            : {
+                href: `/business-brokers/${citySlug}`,
+                label: `Business brokers in ${city}`,
+                detail: `Who we are, how we work and what we charge in ${city}.`,
+              },
+        ]}
       />
       <CityLinks
         id='nearby'

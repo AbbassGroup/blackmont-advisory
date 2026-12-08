@@ -9,10 +9,10 @@ export const RETAIL_BUSINESS: IndustryStateSet = {
   victoria: {
     keyword: 'sell a retail business victoria',
     keywords: ['sell a shop melbourne', 'sell a retail business melbourne', 'retail business broker melbourne', 'retail business for sale victoria'],
-    title: 'Sell a Retail Business in Victoria | Blackmont Advisory',
+    title: 'Sell a Retail Business in Melbourne, VIC | Blackmont',
     description:
       'Selling a retail shop in Victoria? See what Melbourne retail businesses sell for, the Retail Leases Act rules, how stock is valued and how to sell privately.',
-    h1: 'Selling a Retail Business in Victoria',
+    h1: 'Selling a Retail Business in Melbourne and Victoria',
     intro:
       'Retail businesses in Victoria typically sell for 1× to 2× EBITDA, most often between $80,000 and $400,000, plus stock, and take around 60 to 120 days to sell. In Melbourne, the lease and the location matter as much as the profit.',
     points: [
@@ -59,10 +59,10 @@ export const RETAIL_BUSINESS: IndustryStateSet = {
   'new-south-wales': {
     keyword: 'sell a retail business nsw',
     keywords: ['sell a shop sydney', 'sell a retail business sydney', 'retail business broker sydney', 'retail business for sale nsw'],
-    title: 'Sell a Retail Business in NSW | Blackmont Advisory',
+    title: 'Sell a Retail Business in Sydney, NSW | Blackmont',
     description:
       'Selling a retail shop in NSW? See what Sydney retail businesses sell for, the Retail Leases Act rules, how stock is valued and how a confidential sale works.',
-    h1: 'Selling a Retail Business in New South Wales',
+    h1: 'Selling a Retail Business in Sydney and New South Wales',
     intro:
       'Retail businesses in NSW typically sell for 1× to 2× EBITDA, most often between $80,000 and $400,000, plus stock, and take around 60 to 120 days to sell. With Sydney rents high, buyers look first at rent against sales and the lease term.',
     points: [
@@ -109,10 +109,10 @@ export const RETAIL_BUSINESS: IndustryStateSet = {
   queensland: {
     keyword: 'sell a retail business queensland',
     keywords: ['sell a shop brisbane', 'sell a retail business gold coast', 'retail business broker brisbane', 'retail business for sale queensland'],
-    title: 'Sell a Retail Business in Queensland | Blackmont Advisory',
+    title: 'Sell a Retail Business in Brisbane, QLD | Blackmont',
     description:
       'Selling a retail shop in Queensland? See what Brisbane and coastal retailers sell for, the Retail Shop Leases Act rules, stock valuation and how to sell.',
-    h1: 'Selling a Retail Business in Queensland',
+    h1: 'Selling a Retail Business in Brisbane and Queensland',
     intro:
       'Retail businesses in Queensland typically sell for 1× to 2× EBITDA, most often between $80,000 and $400,000, plus stock, and take around 60 to 120 days to sell. In tourist areas, buyers also check how seasonal the trade is.',
     points: [
@@ -159,10 +159,10 @@ export const RETAIL_BUSINESS: IndustryStateSet = {
   'western-australia': {
     keyword: 'sell a retail business perth',
     keywords: ['sell a shop perth', 'sell a retail business western australia', 'retail business broker perth', 'retail business for sale wa'],
-    title: 'Sell a Retail Business in Perth, WA | Blackmont Advisory',
+    title: 'Sell a Retail Business in Perth, WA | Blackmont',
     description:
       'Selling a retail shop in Western Australia? See what Perth retailers sell for, the WA retail lease rules, how stock is valued and how a confidential sale works.',
-    h1: 'Selling a Retail Business in Western Australia',
+    h1: 'Selling a Retail Business in Perth and Western Australia',
     intro:
       'Retail businesses in Western Australia typically sell for 1× to 2× EBITDA, most often between $80,000 and $400,000, plus stock, and take around 60 to 120 days to sell. In Perth, buyers focus on the lease, the centre or strip, and gross margin.',
     points: [

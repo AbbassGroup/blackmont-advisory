@@ -1,4 +1,4 @@
-import { LandingContainer } from '@/components/landing/presentation';
+import { LandingContainer, LandingTextLink } from '@/components/landing/presentation';
 import { EbitdaMultiples } from '@/components/seo/ebitda-multiples';
 
 type IndustrySaleMultiplesProps = {
@@ -30,7 +30,11 @@ export function IndustrySaleMultiples({
           The headline range is {multiple.trim()} EBITDA, but where you land
           inside it depends heavily on the size of the business. Larger
           businesses attract higher multiples, because buyers see less risk and
-          more management depth.
+          more management depth. To compare this with other sectors, see{' '}
+          <LandingTextLink href='/resources/ebitda-multiples-by-industry-what-your-business-might-sell-for'>
+            EBITDA multiples by industry
+          </LandingTextLink>
+          .
         </p>
 
         <EbitdaMultiples />

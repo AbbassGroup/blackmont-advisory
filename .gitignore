@@ -1,11 +1,11 @@
 # OS
 .DS_Store
-
+.mcp.json
 # Env files — never commit secrets
 **/.env
 **/.env.*
 !**/.env.example
-
+SEO-TODO.md
 # Node
 **/node_modules/
 # No root package — a stray root lockfile makes Turbopack pick the wrong

@@ -1,7 +1,25 @@
 import {
   LandingButtonLink,
   LandingContainer,
+  LandingTextLink,
 } from '@/components/landing/presentation';
+
+// Shown on every industry and industry × state page, so these articles get
+// internal links from ~50 relevant pages.
+const reading = [
+  {
+    href: '/resources/how-much-is-my-business-worth-valuation-methods',
+    label: 'Business valuation methods explained',
+  },
+  {
+    href: '/resources/ebitda-multiples-by-industry-what-your-business-might-sell-for',
+    label: 'EBITDA multiples by industry',
+  },
+  {
+    href: '/resources/how-private-equity-firms-value-a-business',
+    label: 'How private equity firms value a business',
+  },
+];
 
 const actions = [
   {
@@ -39,6 +57,21 @@ export function IndustryNextSteps() {
             </LandingButtonLink>
           </div>
         ))}
+        <nav
+          aria-label='Further reading on business value'
+          className='border-t border-white/20 pt-6 min-[931px]:col-span-2'
+        >
+          <p className='m-0 mb-2 text-[15px] font-semibold text-white/80'>Further reading</p>
+          <ul role='list' className='m-0 flex list-none flex-col gap-x-8 p-0 min-[681px]:flex-row min-[681px]:flex-wrap'>
+            {reading.map(({ href, label }) => (
+              <li key={href}>
+                <LandingTextLink href={href} tone='white' className='inline-flex min-h-11 items-center text-[15px]'>
+                  {label}
+                </LandingTextLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </LandingContainer>
     </section>
   );

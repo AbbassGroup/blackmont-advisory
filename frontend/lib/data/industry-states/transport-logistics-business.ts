@@ -10,10 +10,10 @@ export const TRANSPORT_LOGISTICS_BUSINESS: IndustryStateSet = {
   victoria: {
     keyword: 'sell a transport business victoria',
     keywords: ['sell a transport business melbourne', 'sell a logistics business melbourne', 'transport business broker melbourne', 'transport business for sale victoria'],
-    title: 'Sell a Transport Business in Victoria | Blackmont Advisory',
+    title: 'Sell a Transport Business in Melbourne, VIC | Blackmont',
     description:
       'Selling a transport or logistics business in Victoria? See what Melbourne fleets sell for, the HVNL and CoR checks buyers run, and how a private sale works.',
-    h1: 'Selling a Transport or Logistics Business in Victoria',
+    h1: 'Selling a Transport or Logistics Business in Melbourne and Victoria',
     intro:
       'Transport and logistics businesses in Victoria typically sell for 2.5× to 3.5× EBITDA, most often between $300,000 and $2 million, and take around 90 to 180 days to sell. In Victoria, contracts and compliance records decide the price.',
     points: [
@@ -60,10 +60,10 @@ export const TRANSPORT_LOGISTICS_BUSINESS: IndustryStateSet = {
   'new-south-wales': {
     keyword: 'sell a transport business nsw',
     keywords: ['sell a transport business sydney', 'sell a logistics business sydney', 'transport business broker sydney', 'transport business for sale nsw'],
-    title: 'Sell a Transport Business in NSW | Blackmont Advisory',
+    title: 'Sell a Transport Business in Sydney, NSW | Blackmont',
     description:
       'Selling a transport or logistics business in NSW? See what Sydney fleets sell for, the NHVR and CoR checks buyers run, and how a confidential sale works.',
-    h1: 'Selling a Transport or Logistics Business in New South Wales',
+    h1: 'Selling a Transport or Logistics Business in Sydney and New South Wales',
     intro:
       'Transport and logistics businesses in NSW typically sell for 2.5× to 3.5× EBITDA, most often between $300,000 and $2 million, and take around 90 to 180 days to sell. In Sydney, contracted freight and a clean compliance record attract the best buyers.',
     points: [
@@ -110,10 +110,10 @@ export const TRANSPORT_LOGISTICS_BUSINESS: IndustryStateSet = {
   queensland: {
     keyword: 'sell a transport business queensland',
     keywords: ['sell a transport business brisbane', 'sell a logistics business brisbane', 'transport business broker brisbane', 'transport business for sale queensland'],
-    title: 'Sell a Transport Business in Queensland | Blackmont Advisory',
+    title: 'Sell a Transport Business in Brisbane, QLD | Blackmont',
     description:
       'Selling a transport or logistics business in Queensland? See what Brisbane fleets sell for, the NHVR checks buyers run, and how a confidential sale works.',
-    h1: 'Selling a Transport or Logistics Business in Queensland',
+    h1: 'Selling a Transport or Logistics Business in Brisbane and Queensland',
     intro:
       'Transport and logistics businesses in Queensland typically sell for 2.5× to 3.5× EBITDA, most often between $300,000 and $2 million, and take around 90 to 180 days to sell. Long distances make route density and fleet condition key.',
     points: [
@@ -160,10 +160,10 @@ export const TRANSPORT_LOGISTICS_BUSINESS: IndustryStateSet = {
   'western-australia': {
     keyword: 'sell a transport business perth',
     keywords: ['sell a transport business western australia', 'sell a logistics business perth', 'transport business broker perth', 'transport business for sale wa'],
-    title: 'Sell a Transport Business in Perth, WA | Blackmont Advisory',
+    title: 'Sell a Transport Business in Perth, WA | Blackmont',
     description:
       'Selling a transport or logistics business in WA? See what Perth fleets sell for, the Main Roads WA rules buyers check, and how a confidential sale works.',
-    h1: 'Selling a Transport or Logistics Business in Western Australia',
+    h1: 'Selling a Transport or Logistics Business in Perth and Western Australia',
     intro:
       'Transport and logistics businesses in Western Australia typically sell for 2.5× to 3.5× EBITDA, most often between $300,000 and $2 million, and take around 90 to 180 days to sell. In WA, resources contracts and fleet condition shape the price.',
     points: [

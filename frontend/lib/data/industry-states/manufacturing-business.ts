@@ -10,10 +10,10 @@ export const MANUFACTURING_BUSINESS: IndustryStateSet = {
   victoria: {
     keyword: 'sell a manufacturing business victoria',
     keywords: ['sell a manufacturing business melbourne', 'manufacturing business broker melbourne', 'sell an engineering business victoria', 'manufacturing business for sale victoria'],
-    title: 'Sell a Manufacturing Business in VIC | Blackmont Advisory',
+    title: 'Sell a Manufacturing Business in Melbourne, VIC | Blackmont',
     description:
       'Selling a manufacturing business in Victoria? See what Melbourne manufacturers sell for, the EPA, safety and lease rules, and how a confidential sale works.',
-    h1: 'Selling a Manufacturing Business in Victoria',
+    h1: 'Selling a Manufacturing Business in Melbourne and Victoria',
     intro:
       'Manufacturing businesses in Victoria typically sell for 2× to 4× EBITDA, most often between $500,000 and $5 million, and take around 120 to 240 days to sell. Melbourne’s south-east and west hold one of the country’s largest manufacturing bases.',
     points: [
@@ -60,10 +60,10 @@ export const MANUFACTURING_BUSINESS: IndustryStateSet = {
   'new-south-wales': {
     keyword: 'sell a manufacturing business nsw',
     keywords: ['sell a manufacturing business sydney', 'manufacturing business broker sydney', 'sell an engineering business nsw', 'manufacturing business for sale nsw'],
-    title: 'Sell a Manufacturing Business in NSW | Blackmont Advisory',
+    title: 'Sell a Manufacturing Business in Sydney, NSW | Blackmont',
     description:
       'Selling a manufacturing business in NSW? See what Sydney manufacturers sell for, the EPA, SafeWork and lease rules, and how a confidential sale works.',
-    h1: 'Selling a Manufacturing Business in New South Wales',
+    h1: 'Selling a Manufacturing Business in Sydney and New South Wales',
     intro:
       'Manufacturing businesses in NSW typically sell for 2× to 4× EBITDA, most often between $500,000 and $5 million, and take around 120 to 240 days to sell. Western Sydney and the Hunter are the state’s main manufacturing regions.',
     points: [
@@ -110,10 +110,10 @@ export const MANUFACTURING_BUSINESS: IndustryStateSet = {
   queensland: {
     keyword: 'sell a manufacturing business queensland',
     keywords: ['sell a manufacturing business brisbane', 'manufacturing business broker brisbane', 'sell an engineering business queensland', 'manufacturing business for sale qld'],
-    title: 'Sell a Manufacturing Business in QLD | Blackmont Advisory',
+    title: 'Sell a Manufacturing Business in Brisbane, QLD | Blackmont',
     description:
       'Selling a manufacturing business in Queensland? See what Brisbane manufacturers sell for, the environment, safety and lease rules, and how a sale works.',
-    h1: 'Selling a Manufacturing Business in Queensland',
+    h1: 'Selling a Manufacturing Business in Brisbane and Queensland',
     intro:
       'Manufacturing businesses in Queensland typically sell for 2× to 4× EBITDA, most often between $500,000 and $5 million, and take around 120 to 240 days to sell. South East Queensland’s industrial corridors attract steady buyer interest.',
     points: [
@@ -160,10 +160,10 @@ export const MANUFACTURING_BUSINESS: IndustryStateSet = {
   'western-australia': {
     keyword: 'sell a manufacturing business perth',
     keywords: ['sell a manufacturing business wa', 'manufacturing business broker perth', 'sell an engineering business perth', 'manufacturing business for sale western australia'],
-    title: 'Sell a Manufacturing Business in WA | Blackmont Advisory',
+    title: 'Sell a Manufacturing Business in Perth, WA | Blackmont',
     description:
       'Selling a manufacturing business in WA? See what Perth manufacturers sell for, the DWER, WorkSafe and lease rules, and how a confidential sale works.',
-    h1: 'Selling a Manufacturing Business in Western Australia',
+    h1: 'Selling a Manufacturing Business in Perth and Western Australia',
     intro:
       'Manufacturing businesses in Western Australia typically sell for 2× to 4× EBITDA, most often between $500,000 and $5 million, and take around 120 to 240 days to sell. In Perth, many manufacturers serve the resources sector.',
     points: [

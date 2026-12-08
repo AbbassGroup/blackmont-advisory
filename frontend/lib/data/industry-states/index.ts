@@ -9,6 +9,8 @@ import { ECOMMERCE_BUSINESS } from './ecommerce-business';
 import { CHILDCARE_CENTRE } from './childcare-centre';
 import { TRANSPORT_LOGISTICS_BUSINESS } from './transport-logistics-business';
 import { HAIR_AND_BEAUTY_SALON } from './hair-and-beauty-salon';
+import { DENTAL_PRACTICE } from './dental-practice';
+import { MEDICAL_PRACTICE } from './medical-practice';
 import {
   INDUSTRY_STATES,
   type IndustryState,
@@ -31,12 +33,25 @@ const BY_INDUSTRY: Record<string, IndustryStateSet> = {
   'childcare-centre': CHILDCARE_CENTRE,
   'transport-logistics-business': TRANSPORT_LOGISTICS_BUSINESS,
   'hair-and-beauty-salon': HAIR_AND_BEAUTY_SALON,
+  'dental-practice': DENTAL_PRACTICE,
+  'medical-practice': MEDICAL_PRACTICE,
 };
 
 /** "Selling a Café or Restaurant in Australia" → "Café or Restaurant". */
 export const industryLabel = (h1: string) => h1.replace(/^Selling an? /, '').replace(/ in Australia$/, '');
 
-export const aOrAn = (word: string) => (/^[aeiou]/i.test(word) ? 'an' : 'a');
+/** "a café", "an allied…", and for acronyms by sound: "a GP", "an NDIS". */
+export const aOrAn = (word: string) => {
+  const first = word.split(/[\s/]/)[0];
+  if (first.length > 1 && first === first.toUpperCase() && /[A-Z]/.test(first)) {
+    return /^[AEFHILMNORSX]/.test(first) ? 'an' : 'a';
+  }
+  return /^[aeiou]/i.test(word) ? 'an' : 'a';
+};
+
+/** Lower-case a label for use mid-sentence, keeping acronyms: "GP / Medical Practice" → "GP / medical practice". */
+export const lowerLabel = (label: string) =>
+  label.replace(/[A-Za-zÀ-ÿ]+/g, (w) => (w.length > 1 && w === w.toUpperCase() ? w : w.toLowerCase()));
 
 export const stateBySlug = (slug: string) => INDUSTRY_STATES.find((s) => s.slug === slug);
 
@@ -63,6 +78,6 @@ export function industryStateLinks(industry: string, label: string, exclude?: st
     state: s.city,
     stateAbbr: s.abbr,
     outline: s.name,
-    cta: `Selling ${aOrAn(label)} ${label.toLowerCase()} in ${s.abbr}`,
+    cta: `Selling ${aOrAn(label)} ${lowerLabel(label)} in ${s.abbr}`,
   }));
 }

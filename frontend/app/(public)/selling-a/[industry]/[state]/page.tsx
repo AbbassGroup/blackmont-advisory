@@ -13,8 +13,12 @@ import { OwnershipTransfer } from '../_components/ownership-transfer';
 import { BuyerChecks } from '../_components/buyer-checks';
 import { IndustryFaqs } from '../_components/faqs';
 import { IndustryNextSteps } from '../_components/next-steps';
+import { IndustryBuyerRegister } from '../_components/buyer-register';
+import { IndustryRelatedGuides } from '../_components/related-guides';
+import { LandingTextLink } from '@/components/landing/presentation';
+import { INDUSTRY_CASE_STUDIES } from '@/lib/data/industry-case-studies';
 import { industryBySlug } from '@/lib/data/industry-benchmarks';
-import { aOrAn, industryLabel, industryStateCopy, industryStateLinks, industryStateParams } from '@/lib/data/industry-states';
+import { aOrAn, industryLabel, industryStateCopy, industryStateLinks, industryStateParams, lowerLabel } from '@/lib/data/industry-states';
 import { absoluteUrl, breadcrumbJsonLd, buildMetadata, faqJsonLd, SITE_URL } from '@/lib/seo';
 
 type PageProps = { params: Promise<{ industry: string; state: string }> };
@@ -110,6 +114,13 @@ export default async function IndustryStatePage({ params }: PageProps) {
           {copy.market.map((paragraph) => (
             <p key={paragraph} className={bodyText}>{paragraph}</p>
           ))}
+          <p className={bodyText}>
+            For national multiples, price ranges and the full sale process, see our guide to{' '}
+            <LandingTextLink href={nationalPath}>
+              selling {aOrAn(label)} {lowerLabel(label)}
+            </LandingTextLink>
+            .
+          </p>
         </div>
       </SectionShell>
 
@@ -131,7 +142,8 @@ export default async function IndustryStatePage({ params }: PageProps) {
       />
       <OwnershipTransfer transfer={copy.transfer} />
       <BuyerChecks items={page.buyerChecks} heading={`What ${state.adjective} buyers will ask for`} />
-      <IndustryFaqs items={copy.faqs} heading={`Selling ${aOrAn(label)} ${label.toLowerCase()} in ${state.name}: FAQs`} />
+      <IndustryBuyerRegister label={label} place={state.name} />
+      <IndustryFaqs items={copy.faqs} heading={`Selling ${aOrAn(label)} ${lowerLabel(label)} in ${state.name}: FAQs`} />
       <CityLinks
         id='other-states'
         heading={`${label} sales in other states`}
@@ -139,6 +151,8 @@ export default async function IndustryStatePage({ params }: PageProps) {
         cities={otherStates}
       />
       <IndustryNextSteps />
+      {/* Real deals in this sector where we have them; always shows "Last updated". */}
+      <IndustryRelatedGuides industries={[]} guides={[]} caseStudies={INDUSTRY_CASE_STUDIES[page.slug]} />
     </div>
   );
 }

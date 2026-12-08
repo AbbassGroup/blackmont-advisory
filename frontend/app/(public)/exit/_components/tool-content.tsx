@@ -79,6 +79,10 @@ export const BENCHMARK_FAQS: Faq[] = [
   {
     q: 'What is an EBITDA multiple?',
     a: 'It is the number buyers multiply a business’s yearly earnings by to arrive at a price. EBITDA is earnings before interest, tax, depreciation and amortisation. A business with steady EBITDA in a sector buyers like will attract a higher multiple.',
+    link: {
+      href: '/resources/ebitda-multiples-by-industry-what-your-business-might-sell-for',
+      label: 'EBITDA multiples by industry',
+    },
   },
   {
     q: 'What is the EBIT formula?',

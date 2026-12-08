@@ -7,17 +7,19 @@ import { ClosingCta } from '@/components/landing/tabbed-page/closing-cta';
 import { breadcrumbJsonLd, buildMetadata, faqJsonLd, webAppJsonLd } from '@/lib/seo';
 import { FAQS, PAGE_PATH } from './_components/content';
 import { ValuationBanner } from './_components/banner';
-import { Calculator, Formula, ValueDrivers } from './_components/sections';
+import { Calculator, Formula, IndustryValues, Methods, ValueDrivers } from './_components/sections';
 
-// Primary: "free business valuation calculator" (title, H1, meta).
+// Primary: "business valuation", "how much is my business worth", "business
+// valuation calculator" (title, H1, meta). This is the main valuation page:
+// the valuation-methods article targets "valuation methods" and links here.
 // Secondary: "what is my business worth", "value your business",
 // "business valuation formula", "how to value a small business", "EBIT formula".
 const DESCRIPTION =
-  'What is my business worth? Use our business valuation calculator to value your business in minutes, with the valuation formula and multiples explained.';
+  'How much is my business worth? Free business valuation calculator for Australian businesses, plus the formula, valuation methods and multiples by industry.';
 
 export const metadata: Metadata = buildMetadata({
   path: PAGE_PATH,
-  title: 'Business Valuation Calculator | Blackmont Advisory',
+  title: 'Business Valuation Calculator: How Much Is My Business Worth?',
   description: DESCRIPTION,
 });
 
@@ -68,6 +70,8 @@ export default function ValuationPage() {
 
       <Formula />
       <ValueDrivers />
+      <Methods />
+      <IndustryValues />
       <FaqSection
         faqs={FAQS}
         heading='Business valuation FAQs'
