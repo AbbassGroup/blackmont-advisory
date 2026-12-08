@@ -219,7 +219,7 @@ export default function Deals() {
         )}
       </section>
 
-      {imDialogOpen && <ImHistoryDialog open onOpenChange={(open) => { if (!open) { historyRequest.current += 1; setImDialogOpen(false); } }} logs={imLogs} loading={imLoading} error={imError} onRetry={() => void openImHistory(historyDeal)} businessName={historyDeal?.businessName || historyDeal?.title} token={user?.token || ''} />}
+      {imDialogOpen && <ImHistoryDialog open onOpenChange={(open) => { if (!open) { historyRequest.current += 1; setImDialogOpen(false); } }} logs={imLogs} loading={imLoading} error={imError} onRetry={() => void openImHistory(historyDeal)} businessName={historyDeal?.businessName || historyDeal?.title} token={user?.token || ''} showAccessControls={false} />}
     </AdminPageLayout>
   );
 }

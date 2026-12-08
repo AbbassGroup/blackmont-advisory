@@ -8,7 +8,7 @@ const ProspectNote = require('../models/ProspectNote');
 const auth = require('../middleware/auth.middleware');
 const fetchBusinessNames = require('../utils/fetchBusinessNames');
 const fetchProspects = require('../utils/fetchProspects');
-const { filterApprovedProspects } = require('../utils/approvedProspects');
+const { enrichApprovedProspects } = require('../utils/approvedProspects');
 
 // Returns the listing if the admin owns it (or is superadmin); otherwise sends
 // the error response and returns null so the caller can `return`.
@@ -89,8 +89,7 @@ router.get('/:listingId/prospects', auth, async (req, res) => {
     let prospects = [];
     try {
       prospects = await fetchProspects(listing.deal);
-      // Hide unapproved NDAs (pending or rejected).
-      prospects = await filterApprovedProspects(req.params.listingId, prospects);
+      prospects = await enrichApprovedProspects(req.params.listingId, prospects);
     } catch (e) {
       console.error('Deal prospects fetch failed:', e.message);
       prospects = [];
@@ -104,6 +103,9 @@ router.get('/:listingId/prospects', auth, async (req, res) => {
         lastName: p.lastName || '',
         email: p.email || '',
         phone: p.phone || '',
+        enquiryId: p.enquiryId,
+        imRevoked: p.imRevoked,
+        imSharedAt: p.imSharedAt,
       })),
     });
   } catch (err) {

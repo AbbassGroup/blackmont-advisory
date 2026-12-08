@@ -59,6 +59,8 @@ interface ImHistoryDialogProps {
   onRevokeToggle?: (enquiryId: string, revoked: boolean) => void;
   /** Hide the Email column (vendors must not see prospect PII). */
   hideEmail?: boolean;
+  /** Admins manage access from the prospect list; vendors still use this dialog. */
+  showAccessControls?: boolean;
   /**
    * Builds the revoke endpoint for an enquiry. Defaults to the broker endpoint;
    * the vendor portal passes its own scoped path.
@@ -187,6 +189,7 @@ export function ImHistoryDialog({
   businessName,
   onRevokeToggle,
   hideEmail = false,
+  showAccessControls = true,
   revokePath = (enquiryId: string) => `/api/listings/im-revoke/${enquiryId}`,
 }: ImHistoryDialogProps) {
   const prefix = useId();
@@ -201,9 +204,12 @@ export function ImHistoryDialog({
     setAccessError('');
   }, [logs]);
 
-  const grouped = groupLogsByPerson(logs);
-  const columnCount = hideEmail ? 7 : 8;
-  const isRevoked = (person: GroupedPerson) => person.enquiryId in localRevoked ? localRevoked[person.enquiryId] : person.imRevoked;
+  const columnCount = (hideEmail ? 7 : 8) - (showAccessControls ? 0 : 2);
+  const isRevoked = (person: GroupedPerson) => person.enquiryId in localRevoked ? localRevoked[person.enquiryId] : person.imRevoked || person.autoExpired;
+  // Stable sorting preserves the existing latest-activity order within each access group.
+  const grouped = groupLogsByPerson(logs).sort(
+    (first, second) => Number(isRevoked(first)) - Number(isRevoked(second)),
+  );
 
   const handleToggleAccess = async (person: GroupedPerson) => {
     if (!person.enquiryId || !token || togglingIds.has(person.enquiryId)) return;
@@ -236,7 +242,9 @@ export function ImHistoryDialog({
         <DialogHeader className='shrink-0 border-b border-advisory-rule p-6 pr-16 min-[681px]:p-8 min-[681px]:pr-20'>
           <DialogTitle className='m-0 font-advisory-heading text-[23px] leading-[1.35] font-bold tracking-normal text-midnight'>IM view history</DialogTitle>
           <DialogDescription className='mt-2 break-words text-sm leading-[1.75] text-ink'>
-            {businessName ? `Views and access for ${businessName}.` : 'Review prospect views and manage Information Memorandum access.'}
+            {showAccessControls
+              ? businessName ? `Views and access for ${businessName}.` : 'Review prospect views and manage Information Memorandum access.'
+              : businessName ? `IM viewing activity for ${businessName}.` : 'Review Information Memorandum viewing activity.'}
           </DialogDescription>
         </DialogHeader>
         <DialogClose asChild>
@@ -244,7 +252,7 @@ export function ImHistoryDialog({
         </DialogClose>
         {accessError && <p role='alert' className='m-0 shrink-0 border-b border-advisory-rule bg-red-50 px-6 py-3 text-sm leading-[1.75] text-red-800 min-[681px]:px-8'>{accessError}</p>}
 
-        <div role='region' aria-label='IM views and access records' aria-busy={loading} tabIndex={0} className='min-h-0 flex-1 overflow-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gilt'>
+        <div role='region' aria-label={showAccessControls ? 'IM views and access records' : 'IM view records'} aria-busy={loading} tabIndex={0} className='min-h-0 flex-1 overflow-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gilt'>
           {loading ? (
             <div className='px-6 min-[681px]:px-8'>
               <p role='status' className='sr-only'>Loading IM view history.</p>
@@ -262,8 +270,8 @@ export function ImHistoryDialog({
               <p className='mt-2 mb-0 text-sm leading-[1.75] text-ink'>Prospects will appear here when IM access is granted or they open their memorandum.</p>
             </div>
           ) : (
-            <table className={cn('w-full text-left text-sm leading-[1.65]', hideEmail ? 'min-w-[900px]' : 'min-w-[1060px]')}>
-              <caption className='sr-only'>Prospects, memorandum views, access expiry and access controls.</caption>
+            <table className={cn('w-full text-left text-sm leading-[1.65] whitespace-nowrap', showAccessControls ? hideEmail ? 'min-w-[900px]' : 'min-w-[1060px]' : 'min-w-[800px]')}>
+              <caption className='sr-only'>{showAccessControls ? 'Prospects, memorandum views, access expiry and access controls.' : 'Prospects and memorandum viewing activity.'}</caption>
               <thead className='sticky top-0 z-10 border-b border-advisory-rule bg-canvas text-midnight'>
                 <tr>
                   <th scope='col' className='w-14 px-2 py-4'><span className='sr-only'>View details</span></th>
@@ -272,8 +280,8 @@ export function ImHistoryDialog({
                   {!hideEmail && <th scope='col' className='px-4 py-4 font-semibold'>Email</th>}
                   <th scope='col' className='px-4 py-4 font-semibold'>Views</th>
                   <th scope='col' className='px-4 py-4 font-semibold'>Last viewed</th>
-                  <th scope='col' className='px-4 py-4 font-semibold'>Expiry</th>
-                  <th scope='col' className='px-4 py-4 text-center font-semibold'>Access</th>
+                  {showAccessControls && <th scope='col' className='px-4 py-4 font-semibold'>Expiry</th>}
+                  {showAccessControls && <th scope='col' className='px-4 py-4 text-center font-semibold'>Access</th>}
                 </tr>
               </thead>
               <tbody className='divide-y divide-advisory-rule'>
@@ -290,17 +298,17 @@ export function ImHistoryDialog({
                           {person.viewCount > 1 && <button type='button' aria-expanded={expanded} aria-controls={expanded ? detailId : undefined} aria-label={`${expanded ? 'Hide' : 'Show'} individual views for ${person.name}`} onClick={() => setExpandedPerson(expanded ? null : person.key)} className='inline-flex size-10 cursor-pointer items-center justify-center text-ink hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt'>{expanded ? <ChevronDown aria-hidden='true' className='size-4' /> : <ChevronRight aria-hidden='true' className='size-4' />}</button>}
                         </td>
                         <td className='min-w-40 px-4 py-5 align-top font-medium text-midnight'>{person.businessName}</td>
-                        <td className='min-w-32 px-4 py-5 align-top text-midnight'>{person.name}</td>
-                        {!hideEmail && <td className='break-all px-4 py-5 align-top'>{person.email}</td>}
+                        <td className='w-48 px-4 py-5 align-top text-midnight'><span className='line-clamp-2 w-40 break-words whitespace-normal' title={person.name}>{person.name}</span></td>
+                        {!hideEmail && <td className='w-64 px-4 py-5 align-top'><span className='block w-56 truncate' title={person.email}>{person.email}</span></td>}
                         <td className='px-4 py-5 align-top whitespace-nowrap tabular-nums'>{person.viewCount} {person.viewCount === 1 ? 'view' : 'views'}</td>
                         <td className='px-4 py-5 align-top'>{person.lastViewedAt ? <FormatLocalTime dateStr={person.lastViewedAt} /> : <span className='whitespace-nowrap'>Not viewed yet</span>}</td>
-                        <td className='px-4 py-5 align-top'>{expiry ? <span className={cn('inline-flex whitespace-nowrap px-2.5 py-1 text-xs leading-[1.5] font-medium', expiry.color)}>{expiry.label}</span> : '—'}</td>
-                        <td className='px-4 py-3 align-top'>
+                        {showAccessControls && <td className='px-4 py-5 align-top'>{expiry ? <span className={cn('inline-flex whitespace-nowrap px-2.5 py-1 text-xs leading-[1.5] font-medium', expiry.color)}>{expiry.label}</span> : '—'}</td>}
+                        {showAccessControls && <td className='px-4 py-3 align-top'>
                           <div className='flex min-h-10 items-center justify-center gap-2'>
                             <span aria-hidden='true' className='inline-flex size-4 shrink-0 items-center'>{toggling && <Loader2 className='size-4 animate-spin motion-reduce:animate-none' />}</span>
                             <Switch checked={!revoked} onCheckedChange={() => void handleToggleAccess(person)} disabled={!person.enquiryId || !token || toggling} aria-label={`IM access for ${person.name}`} className='shadow-none focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-gilt' />
                           </div>
-                        </td>
+                        </td>}
                       </tr>
                       {expanded && <tr className='bg-canvas/60'><td colSpan={columnCount} className='px-6 py-4 min-[681px]:px-8'><div id={detailId}><p className='mt-0 mb-3 text-xs font-semibold text-midnight'>Individual views for {person.name}</p><ol className='m-0 flex list-none flex-col gap-3 p-0'>{person.views.map((view, viewIndex) => <li key={view._id} className='flex flex-wrap items-start gap-x-5 gap-y-1 text-xs leading-[1.75] text-ink'><span className='min-w-16'>View {person.views.length - viewIndex}</span><FormatLocalTime dateStr={view.createdAt} /></li>)}</ol></div></td></tr>}
                     </Fragment>
