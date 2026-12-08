@@ -12,7 +12,7 @@ const ProspectNote = require('../models/ProspectNote');
 const vendorAuth = require('../middleware/vendorAuth.middleware');
 const fetchProspects = require('../utils/fetchProspects');
 const fetchBusinessNames = require('../utils/fetchBusinessNames');
-const { filterApprovedProspects } = require('../utils/approvedProspects');
+const { enrichApprovedProspects } = require('../utils/approvedProspects');
 
 const signVendorToken = (vendor) =>
   jwt.sign(
@@ -144,8 +144,8 @@ router.get('/deal', vendorAuth, async (req, res) => {
   }
 });
 
-// GET /api/vendor/deal/prospects — Nexar prospects + categories, PII stripped.
-// Vendors only ever receive name + category (never email/phone).
+// GET /api/vendor/deal/prospects — prospects, categories and IM access.
+// Vendors never receive prospect email/phone.
 router.get('/deal/prospects', vendorAuth, async (req, res) => {
   try {
     const listing = await Listing.findById(req.listingId).select('deal').lean();
@@ -156,8 +156,7 @@ router.get('/deal/prospects', vendorAuth, async (req, res) => {
     let prospects = [];
     try {
       prospects = await fetchProspects(listing.deal);
-      // Approved NDAs only.
-      prospects = await filterApprovedProspects(req.listingId, prospects);
+      prospects = await enrichApprovedProspects(req.listingId, prospects);
     } catch (e) {
       console.error('Vendor prospects fetch failed:', e.message);
       prospects = [];
@@ -172,12 +171,15 @@ router.get('/deal/prospects', vendorAuth, async (req, res) => {
       if (!(c.prospectId in catMap)) catMap[c.prospectId] = c.category;
     }
 
-    // Strip PII — name + category only.
+    // Strip contact details; expose only the fields needed by the vendor table.
     const safe = (prospects || []).map((p) => ({
       _id: p._id,
       firstName: p.firstName || '',
       lastName: p.lastName || '',
       category: catMap[p._id] || null,
+      enquiryId: p.enquiryId,
+      imRevoked: p.imRevoked,
+      imSharedAt: p.imSharedAt,
     }));
 
     return res.json(safe);
@@ -251,14 +253,40 @@ router.patch('/deal/im-revoke/:enquiryId', vendorAuth, async (req, res) => {
       return res.status(400).json({ error: '"revoked" must be a boolean' });
     }
 
-    const enquiry = await Enquiry.findById(req.params.enquiryId);
+    const scope = {
+      _id: req.params.enquiryId,
+      listingId: req.listingId,
+      source: 'Confidentiality Agreement',
+      ndaStatus: 'approved',
+    };
+    const existing = await Enquiry.findOne(scope).lean();
+    if (!existing) {
+      return res.status(404).json({ error: 'Approved enquiry not found for this deal' });
+    }
+
+    const updateData = { imRevoked: revoked };
+    if (!revoked) updateData.imSharedAt = new Date(); // fresh 30-day window
+
+    if (req.body.allForProspect === true) {
+      const email = (existing.email || '').trim().toLowerCase();
+      if (!email) return res.status(400).json({ error: 'Prospect email is required' });
+      await Enquiry.updateMany({
+        listingId: req.listingId,
+        source: 'Confidentiality Agreement',
+        ndaStatus: 'approved',
+        $expr: { $eq: [{ $toLower: { $trim: { input: { $ifNull: ['$email', ''] } } } }, email] },
+      }, { $set: updateData });
+      return res.json({
+        success: true,
+        imRevoked: revoked,
+        imSharedAt: updateData.imSharedAt || existing.imSharedAt || existing.updatedAt || null,
+      });
+    }
+
+    const enquiry = await Enquiry.findOneAndUpdate(scope, updateData, { new: true });
     if (!enquiry) {
       return res.status(404).json({ error: 'Enquiry not found' });
     }
-
-    enquiry.imRevoked = revoked;
-    if (!revoked) enquiry.imSharedAt = new Date(); // fresh 30-day window
-    await enquiry.save();
 
     return res.json({
       success: true,

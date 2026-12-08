@@ -204,9 +204,12 @@ export function ImHistoryDialog({
     setAccessError('');
   }, [logs]);
 
-  const grouped = groupLogsByPerson(logs);
   const columnCount = (hideEmail ? 7 : 8) - (showAccessControls ? 0 : 2);
-  const isRevoked = (person: GroupedPerson) => person.enquiryId in localRevoked ? localRevoked[person.enquiryId] : person.imRevoked;
+  const isRevoked = (person: GroupedPerson) => person.enquiryId in localRevoked ? localRevoked[person.enquiryId] : person.imRevoked || person.autoExpired;
+  // Stable sorting preserves the existing latest-activity order within each access group.
+  const grouped = groupLogsByPerson(logs).sort(
+    (first, second) => Number(isRevoked(first)) - Number(isRevoked(second)),
+  );
 
   const handleToggleAccess = async (person: GroupedPerson) => {
     if (!person.enquiryId || !token || togglingIds.has(person.enquiryId)) return;
@@ -267,7 +270,7 @@ export function ImHistoryDialog({
               <p className='mt-2 mb-0 text-sm leading-[1.75] text-ink'>Prospects will appear here when IM access is granted or they open their memorandum.</p>
             </div>
           ) : (
-            <table className={cn('w-full text-left text-sm leading-[1.65]', showAccessControls ? hideEmail ? 'min-w-[900px]' : 'min-w-[1060px]' : 'min-w-[800px]')}>
+            <table className={cn('w-full text-left text-sm leading-[1.65] whitespace-nowrap', showAccessControls ? hideEmail ? 'min-w-[900px]' : 'min-w-[1060px]' : 'min-w-[800px]')}>
               <caption className='sr-only'>{showAccessControls ? 'Prospects, memorandum views, access expiry and access controls.' : 'Prospects and memorandum viewing activity.'}</caption>
               <thead className='sticky top-0 z-10 border-b border-advisory-rule bg-canvas text-midnight'>
                 <tr>
@@ -290,13 +293,13 @@ export function ImHistoryDialog({
                   const detailId = `${prefix}-views-${index}`;
                   return (
                     <Fragment key={person.key}>
-                      <tr className={cn('transition-colors duration-150 motion-reduce:transition-none', showAccessControls && revoked ? 'bg-red-50/40 hover:bg-red-50/60' : 'hover:bg-canvas/50')}>
+                      <tr className={cn('transition-colors duration-150 motion-reduce:transition-none', revoked ? 'bg-red-50/40 hover:bg-red-50/60' : 'hover:bg-canvas/50')}>
                         <td className='px-2 py-3 align-top'>
                           {person.viewCount > 1 && <button type='button' aria-expanded={expanded} aria-controls={expanded ? detailId : undefined} aria-label={`${expanded ? 'Hide' : 'Show'} individual views for ${person.name}`} onClick={() => setExpandedPerson(expanded ? null : person.key)} className='inline-flex size-10 cursor-pointer items-center justify-center text-ink hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt'>{expanded ? <ChevronDown aria-hidden='true' className='size-4' /> : <ChevronRight aria-hidden='true' className='size-4' />}</button>}
                         </td>
                         <td className='min-w-40 px-4 py-5 align-top font-medium text-midnight'>{person.businessName}</td>
-                        <td className='min-w-32 px-4 py-5 align-top text-midnight'>{person.name}</td>
-                        {!hideEmail && <td className='break-all px-4 py-5 align-top'>{person.email}</td>}
+                        <td className='w-48 px-4 py-5 align-top text-midnight'><span className='line-clamp-2 w-40 break-words whitespace-normal' title={person.name}>{person.name}</span></td>
+                        {!hideEmail && <td className='w-64 px-4 py-5 align-top'><span className='block w-56 truncate' title={person.email}>{person.email}</span></td>}
                         <td className='px-4 py-5 align-top whitespace-nowrap tabular-nums'>{person.viewCount} {person.viewCount === 1 ? 'view' : 'views'}</td>
                         <td className='px-4 py-5 align-top'>{person.lastViewedAt ? <FormatLocalTime dateStr={person.lastViewedAt} /> : <span className='whitespace-nowrap'>Not viewed yet</span>}</td>
                         {showAccessControls && <td className='px-4 py-5 align-top'>{expiry ? <span className={cn('inline-flex whitespace-nowrap px-2.5 py-1 text-xs leading-[1.5] font-medium', expiry.color)}>{expiry.label}</span> : '—'}</td>}

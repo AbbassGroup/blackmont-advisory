@@ -277,9 +277,9 @@ export default function ProspectsPage() {
           <div className='p-6 min-[681px]:p-8'><h2 className='m-0 text-base font-semibold text-midnight'>{query ? 'No matching prospects' : 'No prospects found for this deal'}</h2><p className='mt-2 mb-0 text-sm leading-[1.75] text-ink'>{query ? 'Try another name, email address or phone number.' : 'Prospects appear here once their NDA has been approved.'}</p>{query && <LandingButton variant='outline' size='compact' className='mt-5' onClick={() => setSearch('')}>Clear search</LandingButton>}</div>
         ) : (
           <div role='region' aria-label='Registered buyer table' tabIndex={0} className='min-w-0 overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gilt'>
-            <table className='w-full min-w-[1150px] text-left text-sm leading-[1.65]'>
+            <table className='w-full min-w-[1150px] text-left text-sm leading-[1.65] whitespace-nowrap'>
               <caption className='sr-only'>Approved prospects, contact details, interest categories, notes, IM expiry and access controls.</caption>
-              <thead className='border-b border-advisory-rule bg-canvas text-midnight'><tr>{['Name', 'Phone', 'Email', 'Category', 'Notes', 'Expiry', 'Actions'].map((heading) => <th key={heading} scope='col' className='px-5 py-4 font-semibold'>{heading}</th>)}</tr></thead>
+              <thead className='border-b border-advisory-rule bg-canvas text-midnight'><tr>{['Name', 'Phone', 'Email', 'Category', 'Notes', 'Actions', 'Expiry'].map((heading) => <th key={heading} scope='col' className='px-5 py-4 font-semibold whitespace-nowrap'>{heading}</th>)}</tr></thead>
               <tbody className='divide-y divide-advisory-rule'>
                 {sortedProspects.map((prospect) => {
                   const name = prospectName(prospect);
@@ -289,9 +289,9 @@ export default function ProspectsPage() {
                   const togglingAccess = accessBusy.has(prospect.enquiryId || '');
                   return (
                     <tr key={prospect._id} className={cn('transition-colors duration-150 motion-reduce:transition-none', access.enabled ? 'hover:bg-canvas/50' : 'bg-red-50/40 hover:bg-red-50/60')}>
-                      <td className='min-w-44 px-5 py-5 align-top font-semibold text-midnight'>{name}</td>
+                      <td className='w-[200px] px-5 py-5 align-top font-semibold text-midnight'><span className='line-clamp-2 w-40 break-words whitespace-normal' title={name}>{name}</span></td>
                       <td className='px-5 py-5 align-top whitespace-nowrap text-ink'>{prospect.phone || '—'}</td>
-                      <td className='break-all px-5 py-5 align-top text-ink'>{prospect.email || '—'}</td>
+                      <td className='w-[264px] px-5 py-5 align-top text-ink'><span className='block w-56 truncate' title={prospect.email}>{prospect.email || '—'}</span></td>
                       <td className='px-5 py-3 align-top'>
                         <label htmlFor={`category-${prospect._id}`} className='sr-only'>Interest category for {name}</label>
                         <select id={`category-${prospect._id}`} value={categories[prospect._id] || ''} disabled={categoryBusy.has(prospect._id)} onChange={(event) => void handleCategorySelect(prospect._id, event.target.value)} className={cn('h-10 w-36 cursor-pointer rounded-none border border-advisory-input bg-white px-3 py-2 font-advisory-body text-sm text-midnight outline-none focus:border-gilt disabled:cursor-wait disabled:opacity-60', category?.color)}>
@@ -299,18 +299,18 @@ export default function ProspectsPage() {
                         </select>
                       </td>
                       <td className='px-5 py-3 align-top'>
-                        <button type='button' onClick={() => { setActiveProspect(prospect); setNotesOpen(true); }} className='inline-flex min-h-10 cursor-pointer items-center gap-2 px-2 text-sm font-medium text-midnight transition-colors duration-150 hover:bg-canvas hover:text-gilt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt motion-reduce:transition-none' aria-label={`Open notes for ${name}`}>
+                        <button type='button' onClick={() => { setActiveProspect(prospect); setNotesOpen(true); }} className='inline-flex min-h-10 cursor-pointer items-center gap-2 px-2 text-sm font-medium whitespace-nowrap text-midnight transition-colors duration-150 hover:bg-canvas hover:text-gilt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt motion-reduce:transition-none' aria-label={`Open notes for ${name}`}>
                           <StickyNote aria-hidden='true' className='size-4 shrink-0' />{notesLoading ? 'Loading notes…' : notesError ? 'View notes' : noteCount ? `${noteCount} ${noteCount === 1 ? 'note' : 'notes'}` : 'Add note'}
                         </button>
-                      </td>
-                      <td className='px-5 py-5 align-top'>
-                        <span className={cn('inline-flex whitespace-nowrap px-2.5 py-1 text-xs leading-[1.5] font-medium', access.color)} title={access.expiresAt !== null ? `Expires ${new Date(access.expiresAt).toLocaleString('en-AU')}` : undefined}>{access.label}</span>
                       </td>
                       <td className='px-5 py-3 align-top'>
                         <div className='flex min-h-10 items-center gap-3' aria-busy={togglingAccess}>
                           <Switch checked={access.enabled} onCheckedChange={() => void handleAccessToggle(prospect)} disabled={!prospect.enquiryId || !user?.token || togglingAccess} aria-label={`IM access for ${name}`} title={access.enabled ? 'Revoke IM access' : 'Restore IM access for 30 days'} className='shadow-none focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-gilt' />
                           {togglingAccess ? <Loader2 aria-label='Updating IM access' className='size-4 animate-spin motion-reduce:animate-none' /> : <span className='whitespace-nowrap text-xs text-ink'>IM access</span>}
                         </div>
+                      </td>
+                      <td className='px-5 py-5 align-top'>
+                        <span className={cn('inline-flex whitespace-nowrap px-2.5 py-1 text-xs leading-[1.5] font-medium', access.color)} title={access.expiresAt !== null ? `Expires ${new Date(access.expiresAt).toLocaleString('en-AU')}` : undefined}>{access.label}</span>
                       </td>
                     </tr>
                   );

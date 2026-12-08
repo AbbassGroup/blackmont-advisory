@@ -737,8 +737,7 @@ router.patch('/im-revoke/:enquiryId', auth, async (req, res) => {
     }
 
     // A prospect row represents one buyer, who may have submitted multiple
-    // approved NDAs. Update all their links for this deal together. The vendor
-    // history dialog continues to manage individual enquiries as before.
+    // approved NDAs. Update all their links for this deal together.
     if (req.body.allForProspect === true) {
       const email = (existing.email || '').trim().toLowerCase();
       if (!email) return res.status(400).json({ error: 'Prospect email is required' });

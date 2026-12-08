@@ -5,10 +5,10 @@ const ProspectCategory = require('../models/ProspectCategory');
 const ImNotificationPref = require('../models/ImNotificationPref');
 const Vendor = require('../models/Vendor');
 const ProspectNote = require('../models/ProspectNote');
-const Enquiry = require('../models/Enquiry');
 const auth = require('../middleware/auth.middleware');
 const fetchBusinessNames = require('../utils/fetchBusinessNames');
 const fetchProspects = require('../utils/fetchProspects');
+const { enrichApprovedProspects } = require('../utils/approvedProspects');
 
 // Returns the listing if the admin owns it (or is superadmin); otherwise sends
 // the error response and returns null so the caller can `return`.
@@ -89,33 +89,7 @@ router.get('/:listingId/prospects', auth, async (req, res) => {
     let prospects = [];
     try {
       prospects = await fetchProspects(listing.deal);
-      // Access comes from approved NDAs, including prospects with no view
-      // logs. If a buyer has multiple approvals, show their latest unrevoked
-      // grant so an older working link is not hidden by a newer revoked one.
-      const approved = await Enquiry.find(
-        { listingId: req.params.listingId, source: 'Confidentiality Agreement', ndaStatus: 'approved' },
-        { email: 1, imRevoked: 1, imSharedAt: 1, updatedAt: 1 },
-      ).sort({ createdAt: -1, _id: -1 }).lean();
-      const accessByEmail = new Map();
-      const sharedAt = (record) => new Date(record.imSharedAt || record.updatedAt || 0).getTime();
-      for (const enquiry of approved) {
-        const email = (enquiry.email || '').trim().toLowerCase();
-        if (!email) continue;
-        const current = accessByEmail.get(email);
-        if (!current || (!enquiry.imRevoked && (current.imRevoked || sharedAt(enquiry) > sharedAt(current)))) {
-          accessByEmail.set(email, enquiry);
-        }
-      }
-      prospects = prospects.flatMap((prospect) => {
-        const enquiry = accessByEmail.get((prospect?.email || '').trim().toLowerCase());
-        if (!enquiry) return [];
-        return [{
-          ...prospect,
-          enquiryId: enquiry._id,
-          imRevoked: Boolean(enquiry.imRevoked),
-          imSharedAt: enquiry.imSharedAt || enquiry.updatedAt || null,
-        }];
-      });
+      prospects = await enrichApprovedProspects(req.params.listingId, prospects);
     } catch (e) {
       console.error('Deal prospects fetch failed:', e.message);
       prospects = [];
