@@ -1,39 +1,34 @@
 'use client';
 
-import { useEffect, useSyncExternalStore } from 'react';
-import { createPortal } from 'react-dom';
+import { useEffect } from 'react';
 
 /**
- * Turns the page white when a screenshot shortcut is pressed — the screenshot
+ * Blurs the document when a screenshot shortcut is pressed — the screenshot
  * equivalent of the Ctrl+P print block in app/(viewer)/layout.tsx.
  *
  * - Windows: Print Screen, and the Windows key (so Win+Shift+S / Win+PrtSc
- *   capture a blank page — the OS swallows the final key, so we act on Win).
+ *   capture a blurred document — the OS swallows the final key, so we act on Win).
  * - macOS: Cmd+Shift held (Cmd+Shift+3/4/5 never reach the page).
  *
- * The page is plain white, with no message, like a blocked print. After a
- * confirmed attempt it stays white until the reader clicks or presses
- * Enter/Escape. Browsers cannot see third-party capture apps (Loom,
- * ShareX…) or phone screenshots, so those are out of reach.
+ * Only elements marked `data-screenshot-protected` (the document itself) are
+ * blurred and faded; the header, sidebar and contents stay put so the reader
+ * isn't left on a blank page. No message is shown. After a confirmed attempt
+ * the document stays blurred until the reader clicks or presses Enter/Escape;
+ * while blurred, clicks only restore it (links inside can't be hit).
+ * Browsers cannot see third-party capture apps (Loom, ShareX…) or phone
+ * screenshots, so those are out of reach.
  *
  * The backend PDF viewer (backend/utils/emailTemplates.js) carries a plain-JS
  * copy of this logic — keep the two in step.
  */
 const ATTR = 'data-screenshot-block';
-const ID = 'screenshot-block';
-const CSS = `html[${ATTR}] body > *:not(#${ID}) { visibility: hidden !important; }
-#${ID} { display: none; }
-html[${ATTR}] #${ID} { display: flex; }`;
+const CSS = `html[${ATTR}] [data-screenshot-protected] { filter: blur(24px) !important; opacity: 0.5 !important; pointer-events: none !important; user-select: none !important; transition: none !important; }`;
 const CLIPBOARD_NOTICE = 'Screenshots are not permitted on this confidential document.';
 
-const subscribeNoop = () => () => {};
 const isModifier = (key: string) => ['Meta', 'OS', 'Shift', 'Control', 'Alt', 'AltGraph'].includes(key);
 
 export function ScreenshotBlock() {
-  const isClient = useSyncExternalStore(subscribeNoop, () => true, () => false);
-
   useEffect(() => {
-    if (!isClient) return;
     const root = document.documentElement;
     const nav = navigator as Navigator & { userAgentData?: { platform?: string } };
     const isWindows = /win/i.test(nav.userAgentData?.platform || nav.platform || '');
@@ -103,15 +98,7 @@ export function ScreenshotBlock() {
       window.removeEventListener('focus', onFocus);
       root.removeAttribute(ATTR);
     };
-  }, [isClient]);
+  }, []);
 
-  return (
-    <>
-      <style>{CSS}</style>
-      {isClient && createPortal(
-        <div id={ID} aria-hidden='true' className='pointer-events-auto fixed inset-0 z-[2147483647] bg-white' />,
-        document.body,
-      )}
-    </>
-  );
+  return <style>{CSS}</style>;
 }

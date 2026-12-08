@@ -358,10 +358,9 @@ const viewImTemplate = (title, docsJson) => {
     
     @media print { body { display: none !important; } }
 
-    /* Screenshot block: the page turns white on screenshot keys (see script). */
-    html[data-screenshot-block] body > *:not(#screenshot-block) { visibility: hidden !important; }
-    #screenshot-block { display: none; position: fixed; inset: 0; z-index: 2147483647; background: #fff; }
-    html[data-screenshot-block] #screenshot-block { display: block; }
+    /* Screenshot block: the pages blur on screenshot keys (see script); the
+       header and document list stay visible. */
+    html[data-screenshot-block] #scroll-area { filter: blur(24px) !important; opacity: 0.5 !important; pointer-events: none !important; transition: none !important; }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
@@ -385,7 +384,6 @@ const viewImTemplate = (title, docsJson) => {
     </div>
     <div id="scroll-area"></div>
   </div>
-  <div id="screenshot-block" aria-hidden="true"></div>
   <script>
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -613,8 +611,8 @@ const viewImTemplate = (title, docsJson) => {
 
     // Screenshot block — plain-JS copy of frontend/components/im/screenshot-block.tsx
     // (keep in step). Windows: Print Screen + the Windows key (Win+Shift+S,
-    // Win+PrtSc). macOS: Cmd+Shift held (Cmd+Shift+3/4/5). The page turns white;
-    // after a confirmed attempt it stays white until the reader clicks.
+    // Win+PrtSc). macOS: Cmd+Shift held (Cmd+Shift+3/4/5). The pages blur;
+    // after a confirmed attempt they stay blurred until the reader clicks.
     (function () {
       var ATTR = 'data-screenshot-block';
       var root = document.documentElement;

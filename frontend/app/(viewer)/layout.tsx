@@ -20,7 +20,7 @@ export default function ViewerLayout({
       <style>{`@media print {
         .im-viewer-content { display: none !important; }
       }`}</style>
-      {/* Same idea for screenshots: the page turns white on screenshot keys. */}
+      {/* Same idea for screenshots: the document blurs on screenshot keys. */}
       <ScreenshotBlock />
       <div className='im-viewer-content min-h-dvh bg-canvas'>
         {children}

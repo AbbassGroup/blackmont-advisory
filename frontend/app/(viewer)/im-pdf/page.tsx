@@ -9,7 +9,7 @@ import { LandingTheme } from '@/components/landing/landing-theme';
 const PdfPages = dynamic(() => import('@/components/im/pdf-pages').then((module) => module.PdfPages), { ssr: false, loading: () => <PdfLoading /> });
 
 function PdfFrame({ children }: { children: React.ReactNode }) {
-  return <LandingTheme className='min-h-dvh select-none bg-canvas px-4 py-6 text-sm min-[681px]:px-6 min-[681px]:py-8 min-[681px]:text-sm' onContextMenu={(event) => event.preventDefault()}><main className='mx-auto w-full max-w-4xl'>{children}</main></LandingTheme>;
+  return <LandingTheme className='min-h-dvh select-none bg-canvas px-4 py-6 text-sm min-[681px]:px-6 min-[681px]:py-8 min-[681px]:text-sm' onContextMenu={(event) => event.preventDefault()}><main data-screenshot-protected className='mx-auto w-full max-w-4xl'>{children}</main></LandingTheme>;
 }
 
 function ImPdfViewer() {

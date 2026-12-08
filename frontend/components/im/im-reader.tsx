@@ -104,7 +104,7 @@ export function ImReader({
             <ul className='m-0 flex min-h-0 flex-1 list-none flex-col gap-1 overflow-y-auto overscroll-contain p-0 pr-1'>{navItems.map((item) => <li key={item.id}><button type='button' aria-current={activeId === item.id ? 'location' : undefined} onClick={() => go(item.id)} className={navClass(item.id)}>{item.label}</button></li>)}</ul>
           </nav>
         )}
-        <div className='min-w-0 flex-1 overflow-hidden bg-white font-sans text-base min-[681px]:border min-[681px]:border-advisory-rule'>
+        <div data-screenshot-protected className='min-w-0 flex-1 overflow-hidden bg-white font-sans text-base min-[681px]:border min-[681px]:border-advisory-rule'>
           <ImDocument sections={sections} editable={false} kind={kind} brokerEmail={brokerEmail} templateId={templateId} />
         </div>
       </div>
