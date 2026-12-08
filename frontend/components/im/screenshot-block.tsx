@@ -11,8 +11,9 @@ import { createPortal } from 'react-dom';
  *   capture a blank page — the OS swallows the final key, so we act on Win).
  * - macOS: Cmd+Shift held (Cmd+Shift+3/4/5 never reach the page).
  *
- * After a confirmed attempt the page stays white until the reader clicks or
- * presses Enter/Escape. Browsers cannot see third-party capture apps (Loom,
+ * The page is plain white, with no message, like a blocked print. After a
+ * confirmed attempt it stays white until the reader clicks or presses
+ * Enter/Escape. Browsers cannot see third-party capture apps (Loom,
  * ShareX…) or phone screenshots, so those are out of reach.
  *
  * The backend PDF viewer (backend/utils/emailTemplates.js) carries a plain-JS
@@ -108,9 +109,7 @@ export function ScreenshotBlock() {
     <>
       <style>{CSS}</style>
       {isClient && createPortal(
-        <div id={ID} role='status' aria-live='polite' className='pointer-events-auto fixed inset-0 z-[2147483647] cursor-pointer items-center justify-center bg-white p-6 text-center text-sm text-neutral-500'>
-          Screenshots are disabled for this document. Click anywhere to continue.
-        </div>,
+        <div id={ID} aria-hidden='true' className='pointer-events-auto fixed inset-0 z-[2147483647] bg-white' />,
         document.body,
       )}
     </>

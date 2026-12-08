@@ -360,8 +360,8 @@ const viewImTemplate = (title, docsJson) => {
 
     /* Screenshot block: the page turns white on screenshot keys (see script). */
     html[data-screenshot-block] body > *:not(#screenshot-block) { visibility: hidden !important; }
-    #screenshot-block { display: none; position: fixed; inset: 0; z-index: 2147483647; background: #fff; color: #737373; font-size: 14px; align-items: center; justify-content: center; text-align: center; padding: 24px; cursor: pointer; }
-    html[data-screenshot-block] #screenshot-block { display: flex; }
+    #screenshot-block { display: none; position: fixed; inset: 0; z-index: 2147483647; background: #fff; }
+    html[data-screenshot-block] #screenshot-block { display: block; }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
@@ -385,7 +385,7 @@ const viewImTemplate = (title, docsJson) => {
     </div>
     <div id="scroll-area"></div>
   </div>
-  <div id="screenshot-block" role="status" aria-live="polite">Screenshots are disabled for this document. Click anywhere to continue.</div>
+  <div id="screenshot-block" aria-hidden="true"></div>
   <script>
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
