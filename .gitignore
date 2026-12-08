@@ -6,6 +6,7 @@
 **/.env.*
 !**/.env.example
 SEO-TODO.md
+sitemap.csv
 # Node
 **/node_modules/
 # No root package — a stray root lockfile makes Turbopack pick the wrong
