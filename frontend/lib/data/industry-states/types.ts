@@ -49,7 +49,7 @@ export type IndustryStateCopy = {
   market: string[];
   /** H2 + 3 paragraphs on the state's lease, licensing and transfer rules. */
   transfer: { heading: string; body: string[] };
-  /** Four state-specific FAQs; each answer opens with a direct answer. */
+  /** State-specific FAQs (usually four); each answer opens with a direct answer. */
   faqs: { q: string; a: string }[];
 };
 

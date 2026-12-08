@@ -10,10 +10,10 @@ export const ALLIED_HEALTH_PRACTICE: IndustryStateSet = {
   victoria: {
     keyword: 'sell an allied health practice victoria',
     keywords: ['sell a physiotherapy practice melbourne', 'sell a dental practice melbourne', 'allied health business broker melbourne', 'health practice for sale victoria'],
-    title: 'Sell an Allied Health Practice in VIC | Blackmont Advisory',
+    title: 'Sell an Allied Health Practice in Melbourne, VIC | Blackmont',
     description:
       'Selling an allied health practice in Victoria? See what Melbourne clinics sell for, the registration, records and lease rules, and how a private sale works.',
-    h1: 'Selling an Allied Health Practice in Victoria',
+    h1: 'Selling an Allied Health Practice in Melbourne and Victoria',
     intro:
       'Allied health practices in Victoria typically sell for 3× to 5× EBITDA, most often between $400,000 and $2 million, and take around 90 to 180 days to sell. In Melbourne, corporate groups and private equity backed buyers compete for multi-practitioner clinics.',
     points: [
@@ -54,16 +54,20 @@ export const ALLIED_HEALTH_PRACTICE: IndustryStateSet = {
         q: 'Will corporate groups be interested in my practice?',
         a: 'Often, if it has several practitioners, steady referrals and does not depend on you. Smaller owner-led practices usually suit individual practitioner buyers. We approach both under a confidentiality agreement.',
       },
+      {
+        q: 'Do you also sell dental, GP and medical practices in Melbourne?',
+        a: 'Yes. We act on dental practices, GP clinics and medical centres in Melbourne and across Victoria, as well as allied health practices. Buyers look at billings or production by practitioner, doctor and dentist agreements, equipment and the lease, and we approach them under a confidentiality agreement in the same way.',
+      },
     ],
   },
 
   'new-south-wales': {
     keyword: 'sell an allied health practice nsw',
     keywords: ['sell a physiotherapy practice sydney', 'sell a dental practice sydney', 'allied health business broker sydney', 'health practice for sale nsw'],
-    title: 'Sell an Allied Health Practice in NSW | Blackmont Advisory',
+    title: 'Sell an Allied Health Practice in Sydney, NSW | Blackmont',
     description:
       'Selling an allied health practice in NSW? See what Sydney clinics sell for, the NSW health records and registration rules, and how a confidential sale works.',
-    h1: 'Selling an Allied Health Practice in New South Wales',
+    h1: 'Selling an Allied Health Practice in Sydney and New South Wales',
     intro:
       'Allied health practices in NSW typically sell for 3× to 5× EBITDA, most often between $400,000 and $2 million, and take around 90 to 180 days to sell. Sydney’s large population and active corporate buyers make demand for multi-practitioner clinics strong.',
     points: [
@@ -104,16 +108,20 @@ export const ALLIED_HEALTH_PRACTICE: IndustryStateSet = {
         q: 'Do you have an office in Sydney?',
         a: 'No. Our office is in Melbourne. We work with NSW practice owners by phone and video, meet in person when a deal needs it, and reach buyers across Australia.',
       },
+      {
+        q: 'Do you also sell dental, GP and medical practices in Sydney?',
+        a: 'Yes. We act on dental practices, GP clinics and medical centres in Sydney and across New South Wales, as well as allied health practices. Buyers look at billings or production by practitioner, doctor and dentist agreements, equipment and the lease, and we approach them under a confidentiality agreement in the same way.',
+      },
     ],
   },
 
   queensland: {
     keyword: 'sell an allied health practice queensland',
     keywords: ['sell a physiotherapy practice brisbane', 'sell a dental practice brisbane', 'allied health business broker brisbane', 'health practice for sale queensland'],
-    title: 'Sell an Allied Health Practice in QLD | Blackmont Advisory',
+    title: 'Sell an Allied Health Practice in Brisbane, QLD | Blackmont',
     description:
       'Selling an allied health practice in Queensland? See what Brisbane and coastal clinics sell for, the registration and records rules, and how a sale works.',
-    h1: 'Selling an Allied Health Practice in Queensland',
+    h1: 'Selling an Allied Health Practice in Brisbane and Queensland',
     intro:
       'Allied health practices in Queensland typically sell for 3× to 5× EBITDA, most often between $400,000 and $2 million, and take around 90 to 180 days to sell. Population growth in South East Queensland keeps buyer demand strong.',
     points: [
@@ -154,16 +162,20 @@ export const ALLIED_HEALTH_PRACTICE: IndustryStateSet = {
         q: 'Do you have an office in Queensland?',
         a: 'No. Our office is in Melbourne. We work with Queensland practice owners by phone and video, meet in person when a deal needs it, and reach buyers across Australia.',
       },
+      {
+        q: 'Do you also sell dental, GP and medical practices in Brisbane?',
+        a: 'Yes. We act on dental practices, GP clinics and medical centres in Brisbane and across Queensland, as well as allied health practices. Buyers look at billings or production by practitioner, doctor and dentist agreements, equipment and the lease, and we approach them under a confidentiality agreement in the same way.',
+      },
     ],
   },
 
   'western-australia': {
     keyword: 'sell an allied health practice perth',
     keywords: ['sell an allied health practice wa', 'sell a physiotherapy practice perth', 'allied health business broker perth', 'health practice for sale western australia'],
-    title: 'Sell an Allied Health Practice in WA | Blackmont Advisory',
+    title: 'Sell an Allied Health Practice in Perth, WA | Blackmont',
     description:
       'Selling an allied health practice in WA? See what Perth clinics sell for, the registration, records and lease rules, and how a confidential sale works.',
-    h1: 'Selling an Allied Health Practice in Western Australia',
+    h1: 'Selling an Allied Health Practice in Perth and Western Australia',
     intro:
       'Allied health practices in Western Australia typically sell for 3× to 5× EBITDA, most often between $400,000 and $2 million, and take around 90 to 180 days to sell. In Perth, buyers focus on practitioner depth and how much the owner treats.',
     points: [
@@ -203,6 +215,10 @@ export const ALLIED_HEALTH_PRACTICE: IndustryStateSet = {
       {
         q: 'Do you have an office in Perth?',
         a: 'No. Our office is in Melbourne. We work with WA practice owners by phone and video, meet in person when a deal needs it, and reach buyers across Australia.',
+      },
+      {
+        q: 'Do you also sell dental, GP and medical practices in Perth?',
+        a: 'Yes. We act on dental practices, GP clinics and medical centres in Perth and across Western Australia, as well as allied health practices. Buyers look at billings or production by practitioner, doctor and dentist agreements, equipment and the lease, and we approach them under a confidentiality agreement in the same way.',
       },
     ],
   },

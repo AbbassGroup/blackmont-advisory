@@ -4,12 +4,12 @@ export const PAGE_PATH = '/business-valuation';
 
 export const FAQS: Faq[] = [
   {
-    q: 'What is my business worth?',
+    q: 'How much is my business worth?',
     a: 'For most Australian small and medium businesses, the answer is normalised EBITDA multiplied by a multiple that reflects the industry, size and risk of the business. Our calculator gives you an indicative range in a few minutes.',
     link: { href: '#calculator', label: 'Use the calculator' },
   },
   {
-    q: 'How do I calculate my business worth?',
+    q: 'How do I value my business?',
     a: 'Work out your normalised earnings by adding back the owner’s personal and one-off expenses to EBITDA. Then multiply by a multiple for your industry and size, and adjust for risks such as owner dependency, a short lease or reliance on one customer.',
     link: { href: '#formula', label: 'See the formula step by step' },
   },
@@ -17,6 +17,27 @@ export const FAQS: Faq[] = [
     q: 'What is the business valuation formula?',
     a: 'Business value = normalised EBITDA × earnings multiple. Small businesses with under $100k in EBITDA typically sell for around 0.8× to 1.8×, while businesses earning $1M to $2.5M are more often in the 3× to 5× range.',
     link: { href: '#formula', label: 'See multiples by business size' },
+  },
+  {
+    q: 'Is the business valuation calculator free?',
+    a: 'Yes. The calculator is free and gives you an indicative range straight away. If you want a figure you can rely on for a sale, a Blackmont advisor can prepare a confidential appraisal that looks at your lease, customers, staff and records.',
+    link: { href: '/selling-a-business#enquire', label: 'Ask for an appraisal' },
+  },
+  {
+    q: 'What are the main business valuation methods?',
+    a: 'Most Australian SMEs are valued on an earnings multiple. Asset-based valuations suit businesses whose worth sits mainly in equipment or property, and discounted cash flow is used more for larger businesses with predictable long-term earnings.',
+    link: {
+      href: '/resources/how-much-is-my-business-worth-valuation-methods',
+      label: 'Business valuation methods explained',
+    },
+  },
+  {
+    q: 'How do private equity firms value a business?',
+    a: 'Private equity buyers start from EBITDA and an earnings multiple, then test the price against the debt the business can carry, the return they need and how they expect to exit in a few years.',
+    link: {
+      href: '/resources/how-private-equity-firms-value-a-business',
+      label: 'How private equity firms value a business',
+    },
   },
   {
     q: 'What is the EBIT formula?',

@@ -15,6 +15,7 @@ import {
   TipsSection,
   cityLinksFor,
 } from '@/components/landing/location-page/sections';
+import { RelatedServices, cityServiceLinks } from '@/components/landing/location-page/related-services';
 import { BUY_LOCATIONS, BUY_STEPS, buyLocationBySlug } from '@/lib/data/location-pages';
 import { BUY_SUBURBS, buySuburbBySlug, suburbHrefsFor } from '@/lib/data/suburb-pages';
 import { SuburbLanding, suburbMetadata } from '@/components/landing/location-page/suburb-page';
@@ -115,6 +116,7 @@ export default async function BuyLocationPage({ params }: PageProps) {
         intro={`What buyers ask us most about buying a business in ${city}.`}
         tone='white'
       />
+      <RelatedServices place={city} links={cityServiceLinks(page.slug, city, 'buy')} />
       <CityLinks
         heading='Buying a business in other cities'
         intro='Independent buy-side advice, wherever you want to buy.'

@@ -21,6 +21,12 @@ const nextConfig: NextConfig = {
       // Resources are split into tabs; the old index pages point at the matching tab.
       // Query strings (e.g. ?page=2) carry over automatically.
       { source: '/resources', destination: '/resources/blogs', permanent: true },
+      // Duplicate 'how long to sell' article merged into the guide (SEO step 5.1).
+      {
+        source: '/resources/how-long-to-sell-a-business-timeline',
+        destination: '/guides/how-long-does-it-take-to-sell-a-business',
+        permanent: true,
+      },
     ];
   },
   images: {

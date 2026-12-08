@@ -14,6 +14,7 @@ import {
   TipsSection,
   cityLinksFor,
 } from '@/components/landing/location-page/sections';
+import { RelatedServices, cityServiceLinks } from '@/components/landing/location-page/related-services';
 import { SELL_LOCATIONS, SELL_STEPS, sellLocationBySlug } from '@/lib/data/location-pages';
 import { SELL_SUBURBS, sellSuburbBySlug, suburbHrefsFor } from '@/lib/data/suburb-pages';
 import { SuburbLanding, suburbMetadata } from '@/components/landing/location-page/suburb-page';
@@ -106,6 +107,7 @@ export default async function SellLocationPage({ params }: PageProps) {
         intro={`What ${city} business owners ask us most before they sell.`}
         tone='white'
       />
+      <RelatedServices place={city} links={cityServiceLinks(page.slug, city, 'sell')} />
       <CityLinks
         heading='Selling a business in other cities'
         intro='The same confidential, senior-led sale process, wherever your business is.'

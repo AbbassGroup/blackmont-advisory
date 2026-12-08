@@ -10,10 +10,10 @@ export const CHILDCARE_CENTRE: IndustryStateSet = {
   victoria: {
     keyword: 'sell a childcare centre victoria',
     keywords: ['sell a childcare centre melbourne', 'childcare business broker melbourne', 'sell an oshc service victoria', 'childcare centre for sale victoria'],
-    title: 'Sell a Childcare Centre in Victoria | Blackmont Advisory',
+    title: 'Sell a Childcare Centre in Melbourne, VIC | Blackmont',
     description:
       'Selling a childcare centre in Victoria? See what Melbourne centres sell for, how approvals transfer under the NQF, and how a confidential sale is run.',
-    h1: 'Selling a Childcare Centre in Victoria',
+    h1: 'Selling a Childcare Centre in Melbourne and Victoria',
     intro:
       'Childcare centres in Victoria typically sell for 3× to 5× EBITDA, most often between $500,000 and $3 million, and take around 120 to 240 days to sell. In Victoria, occupancy, your NQS rating and the approval transfer set the price and the timeline.',
     points: [
@@ -60,10 +60,10 @@ export const CHILDCARE_CENTRE: IndustryStateSet = {
   'new-south-wales': {
     keyword: 'sell a childcare centre nsw',
     keywords: ['sell a childcare centre sydney', 'childcare business broker sydney', 'sell an oshc service nsw', 'childcare centre for sale nsw'],
-    title: 'Sell a Childcare Centre in NSW | Blackmont Advisory',
+    title: 'Sell a Childcare Centre in Sydney, NSW | Blackmont',
     description:
       'Selling a childcare centre in NSW? See what Sydney centres sell for, how NQF approvals and CCS transfer, and how a confidential sale is run from start to end.',
-    h1: 'Selling a Childcare Centre in New South Wales',
+    h1: 'Selling a Childcare Centre in Sydney and New South Wales',
     intro:
       'Childcare centres in NSW typically sell for 3× to 5× EBITDA, most often between $500,000 and $3 million, and take around 120 to 240 days to sell. In Sydney, high property costs make the lease and occupancy the first things buyers test.',
     points: [
@@ -110,10 +110,10 @@ export const CHILDCARE_CENTRE: IndustryStateSet = {
   queensland: {
     keyword: 'sell a childcare centre queensland',
     keywords: ['sell a childcare centre brisbane', 'childcare business broker brisbane', 'sell a childcare centre gold coast', 'childcare centre for sale queensland'],
-    title: 'Sell a Childcare Centre in Queensland | Blackmont Advisory',
+    title: 'Sell a Childcare Centre in Brisbane, QLD | Blackmont',
     description:
       'Selling a childcare centre in Queensland? See what Brisbane and coastal centres sell for, how NQF approvals transfer, and how a confidential sale works.',
-    h1: 'Selling a Childcare Centre in Queensland',
+    h1: 'Selling a Childcare Centre in Brisbane and Queensland',
     intro:
       'Childcare centres in Queensland typically sell for 3× to 5× EBITDA, most often between $500,000 and $3 million, and take around 120 to 240 days to sell. In growing Queensland catchments, occupancy and local supply shape the price.',
     points: [
@@ -160,10 +160,10 @@ export const CHILDCARE_CENTRE: IndustryStateSet = {
   'western-australia': {
     keyword: 'sell a childcare centre perth',
     keywords: ['sell a childcare centre western australia', 'childcare business broker perth', 'sell an oshc service wa', 'childcare centre for sale wa'],
-    title: 'Sell a Childcare Centre in Perth, WA | Blackmont Advisory',
+    title: 'Sell a Childcare Centre in Perth, WA | Blackmont',
     description:
       'Selling a childcare centre in Western Australia? See what Perth centres sell for, how NQF approvals transfer in WA, and how a confidential sale is run.',
-    h1: 'Selling a Childcare Centre in Western Australia',
+    h1: 'Selling a Childcare Centre in Perth and Western Australia',
     intro:
       'Childcare centres in Western Australia typically sell for 3× to 5× EBITDA, most often between $500,000 and $3 million, and take around 120 to 240 days to sell. In Perth, occupancy, staffing and the lease drive buyer interest.',
     points: [

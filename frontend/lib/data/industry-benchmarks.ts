@@ -1,3 +1,9 @@
+import { DENTAL_PRACTICE } from '@/lib/data/industry-pages/dental-practice';
+import { MEDICAL_PRACTICE } from '@/lib/data/industry-pages/medical-practice';
+import { NDIS_PROVIDER } from '@/lib/data/industry-pages/ndis-provider';
+import { CLEANING_BUSINESS } from '@/lib/data/industry-pages/cleaning-business';
+import { FITNESS_BUSINESS } from '@/lib/data/industry-pages/fitness-business';
+
 export const CONTENT_UPDATED = '2026-09-01';
 
 export interface IndustryFaq {
@@ -129,6 +135,10 @@ export const INDUSTRY_BENCHMARKS: IndustryBenchmark[] = [
         {
           q: 'Should I renovate before I sell?',
           a: 'A deep clean, working equipment and tidy presentation pay for themselves. A full refit rarely does. Buyers price on profit and lease first, then adjust for what they expect to spend.',
+        },
+        {
+          q: 'How do I sell my café?',
+          a: 'Start with a realistic appraisal, then check your lease term and options, because buyers and their lenders look at the lease first. Prepare clean figures and a weekly takings history, then market the café confidentially to qualified buyers. Most cafés sell for 0.8× to 1.5× EBITDA and take around 90 to 150 days.',
         },
       ],
       reviewed: true,
@@ -437,10 +447,10 @@ export const INDUSTRY_BENCHMARKS: IndustryBenchmark[] = [
       h1: 'Selling an Allied Health Practice in Australia',
       pageTitle: 'Sell an Allied Health Practice: Value & Multiples',
       metaDescription:
-        'What do physiotherapy, dental, psychology and other allied health practices sell for in Australia? Typical multiples, price ranges, and what buyers examine.',
+        'What do physiotherapy, psychology, podiatry and other allied health practices sell for in Australia? Typical multiples, price ranges and what buyers examine.',
       covers: 'allied health',
       heroNote:
-        'If you own a physiotherapy, dental, psychology, podiatry, optometry or similar practice, this page covers what yours is likely worth, what buyers examine, and what tends to move the number up or down.',
+        'If you own a physiotherapy, psychology, podiatry, optometry or similar practice, this page covers what yours is likely worth, what buyers examine, and what tends to move the number up or down. Dental practices and GP clinics have their own guides.',
       intro:
         'Allied health practices sell for 3× to 5× EBITDA, most often between $400,000 and $2 million, and typically take 90 to 180 days. Demand is as strong as any sector in the Australian market, driven by corporate groups and private equity backed acquirers building multi-site networks.',
       insightAside:
@@ -506,10 +516,24 @@ export const INDUSTRY_BENCHMARKS: IndustryBenchmark[] = [
           q: 'Will a corporate group pay more than an individual buyer?',
           a: 'Often, particularly above roughly $1 million in EBITDA where a practice fits an existing network. Corporates also run longer due diligence and more structured terms, so the headline number and the net outcome are not always the same thing.',
         },
+        {
+          q: 'How do I exit an allied health practice?',
+          a: 'Plan it one to three years out if you can. Reduce the share of clinical work you do yourself, put practitioners on agreements with restraints, and keep billing records clean by funding source. Then choose your buyer: an associate, an individual practitioner or a corporate group. Each suits a different handover and price.',
+        },
+        {
+          q: 'Do you sell dental practices?',
+          a: 'Yes. Dental practices are valued on the same earnings basis, usually 3× to 5× normalised EBITDA. Buyers look closely at production by dentist, chairs and imaging equipment, health fund agreements and the active recall base. Our guide to selling a dental practice covers it in detail.',
+        },
+        {
+          q: 'Do you sell GP and medical practices?',
+          a: 'Yes. For general practices and medical centres, buyers focus on how many doctors are contracted and on what terms, the billing mix, accreditation and the payroll tax position. Our guide to selling a GP or medical practice covers it in detail.',
+        },
       ],
       reviewed: true,
     },
   },
+  DENTAL_PRACTICE,
+  MEDICAL_PRACTICE,
   {
     name: 'Manufacturing',
     multi: '2× - 4×',
@@ -599,6 +623,10 @@ export const INDUSTRY_BENCHMARKS: IndustryBenchmark[] = [
         {
           q: 'What happens to employee entitlements at settlement?',
           a: 'Accrued leave and long service leave are normally accounted for through a price adjustment, with the buyer recognising the transferred entitlements. In a long-established manufacturer these figures can be significant, so they should be quantified early.',
+        },
+        {
+          q: 'How do I sell a manufacturing business?',
+          a: 'Allow six to twelve months. Get your financials, customer contracts, plant and equipment register and workforce details in order, decide whether the premises are part of the sale, and approach trade, private equity and individual buyers confidentially. Most manufacturing businesses sell for 2× to 4× EBITDA and take 120 to 240 days.',
         },
       ],
       reviewed: true,
@@ -976,10 +1004,17 @@ export const INDUSTRY_BENCHMARKS: IndustryBenchmark[] = [
           q: 'Is my Instagram following worth anything?',
           a: 'Only if it transfers. A business account with a following built around the salon carries value. A personal account built around you as an individual stylist does not, because it leaves with you.',
         },
+        {
+          q: 'How do I sell a beauty salon?',
+          a: 'Show buyers that clients belong to the salon rather than to you: booking data by stylist or therapist, rebooking rates and staff who are staying. Check your lease and any council registration, then market the salon confidentially. Most hair and beauty businesses sell for 1.5× to 2.5× EBITDA and take around 60 to 120 days.',
+        },
       ],
       reviewed: true,
     },
   },
+  NDIS_PROVIDER,
+  CLEANING_BUSINESS,
+  FITNESS_BUSINESS,
 ];
 
 export function publishedIndustryPages(): (IndustryBenchmark & {

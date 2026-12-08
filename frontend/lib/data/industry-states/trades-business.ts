@@ -10,10 +10,10 @@ export const TRADES_BUSINESS: IndustryStateSet = {
   victoria: {
     keyword: 'sell a trades business victoria',
     keywords: ['sell a plumbing business melbourne', 'sell an electrical business melbourne', 'trade business broker melbourne', 'trades business for sale victoria'],
-    title: 'Sell a Trades Business in Victoria | Blackmont Advisory',
+    title: 'Sell a Trades Business in Melbourne, VIC | Blackmont',
     description:
       'Selling a plumbing, electrical or HVAC business in Victoria? See what Melbourne trades businesses sell for, the licensing rules and how to sell privately.',
-    h1: 'Selling a Trades Business in Victoria',
+    h1: 'Selling a Trades Business in Melbourne and Victoria',
     intro:
       'Trades businesses in Victoria typically sell for 2× to 4.5× EBITDA, most often between $200,000 and $1 million, and take around 60 to 90 days to sell. In Melbourne, licensed staff and recurring commercial work are what lift a business to the top of that range.',
     points: [
@@ -60,10 +60,10 @@ export const TRADES_BUSINESS: IndustryStateSet = {
   'new-south-wales': {
     keyword: 'sell a trades business nsw',
     keywords: ['sell a plumbing business sydney', 'sell an electrical business sydney', 'trade business broker sydney', 'trades business for sale nsw'],
-    title: 'Sell a Trades Business in NSW | Blackmont Advisory',
+    title: 'Sell a Trades Business in Sydney, NSW | Blackmont',
     description:
       'Selling a plumbing, electrical or HVAC business in NSW? See what Sydney trades businesses sell for, the NSW licensing rules and how a confidential sale works.',
-    h1: 'Selling a Trades Business in New South Wales',
+    h1: 'Selling a Trades Business in Sydney and New South Wales',
     intro:
       'Trades businesses in NSW typically sell for 2× to 4.5× EBITDA, most often between $200,000 and $1 million, and take around 60 to 90 days to sell. In Sydney, buyers pay most for licensed teams and recurring commercial maintenance work.',
     points: [
@@ -110,10 +110,10 @@ export const TRADES_BUSINESS: IndustryStateSet = {
   queensland: {
     keyword: 'sell a trades business queensland',
     keywords: ['sell a plumbing business brisbane', 'sell an electrical business brisbane', 'trade business broker brisbane', 'trades business for sale queensland'],
-    title: 'Sell a Trades Business in Queensland | Blackmont Advisory',
+    title: 'Sell a Trades Business in Brisbane, QLD | Blackmont',
     description:
       'Selling a trades business in Queensland? See what Brisbane and coastal trades businesses sell for, QBCC and electrical licensing rules, and how to sell.',
-    h1: 'Selling a Trades Business in Queensland',
+    h1: 'Selling a Trades Business in Brisbane and Queensland',
     intro:
       'Trades businesses in Queensland typically sell for 2× to 4.5× EBITDA, most often between $200,000 and $1 million, and take around 60 to 90 days to sell. Population growth across South East Queensland keeps buyer demand strong.',
     points: [
@@ -160,10 +160,10 @@ export const TRADES_BUSINESS: IndustryStateSet = {
   'western-australia': {
     keyword: 'sell a trades business perth',
     keywords: ['sell a trades business western australia', 'sell an electrical business perth', 'trade business broker perth', 'trades business for sale wa'],
-    title: 'Sell a Trades Business in Perth, WA | Blackmont Advisory',
+    title: 'Sell a Trades Business in Perth, WA | Blackmont',
     description:
       'Selling a trades business in Western Australia? See what Perth trades businesses sell for, WA licensing rules buyers check, and how a confidential sale works.',
-    h1: 'Selling a Trades Business in Western Australia',
+    h1: 'Selling a Trades Business in Perth and Western Australia',
     intro:
       'Trades businesses in Western Australia typically sell for 2× to 4.5× EBITDA, most often between $200,000 and $1 million, and take around 60 to 90 days to sell. In Perth, licensed staff and commercial or resources-sector work add the most value.',
     points: [

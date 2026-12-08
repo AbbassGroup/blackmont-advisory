@@ -82,7 +82,7 @@ export const MELBOURNE_C: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business toorak',
       keywords: ['businesses for sale toorak', 'toorak business for sale', 'buyers advisor toorak', 'buy a business melbourne'],
-      title: 'Buy a Business in Toorak, Melbourne | Blackmont Advisory',
+      title: 'Businesses for Sale in Toorak: Listed & Off-Market',
       description:
         'Looking to buy a business in Toorak? Blackmont Advisory, based on Toorak Road, finds listed and off-market businesses and negotiates the deal for you only.',
       h1: 'Buy a Business in Toorak',
@@ -219,7 +219,7 @@ export const MELBOURNE_C: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business brighton',
       keywords: ['businesses for sale brighton vic', 'brighton business for sale', 'bayside businesses for sale', 'buyers advisor melbourne'],
-      title: 'Buy a Business in Brighton, Melbourne | Blackmont Advisory',
+      title: 'Businesses for Sale in Brighton: Listed & Off-Market',
       description:
         'Want to buy a business in Brighton, VIC? Blackmont Advisory finds bayside businesses, checks the numbers and negotiates price and terms in your interest only.',
       h1: 'Buy a Business in Brighton',
@@ -356,7 +356,7 @@ export const MELBOURNE_C: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business hawthorn',
       keywords: ['businesses for sale hawthorn', 'hawthorn business for sale', 'buy a cafe hawthorn', 'buyers advisor melbourne'],
-      title: 'Buy a Business in Hawthorn, Melbourne | Blackmont Advisory',
+      title: 'Businesses for Sale in Hawthorn: Listed & Off-Market',
       description:
         'Want to buy a business in Hawthorn? Blackmont Advisory finds listed and off-market Hawthorn businesses, checks the figures and negotiates the deal for you only.',
       h1: 'Buy a Business in Hawthorn',
@@ -492,7 +492,7 @@ export const MELBOURNE_C: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business kew',
       keywords: ['businesses for sale kew', 'kew business for sale', 'buy a childcare business kew', 'buyers advisor melbourne'],
-      title: 'Buy a Business in Kew, Melbourne VIC | Blackmont Advisory',
+      title: 'Businesses for Sale in Kew: Listed & Off-Market',
       description:
         'Looking to buy a business in Kew? Blackmont Advisory helps buyers find Kew businesses, test the figures and negotiate the right price, acting for you alone.',
       h1: 'Buy a Business in Kew',
@@ -628,7 +628,7 @@ export const MELBOURNE_C: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business camberwell',
       keywords: ['businesses for sale camberwell', 'camberwell business for sale', 'buy a practice camberwell', 'buyers advisor melbourne'],
-      title: 'Buy a Business Camberwell, Melbourne | Blackmont Advisory',
+      title: 'Businesses for Sale in Camberwell: Listed & Off-Market',
       description:
         'Want to buy a business in Camberwell? Blackmont Advisory finds listed and off-market businesses, checks the numbers and negotiates price and terms for you.',
       h1: 'Buy a Business in Camberwell',
@@ -764,7 +764,7 @@ export const MELBOURNE_C: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business malvern',
       keywords: ['businesses for sale malvern', 'malvern business for sale', 'buy a medical practice malvern', 'buyers advisor melbourne'],
-      title: 'Buy a Business in Malvern, Melbourne | Blackmont Advisory',
+      title: 'Businesses for Sale in Malvern: Listed & Off-Market',
       description:
         'Looking to buy a business in Malvern? Blackmont Advisory, next door in Toorak, finds Malvern businesses, checks the figures and negotiates the deal for you.',
       h1: 'Buy a Business in Malvern',
@@ -900,7 +900,7 @@ export const MELBOURNE_C: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business balwyn',
       keywords: ['businesses for sale balwyn', 'balwyn business for sale', 'buy a tutoring business balwyn', 'buyers advisor melbourne'],
-      title: 'Buy a Business in Balwyn, Melbourne | Blackmont Advisory',
+      title: 'Businesses for Sale in Balwyn: Listed & Off-Market',
       description:
         'Want to buy a business in Balwyn? Blackmont Advisory helps you find Balwyn businesses, check the figures and negotiate a fair price, acting in your interest.',
       h1: 'Buy a Business in Balwyn',

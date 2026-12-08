@@ -11,10 +11,10 @@ export const ECOMMERCE_BUSINESS: IndustryStateSet = {
   victoria: {
     keyword: 'sell an ecommerce business victoria',
     keywords: ['sell an ecommerce business melbourne', 'sell an online store melbourne', 'ecommerce business broker melbourne', 'online business for sale victoria'],
-    title: 'Sell an Ecommerce Business in Victoria | Blackmont Advisory',
+    title: 'Sell an Ecommerce Business in Melbourne, VIC | Blackmont',
     description:
       'Selling an ecommerce business in Victoria? See what Melbourne online stores sell for, what buyers verify, and how to transfer platforms and domains safely.',
-    h1: 'Selling an Ecommerce Business in Victoria',
+    h1: 'Selling an Ecommerce Business in Melbourne and Victoria',
     intro:
       'Ecommerce businesses in Victoria typically sell for 2.5× to 4× EBITDA, most often between $200,000 and $1.5 million, and take around 60 to 120 days to sell. Buyers can be anywhere, but Melbourne has a deep pool of online retail operators and investors.',
     points: [
@@ -61,10 +61,10 @@ export const ECOMMERCE_BUSINESS: IndustryStateSet = {
   'new-south-wales': {
     keyword: 'sell an ecommerce business nsw',
     keywords: ['sell an ecommerce business sydney', 'sell an online store sydney', 'ecommerce business broker sydney', 'online business for sale nsw'],
-    title: 'Sell an Ecommerce Business in NSW | Blackmont Advisory',
+    title: 'Sell an Ecommerce Business in Sydney, NSW | Blackmont',
     description:
       'Selling an ecommerce business in NSW? See what Sydney online stores sell for, what buyers verify, and how platform, domain and stock transfers are handled.',
-    h1: 'Selling an Ecommerce Business in New South Wales',
+    h1: 'Selling an Ecommerce Business in Sydney and New South Wales',
     intro:
       'Ecommerce businesses in NSW typically sell for 2.5× to 4× EBITDA, most often between $200,000 and $1.5 million, and take around 60 to 120 days to sell. Sydney’s large market and active investors give NSW sellers a strong buyer pool.',
     points: [
@@ -111,10 +111,10 @@ export const ECOMMERCE_BUSINESS: IndustryStateSet = {
   queensland: {
     keyword: 'sell an ecommerce business queensland',
     keywords: ['sell an ecommerce business brisbane', 'sell an online store gold coast', 'ecommerce business broker brisbane', 'online business for sale queensland'],
-    title: 'Sell an Ecommerce Business in QLD | Blackmont Advisory',
+    title: 'Sell an Ecommerce Business in Brisbane, QLD | Blackmont',
     description:
       'Selling an ecommerce business in Queensland? See what online stores sell for, what buyers verify, and how platforms, domains and stock are transferred.',
-    h1: 'Selling an Ecommerce Business in Queensland',
+    h1: 'Selling an Ecommerce Business in Brisbane and Queensland',
     intro:
       'Ecommerce businesses in Queensland typically sell for 2.5× to 4× EBITDA, most often between $200,000 and $1.5 million, and take around 60 to 120 days to sell. Because online stores can be run from anywhere, Queensland sellers reach buyers nationally.',
     points: [
@@ -161,10 +161,10 @@ export const ECOMMERCE_BUSINESS: IndustryStateSet = {
   'western-australia': {
     keyword: 'sell an ecommerce business perth',
     keywords: ['sell an ecommerce business wa', 'sell an online store perth', 'ecommerce business broker perth', 'online business for sale western australia'],
-    title: 'Sell an Ecommerce Business in Perth, WA | Blackmont Advisory',
+    title: 'Sell an Ecommerce Business in Perth, WA | Blackmont',
     description:
       'Selling an ecommerce business in WA? See what Perth online stores sell for, how freight from WA affects value, and how platforms and domains transfer.',
-    h1: 'Selling an Ecommerce Business in Western Australia',
+    h1: 'Selling an Ecommerce Business in Perth and Western Australia',
     intro:
       'Ecommerce businesses in Western Australia typically sell for 2.5× to 4× EBITDA, most often between $200,000 and $1.5 million, and take around 60 to 120 days to sell. For WA stores, buyers look closely at freight costs and delivery times to the east coast.',
     points: [

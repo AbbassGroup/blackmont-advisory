@@ -90,7 +90,7 @@ export const BRISBANE_B: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business chermside',
       keywords: ['businesses for sale chermside', 'chermside business for sale', 'buy a business north brisbane', 'buyers advisor brisbane'],
-      title: 'Buy a Business in Chermside, Brisbane | Blackmont Advisory',
+      title: 'Businesses for Sale in Chermside: Listed & Off-Market',
       description:
         'Want to buy a business in Chermside or Brisbane’s north? Blackmont Advisory finds businesses, checks the figures and negotiates the deal in your interest.',
       h1: 'Buy a Business in Chermside',
@@ -235,7 +235,7 @@ export const BRISBANE_B: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business ipswich',
       keywords: ['businesses for sale ipswich', 'ipswich business for sale', 'buy a business springfield qld', 'industrial businesses for sale qld'],
-      title: 'Buy a Business in Ipswich, QLD | Blackmont Advisory',
+      title: 'Businesses for Sale in Ipswich: Listed & Off-Market',
       description:
         'Looking to buy a business in Ipswich, QLD? Blackmont Advisory finds Ipswich and Springfield businesses, checks the numbers and negotiates the deal for you.',
       h1: 'Buy a Business in Ipswich',
@@ -380,7 +380,7 @@ export const BRISBANE_B: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business logan',
       keywords: ['businesses for sale logan', 'logan business for sale', 'buy a business beenleigh', 'buyers advisor south east queensland'],
-      title: 'Buy a Business in Logan City, QLD | Blackmont Advisory',
+      title: 'Businesses for Sale in Logan: Listed & Off-Market',
       description:
         'Want to buy a business in Logan, QLD? Blackmont Advisory finds listed and off-market Logan businesses, checks the figures and negotiates the deal for you.',
       h1: 'Buy a Business in Logan',
@@ -525,7 +525,7 @@ export const BRISBANE_B: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business gold coast',
       keywords: ['businesses for sale gold coast', 'gold coast business for sale', 'buy a cafe gold coast', 'buyers advisor gold coast'],
-      title: 'Buy a Business on the Gold Coast, QLD | Blackmont Advisory',
+      title: 'Businesses for Sale on the Gold Coast: Listed & Off-Market',
       description:
         'Looking to buy a business on the Gold Coast? Blackmont Advisory finds businesses, tests seasonal figures and negotiates price and terms in your interest.',
       h1: 'Buy a Business on the Gold Coast',
@@ -670,7 +670,7 @@ export const BRISBANE_B: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business sunshine coast',
       keywords: ['businesses for sale sunshine coast', 'sunshine coast business for sale', 'buy a business noosa', 'buyers advisor sunshine coast'],
-      title: 'Buy a Business Sunshine Coast, QLD | Blackmont Advisory',
+      title: 'Businesses for Sale on the Sunshine Coast | Blackmont',
       description:
         'Want to buy a business on the Sunshine Coast? Blackmont Advisory finds businesses from Caloundra to Noosa, checks the figures and negotiates the deal for you.',
       h1: 'Buy a Business on the Sunshine Coast',
@@ -815,7 +815,7 @@ export const BRISBANE_B: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business toowoomba',
       keywords: ['businesses for sale toowoomba', 'toowoomba business for sale', 'buy an agribusiness queensland', 'regional businesses for sale qld'],
-      title: 'Buy a Business in Toowoomba, QLD | Blackmont Advisory',
+      title: 'Businesses for Sale in Toowoomba: Listed & Off-Market',
       description:
         'Looking to buy a business in Toowoomba? Blackmont Advisory finds Toowoomba and Darling Downs businesses, checks the numbers and negotiates the deal for you.',
       h1: 'Buy a Business in Toowoomba',

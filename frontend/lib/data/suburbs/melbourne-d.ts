@@ -88,7 +88,7 @@ export const MELBOURNE_D: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business collins street',
       keywords: ['buy a business melbourne cbd', 'acquire a professional services firm melbourne', 'buy side advisor melbourne', 'businesses for sale melbourne cbd'],
-      title: 'Buy a Business on Collins Street | Blackmont Advisory',
+      title: 'Businesses for Sale on Collins Street: Listed & Off-Market',
       description:
         'Looking to buy a business on Collins Street? Blackmont Advisory finds CBD firms and businesses, runs due diligence and negotiates the deal in your interest.',
       h1: 'Buy a Business on Collins Street',
@@ -233,7 +233,7 @@ export const MELBOURNE_D: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business preston',
       keywords: ['businesses for sale preston', 'preston business for sale', 'buy a cafe preston', 'buyers advisor northern suburbs melbourne'],
-      title: 'Buy a Business in Preston, Melbourne | Blackmont Advisory',
+      title: 'Businesses for Sale in Preston: Listed & Off-Market',
       description:
         'Want to buy a business in Preston, VIC? Blackmont Advisory finds listed and off-market Preston businesses, checks the figures and negotiates the deal for you.',
       h1: 'Buy a Business in Preston',
@@ -378,7 +378,7 @@ export const MELBOURNE_D: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business eltham',
       keywords: ['businesses for sale eltham', 'eltham business for sale', 'buy a business nillumbik', 'buyers advisor melbourne north east'],
-      title: 'Buy a Business in Eltham, Melbourne | Blackmont Advisory',
+      title: 'Businesses for Sale in Eltham: Listed & Off-Market',
       description:
         'Looking to buy a business in Eltham? Blackmont Advisory finds Eltham and Nillumbik businesses, checks the numbers and negotiates the deal in your interest.',
       h1: 'Buy a Business in Eltham',
@@ -523,7 +523,7 @@ export const MELBOURNE_D: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business essendon',
       keywords: ['businesses for sale essendon', 'essendon business for sale', 'buy a business moonee valley', 'buyers advisor melbourne north west'],
-      title: 'Buy a Business in Essendon, Melbourne | Blackmont Advisory',
+      title: 'Businesses for Sale in Essendon: Listed & Off-Market',
       description:
         'Want to buy a business in Essendon? Blackmont Advisory finds listed and off-market Essendon businesses, checks the figures and negotiates price and terms.',
       h1: 'Buy a Business in Essendon',
@@ -668,7 +668,7 @@ export const MELBOURNE_D: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business footscray',
       keywords: ['businesses for sale footscray', 'footscray business for sale', 'buy a business inner west melbourne', 'buyers advisor western suburbs'],
-      title: 'Buy a Business in Footscray, Melbourne | Blackmont Advisory',
+      title: 'Businesses for Sale in Footscray: Listed & Off-Market',
       description:
         'Looking to buy a business in Footscray? Blackmont Advisory finds inner west businesses, checks the numbers and negotiates price and terms in your interest.',
       h1: 'Buy a Business in Footscray',
@@ -813,7 +813,7 @@ export const MELBOURNE_D: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business werribee',
       keywords: ['businesses for sale werribee', 'werribee business for sale', 'buy a business wyndham', 'buyers advisor western suburbs melbourne'],
-      title: 'Buy a Business in Werribee, Melbourne | Blackmont Advisory',
+      title: 'Businesses for Sale in Werribee: Listed & Off-Market',
       description:
         'Want to buy a business in Werribee? Blackmont Advisory finds Werribee and Wyndham businesses, checks the figures and negotiates the deal for you only.',
       h1: 'Buy a Business in Werribee',
@@ -958,7 +958,7 @@ export const MELBOURNE_D: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business tullamarine',
       keywords: ['businesses for sale tullamarine', 'buy a logistics business melbourne', 'buy a transport business melbourne', 'industrial businesses for sale melbourne'],
-      title: 'Buy a Business Tullamarine, Melbourne | Blackmont Advisory',
+      title: 'Businesses for Sale in Tullamarine: Listed & Off-Market',
       description:
         'Looking to buy a business in Tullamarine? Blackmont Advisory finds logistics, transport and industrial businesses and negotiates the deal in your interest.',
       h1: 'Buy a Business in Tullamarine',

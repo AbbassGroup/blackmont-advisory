@@ -33,13 +33,18 @@ export const FAQS: Faq[] = [
     a: 'Business brokers typically sell small and medium businesses, while M&A advisors handle larger transactions with more complex structures and buyers such as private equity. Blackmont works across both, as a boutique M&A advisor in Melbourne.',
   },
   {
+    q: 'Do you sell mid-size businesses?',
+    a: 'Yes. Alongside owner-operated businesses, we sell established mid-size companies with a team in place, to buyers including competitors, private investors, family offices and private equity.',
+    link: { href: '#business-size', label: 'Small and mid-size business sales' },
+  },
+  {
     q: 'Do business brokers help buyers too?',
     a: 'Most brokers act for the seller. Blackmont also acts for buyers, finding, valuing and negotiating the right business for them, on and off market.',
     link: { href: '/buying-a-business', label: 'How we help buyers' },
   },
   {
     q: 'Do you work outside Melbourne?',
-    a: 'Yes. We are based in Toorak and work with clients across Victoria, and we also act for sellers and buyers in New South Wales, Queensland and Western Australia.',
+    a: 'Yes. We are based in Toorak and work with clients across Victoria, and we also act for sellers and buyers in every other state and territory, from the capital cities to regional centres such as Newcastle, the Gold Coast and Geelong.',
     link: { href: '#locations', label: 'Find a broker near you' },
   },
 ];

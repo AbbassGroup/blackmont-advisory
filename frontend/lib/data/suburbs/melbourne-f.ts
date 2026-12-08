@@ -88,7 +88,7 @@ export const MELBOURNE_F: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business ringwood',
       keywords: ['businesses for sale ringwood', 'ringwood business for sale', 'buy a business outer east melbourne', 'buyers advisor maroondah'],
-      title: 'Buy a Business in Ringwood, Melbourne | Blackmont Advisory',
+      title: 'Businesses for Sale in Ringwood: Listed & Off-Market',
       description:
         'Want to buy a business in Ringwood? Blackmont Advisory finds listed and off-market Ringwood businesses, checks the figures and negotiates the deal for you.',
       h1: 'Buy a Business in Ringwood',
@@ -233,7 +233,7 @@ export const MELBOURNE_F: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business bentleigh east',
       keywords: ['businesses for sale bentleigh east', 'bentleigh east business for sale', 'buy a cafe bentleigh', 'buyers advisor glen eira'],
-      title: 'Buy a Business in Bentleigh East | Blackmont Advisory',
+      title: 'Businesses for Sale in Bentleigh East: Listed & Off-Market',
       description:
         'Looking to buy a business in Bentleigh East? Blackmont Advisory finds Glen Eira businesses, checks the numbers and negotiates price and terms for you only.',
       h1: 'Buy a Business in Bentleigh East',
@@ -378,7 +378,7 @@ export const MELBOURNE_F: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business dandenong',
       keywords: ['businesses for sale dandenong', 'buy a manufacturing business melbourne', 'dandenong south business for sale', 'industrial businesses for sale melbourne'],
-      title: 'Buy a Business in Dandenong, Melbourne | Blackmont Advisory',
+      title: 'Businesses for Sale in Dandenong: Listed & Off-Market',
       description:
         'Looking to buy a business in Dandenong? Blackmont Advisory finds manufacturing, logistics and retail businesses and negotiates the deal in your interest.',
       h1: 'Buy a Business in Dandenong',
@@ -523,7 +523,7 @@ export const MELBOURNE_F: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business moorabbin',
       keywords: ['businesses for sale moorabbin', 'moorabbin business for sale', 'buy an engineering business melbourne', 'buyers advisor south east melbourne'],
-      title: 'Buy a Business in Moorabbin, Melbourne | Blackmont Advisory',
+      title: 'Businesses for Sale in Moorabbin: Listed & Off-Market',
       description:
         'Want to buy a business in Moorabbin? Blackmont Advisory finds listed and off-market Moorabbin businesses, checks the figures and negotiates the deal for you.',
       h1: 'Buy a Business in Moorabbin',
@@ -668,7 +668,7 @@ export const MELBOURNE_F: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business frankston',
       keywords: ['businesses for sale frankston', 'frankston business for sale', 'buy a business mornington peninsula', 'buyers advisor south east melbourne'],
-      title: 'Buy a Business in Frankston, Melbourne | Blackmont Advisory',
+      title: 'Businesses for Sale in Frankston: Listed & Off-Market',
       description:
         'Looking to buy a business in Frankston? Blackmont Advisory finds bayside and peninsula businesses, checks the numbers and negotiates the deal for you only.',
       h1: 'Buy a Business in Frankston',
@@ -813,7 +813,7 @@ export const MELBOURNE_F: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business cranbourne',
       keywords: ['businesses for sale cranbourne', 'cranbourne business for sale', 'buy a business city of casey', 'buyers advisor south east melbourne'],
-      title: 'Buy a Business in Cranbourne, Melbourne | Blackmont Advisory',
+      title: 'Businesses for Sale in Cranbourne: Listed & Off-Market',
       description:
         'Want to buy a business in Cranbourne? Blackmont Advisory finds Cranbourne and City of Casey businesses, checks the figures and negotiates the deal for you.',
       h1: 'Buy a Business in Cranbourne',
@@ -958,7 +958,7 @@ export const MELBOURNE_F: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business berwick',
       keywords: ['businesses for sale berwick', 'berwick business for sale', 'buy a business city of casey', 'buyers advisor south east melbourne'],
-      title: 'Buy a Business in Berwick, Melbourne | Blackmont Advisory',
+      title: 'Businesses for Sale in Berwick: Listed & Off-Market',
       description:
         'Looking to buy a business in Berwick? Blackmont Advisory finds Berwick businesses, checks the figures and negotiates a fair price, acting in your interest.',
       h1: 'Buy a Business in Berwick',

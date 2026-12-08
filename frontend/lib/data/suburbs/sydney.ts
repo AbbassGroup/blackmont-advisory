@@ -79,7 +79,7 @@ export const SYDNEY: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business sydney cbd',
       imageAlt: 'Buy a business Sydney CBD: commercial office buildings',
-      title: 'Buy a Business Sydney CBD | Blackmont Advisory',
+      title: 'Businesses for Sale in the Sydney CBD: Listed & Off-Market',
       description:
         'Want to buy a business in the Sydney CBD? Independent buy-side advice on search, valuation, negotiation and due diligence, working only for you. Talk to us.',
       h1: 'Buy a Business in the Sydney CBD',
@@ -214,7 +214,7 @@ export const SYDNEY: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business north sydney',
       imageAlt: 'Buy a business North Sydney: commercial office buildings',
-      title: 'Buy a Business North Sydney | Blackmont Advisory',
+      title: 'Businesses for Sale in North Sydney: Listed & Off-Market',
       description:
         'Looking to buy a business in North Sydney? We search, value and negotiate for you, then manage due diligence so you buy with confidence. Tell us your brief.',
       h1: 'Buy a Business in North Sydney',
@@ -349,7 +349,7 @@ export const SYDNEY: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business surry hills',
       imageAlt: 'Buy a business Surry Hills: commercial office buildings',
-      title: 'Buy a Business Surry Hills | Blackmont Advisory',
+      title: 'Businesses for Sale in Surry Hills: Listed & Off-Market',
       description:
         'Planning to buy a business in Surry Hills? Get independent advice on cafés, venues and studios, from valuation to due diligence and settlement. Contact us.',
       h1: 'Buy a Business in Surry Hills',
@@ -484,7 +484,7 @@ export const SYDNEY: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business pyrmont',
       imageAlt: 'Buy a business Pyrmont: commercial office buildings',
-      title: 'Buy a Business Pyrmont | Blackmont Advisory',
+      title: 'Businesses for Sale in Pyrmont: Listed & Off-Market',
       description:
         'Looking to buy a business in Pyrmont? We find, value and negotiate tech, media and hospitality businesses for you, then manage due diligence. Get in touch.',
       h1: 'Buy a Business in Pyrmont',
@@ -620,7 +620,7 @@ export const SYDNEY: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business alexandria',
       imageAlt: 'Buy a business Alexandria: commercial office buildings',
-      title: 'Buy a Business Alexandria | Blackmont Advisory',
+      title: 'Businesses for Sale in Alexandria: Listed & Off-Market',
       description:
         'Want to buy a business in Alexandria? Get independent help finding and checking warehouse, trade and light industrial businesses before you buy. Contact us.',
       h1: 'Buy a Business in Alexandria',

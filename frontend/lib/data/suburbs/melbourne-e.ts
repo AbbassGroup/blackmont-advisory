@@ -88,7 +88,7 @@ export const MELBOURNE_E: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business box hill',
       keywords: ['businesses for sale box hill', 'box hill business for sale', 'buy a restaurant box hill', 'buyers advisor eastern suburbs melbourne'],
-      title: 'Buy a Business in Box Hill, Melbourne | Blackmont Advisory',
+      title: 'Businesses for Sale in Box Hill: Listed & Off-Market',
       description:
         'Want to buy a business in Box Hill? Blackmont Advisory finds listed and off-market Box Hill businesses, checks the figures and negotiates the deal for you.',
       h1: 'Buy a Business in Box Hill',
@@ -233,7 +233,7 @@ export const MELBOURNE_E: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business blackburn',
       keywords: ['businesses for sale blackburn', 'blackburn business for sale', 'buy a manufacturing business melbourne east', 'buyers advisor whitehorse'],
-      title: 'Buy a Business in Blackburn, Melbourne | Blackmont Advisory',
+      title: 'Businesses for Sale in Blackburn: Listed & Off-Market',
       description:
         'Looking to buy a business in Blackburn? Blackmont Advisory finds Blackburn businesses, checks the numbers and negotiates price and terms in your interest.',
       h1: 'Buy a Business in Blackburn',
@@ -378,7 +378,7 @@ export const MELBOURNE_E: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business doncaster',
       keywords: ['businesses for sale doncaster', 'doncaster business for sale', 'buy a business manningham', 'buyers advisor eastern suburbs melbourne'],
-      title: 'Buy a Business in Doncaster, Melbourne | Blackmont Advisory',
+      title: 'Businesses for Sale in Doncaster: Listed & Off-Market',
       description:
         'Want to buy a business in Doncaster? Blackmont Advisory finds Doncaster and Manningham businesses, tests the figures and negotiates the deal for you only.',
       h1: 'Buy a Business in Doncaster',
@@ -523,7 +523,7 @@ export const MELBOURNE_E: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business doncaster east',
       keywords: ['businesses for sale doncaster east', 'doncaster east business for sale', 'buy a tutoring business melbourne east', 'buyers advisor manningham'],
-      title: 'Buy a Business in Doncaster East | Blackmont Advisory',
+      title: 'Businesses for Sale in Doncaster East: Listed & Off-Market',
       description:
         'Looking to buy a business in Doncaster East? Blackmont Advisory finds local businesses, checks the figures and negotiates the price, acting only for you.',
       h1: 'Buy a Business in Doncaster East',
@@ -668,7 +668,7 @@ export const MELBOURNE_E: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business glen waverley',
       keywords: ['businesses for sale glen waverley', 'glen waverley business for sale', 'buy a restaurant glen waverley', 'buyers advisor monash'],
-      title: 'Buy a Business in Glen Waverley | Blackmont Advisory',
+      title: 'Businesses for Sale in Glen Waverley: Listed & Off-Market',
       description:
         'Want to buy a business in Glen Waverley? Blackmont Advisory finds listed and off-market businesses, checks the numbers and negotiates the deal for you.',
       h1: 'Buy a Business in Glen Waverley',
@@ -813,7 +813,7 @@ export const MELBOURNE_E: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business mount waverley',
       keywords: ['businesses for sale mount waverley', 'mount waverley business for sale', 'buy a business monash', 'buyers advisor south east melbourne'],
-      title: 'Buy a Business in Mount Waverley | Blackmont Advisory',
+      title: 'Businesses for Sale in Mount Waverley: Listed & Off-Market',
       description:
         'Looking to buy a business in Mount Waverley? Blackmont Advisory finds local and commercial businesses, runs due diligence and negotiates the deal for you.',
       h1: 'Buy a Business in Mount Waverley',
@@ -958,7 +958,7 @@ export const MELBOURNE_E: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business oakleigh',
       keywords: ['businesses for sale oakleigh', 'oakleigh business for sale', 'buy a cafe oakleigh', 'buyers advisor south east melbourne'],
-      title: 'Buy a Business in Oakleigh, Melbourne | Blackmont Advisory',
+      title: 'Businesses for Sale in Oakleigh: Listed & Off-Market',
       description:
         'Want to buy a business in Oakleigh? Blackmont Advisory finds listed and off-market Oakleigh businesses, checks the figures and negotiates the deal for you.',
       h1: 'Buy a Business in Oakleigh',

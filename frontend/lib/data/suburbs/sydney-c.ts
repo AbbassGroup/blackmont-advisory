@@ -87,7 +87,7 @@ export const SYDNEY_C: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business western sydney',
       keywords: ['businesses for sale western sydney', 'buy a business penrith', 'buy a logistics business sydney', 'buyers advisor western sydney'],
-      title: 'Buy a Business in Western Sydney | Blackmont Advisory',
+      title: 'Businesses for Sale in Western Sydney: Listed & Off-Market',
       description:
         'Looking to buy a business in Western Sydney? Blackmont Advisory finds manufacturing, logistics and service businesses and negotiates the deal for you only.',
       h1: 'Buy a Business in Western Sydney',
@@ -232,7 +232,7 @@ export const SYDNEY_C: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business newcastle',
       keywords: ['businesses for sale newcastle nsw', 'buy a business hunter valley', 'newcastle business for sale', 'buyers advisor newcastle'],
-      title: 'Buy a Business in Newcastle, NSW | Blackmont Advisory',
+      title: 'Businesses for Sale in Newcastle: Listed & Off-Market',
       description:
         'Want to buy a business in Newcastle, NSW? Blackmont Advisory finds Newcastle and Hunter businesses, checks the figures and negotiates the deal for you only.',
       h1: 'Buy a Business in Newcastle',
@@ -377,7 +377,7 @@ export const SYDNEY_C: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business central coast',
       keywords: ['businesses for sale central coast nsw', 'buy a business gosford', 'central coast business for sale', 'buyers advisor central coast'],
-      title: 'Buy a Business Central Coast NSW | Blackmont Advisory',
+      title: 'Businesses for Sale on the Central Coast | Blackmont',
       description:
         'Looking to buy a business on the Central Coast? Blackmont Advisory finds Gosford, Erina and Tuggerah businesses, checks the figures and negotiates for you.',
       h1: 'Buy a Business on the Central Coast',
@@ -522,7 +522,7 @@ export const SYDNEY_C: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business wollongong',
       keywords: ['businesses for sale wollongong', 'buy a business illawarra', 'wollongong business for sale', 'buyers advisor wollongong'],
-      title: 'Buy a Business in Wollongong, NSW | Blackmont Advisory',
+      title: 'Businesses for Sale in Wollongong: Listed & Off-Market',
       description:
         'Want to buy a business in Wollongong or the Illawarra? Blackmont Advisory finds local businesses, checks the numbers and negotiates the deal in your interest.',
       h1: 'Buy a Business in Wollongong',

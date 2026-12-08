@@ -90,7 +90,7 @@ export const PERTH_B: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business osborne park',
       keywords: ['businesses for sale osborne park', 'osborne park business for sale', 'buy a business perth', 'buyers advisor perth'],
-      title: 'Buy a Business Osborne Park, Perth | Blackmont Advisory',
+      title: 'Businesses for Sale in Osborne Park: Listed & Off-Market',
       description:
         'Looking to buy a business in Osborne Park? Blackmont Advisory finds trade, wholesale and service businesses, checks the figures and negotiates for you only.',
       h1: 'Buy a Business in Osborne Park',
@@ -235,7 +235,7 @@ export const PERTH_B: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business fremantle',
       keywords: ['businesses for sale fremantle', 'fremantle business for sale', 'buy a cafe fremantle', 'buyers advisor perth'],
-      title: 'Buy a Business in Fremantle, WA | Blackmont Advisory',
+      title: 'Businesses for Sale in Fremantle: Listed & Off-Market',
       description:
         'Want to buy a business in Fremantle? Blackmont Advisory finds hospitality, tourism, retail and marine businesses and negotiates the deal in your interest.',
       h1: 'Buy a Business in Fremantle',
@@ -380,7 +380,7 @@ export const PERTH_B: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business joondalup',
       keywords: ['businesses for sale joondalup', 'joondalup business for sale', 'buy a business northern suburbs perth', 'buyers advisor perth'],
-      title: 'Buy a Business in Joondalup, Perth | Blackmont Advisory',
+      title: 'Businesses for Sale in Joondalup: Listed & Off-Market',
       description:
         'Want to buy a business in Joondalup? Blackmont Advisory finds businesses in Perth’s northern suburbs, checks the figures and negotiates the deal for you.',
       h1: 'Buy a Business in Joondalup',
@@ -525,7 +525,7 @@ export const PERTH_B: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business midland',
       keywords: ['businesses for sale midland wa', 'midland business for sale', 'buy a business swan valley', 'buyers advisor perth'],
-      title: 'Buy a Business in Midland, Perth | Blackmont Advisory',
+      title: 'Businesses for Sale in Midland: Listed & Off-Market',
       description:
         'Looking to buy a business in Midland, WA? Blackmont Advisory finds retail, health, transport and Swan Valley businesses and negotiates the deal for you.',
       h1: 'Buy a Business in Midland',
@@ -670,7 +670,7 @@ export const PERTH_B: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business rockingham',
       keywords: ['businesses for sale rockingham', 'rockingham business for sale', 'buy a business kwinana', 'buyers advisor perth'],
-      title: 'Buy a Business in Rockingham, WA | Blackmont Advisory',
+      title: 'Businesses for Sale in Rockingham: Listed & Off-Market',
       description:
         'Want to buy a business in Rockingham, WA? Blackmont Advisory finds trade, industrial and local service businesses, checks the figures and negotiates for you.',
       h1: 'Buy a Business in Rockingham',
@@ -815,7 +815,7 @@ export const PERTH_B: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business mandurah',
       keywords: ['businesses for sale mandurah', 'mandurah business for sale', 'buy a business peel region', 'buyers advisor perth'],
-      title: 'Buy a Business in Mandurah, WA | Blackmont Advisory',
+      title: 'Businesses for Sale in Mandurah: Listed & Off-Market',
       description:
         'Looking to buy a business in Mandurah? Blackmont Advisory finds tourism, retail, health and trade businesses in the Peel region and negotiates for you only.',
       h1: 'Buy a Business in Mandurah',

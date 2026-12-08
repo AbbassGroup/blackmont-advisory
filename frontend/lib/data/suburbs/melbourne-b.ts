@@ -79,7 +79,7 @@ export const MELBOURNE_B: SuburbEntry[] = [
     },
     buy: {
       keyword: 'buy a business richmond',
-      title: 'Buy a Business Richmond | Blackmont Advisory',
+      title: 'Businesses for Sale in Richmond: Listed & Off-Market',
       description:
         'Want to buy a business in Richmond? Blackmont Advisory finds, checks and negotiates Richmond businesses for buyers, working only for you. Share your brief.',
       h1: 'Buy a Business in Richmond',
@@ -213,7 +213,7 @@ export const MELBOURNE_B: SuburbEntry[] = [
     },
     buy: {
       keyword: 'buy a business south yarra',
-      title: 'Buy a Business South Yarra | Blackmont Advisory',
+      title: 'Businesses for Sale in South Yarra: Listed & Off-Market',
       description:
         'Want to buy a business in South Yarra? Blackmont Advisory, on Toorak Road, finds and negotiates businesses for buyers, with advice on your side only.',
       h1: 'Buy a Business in South Yarra',
@@ -347,7 +347,7 @@ export const MELBOURNE_B: SuburbEntry[] = [
     },
     buy: {
       keyword: 'buy a business st kilda',
-      title: 'Buy a Business St Kilda | Blackmont Advisory',
+      title: 'Businesses for Sale in St Kilda: Listed & Off-Market',
       description:
         'Looking to buy a business in St Kilda? Blackmont Advisory checks seasonal trade, leases and permits, then negotiates for you. Tell us what you want.',
       h1: 'Buy a Business in St Kilda',
@@ -481,7 +481,7 @@ export const MELBOURNE_B: SuburbEntry[] = [
     },
     buy: {
       keyword: 'buy a business fitzroy',
-      title: 'Buy a Business Fitzroy | Blackmont Advisory',
+      title: 'Businesses for Sale in Fitzroy: Listed & Off-Market',
       description:
         'Want to buy a business in Fitzroy at a fair price? Blackmont Advisory finds and checks cafés, bars and shops, then negotiates for you. Send us your brief.',
       h1: 'Buy a Business in Fitzroy',
@@ -615,7 +615,7 @@ export const MELBOURNE_B: SuburbEntry[] = [
     },
     buy: {
       keyword: 'buy a business brunswick',
-      title: 'Buy a Business Brunswick | Blackmont Advisory',
+      title: 'Businesses for Sale in Brunswick: Listed & Off-Market',
       description:
         'Looking to buy a business in Brunswick? Blackmont Advisory searches, values and negotiates Brunswick shops, venues and workshops for you. Start today.',
       h1: 'Buy a Business in Brunswick',

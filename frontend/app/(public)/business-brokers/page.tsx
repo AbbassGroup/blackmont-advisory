@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { JsonLd } from '@/components/seo/json-ld';
 import { Contact } from '@/components/landing/contact';
+import { Testimonials } from '@/components/landing/testimonials';
 import { CredentialsBar } from '@/components/landing/credentials-bar';
 import { FaqSection } from '@/components/landing/tabbed-page/faq-section';
 import {
@@ -15,7 +16,7 @@ import { BROKER_LOCATIONS } from '@/lib/data/broker-locations';
 import { FAQS, PAGE_PATH } from './_components/content';
 import { BrokersBanner } from './_components/banner';
 import { LocationsGrid } from './_components/locations';
-import { Choosing, Fees, WhatWeDo } from './_components/sections';
+import { BusinessSizes, Choosing, Fees, WhatWeDo } from './_components/sections';
 
 // Hub for location searches. Primary: "business brokers" (Australia-wide).
 // "Business brokers Melbourne" belongs to /business-brokers/melbourne, so the
@@ -24,7 +25,7 @@ export const metadata: Metadata = buildMetadata({
   path: PAGE_PATH,
   title: 'Business Brokers Australia | Blackmont Advisory',
   description:
-    'Business brokers in Melbourne, Sydney, Brisbane and Perth. Blackmont Advisory sells businesses confidentially and acts for buyers in VIC, NSW, QLD and WA.',
+    'Business brokers in Melbourne, Sydney, Brisbane, Perth, Adelaide and regional Australia. Blackmont Advisory sells businesses confidentially and acts for buyers.',
 });
 
 const CRUMBS = [
@@ -70,6 +71,8 @@ export default function BusinessBrokersPage() {
       <WhatWeDo />
       <Fees />
       <Choosing />
+      <BusinessSizes />
+      <Testimonials tone='white' />
       <FaqSection
         faqs={FAQS}
         heading='Business brokers: FAQs'

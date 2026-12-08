@@ -77,7 +77,7 @@ export const PERTH: SuburbEntry[] = [
     },
     buy: {
       keyword: 'buy a business perth cbd',
-      title: 'Buy a Business Perth CBD | Blackmont Advisory',
+      title: 'Businesses for Sale in the Perth CBD: Listed & Off-Market',
       description:
         'Want to buy a business in the Perth CBD? We search listings and off-market owners, test the earnings and negotiate a fair price for you. Start now.',
       h1: 'Buy a Business in the Perth CBD',
@@ -212,7 +212,7 @@ export const PERTH: SuburbEntry[] = [
     },
     buy: {
       keyword: 'buy a business west perth',
-      title: 'Buy a Business West Perth | Blackmont Advisory',
+      title: 'Businesses for Sale in West Perth: Listed & Off-Market',
       description:
         'Looking to buy a business in West Perth? We find practices and service firms, test the earnings and negotiate for you. Book a confidential chat.',
       h1: 'Buy a Business in West Perth',
@@ -348,7 +348,7 @@ export const PERTH: SuburbEntry[] = [
     },
     buy: {
       keyword: 'buy a business northbridge',
-      title: 'Buy a Business Northbridge | Blackmont Advisory',
+      title: 'Businesses for Sale in Northbridge: Listed & Off-Market',
       description:
         'Want to buy a business in Northbridge? We find venues, check the trading figures and negotiate the price and terms, with advice on your side only.',
       h1: 'Buy a Business in Northbridge',
@@ -483,7 +483,7 @@ export const PERTH: SuburbEntry[] = [
     },
     buy: {
       keyword: 'buy a business subiaco',
-      title: 'Buy a Business Subiaco | Blackmont Advisory',
+      title: 'Businesses for Sale in Subiaco: Listed & Off-Market',
       description:
         'Looking to buy a business in Subiaco? We find cafés, retail, clinics and practices, check the numbers and negotiate for you. Share your buying brief.',
       h1: 'Buy a Business in Subiaco',
@@ -619,7 +619,7 @@ export const PERTH: SuburbEntry[] = [
     },
     buy: {
       keyword: 'buy a business east perth',
-      title: 'Buy a Business East Perth | Blackmont Advisory',
+      title: 'Businesses for Sale in East Perth: Listed & Off-Market',
       description:
         'Want to buy a business in East Perth? We search, check the earnings and negotiate for you, so you understand both event-day and everyday trade.',
       h1: 'Buy a Business in East Perth',

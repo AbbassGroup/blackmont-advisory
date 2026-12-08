@@ -89,7 +89,7 @@ export const SYDNEY_B: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business parramatta',
       keywords: ['businesses for sale parramatta', 'parramatta business for sale', 'buy a business western sydney', 'buyers advisor sydney'],
-      title: 'Buy a Business in Parramatta, Sydney | Blackmont Advisory',
+      title: 'Businesses for Sale in Parramatta: Listed & Off-Market',
       description:
         'Looking to buy a business in Parramatta? Blackmont Advisory finds listed and off-market businesses, checks the figures and negotiates the deal for you only.',
       h1: 'Buy a Business in Parramatta',
@@ -234,7 +234,7 @@ export const SYDNEY_B: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business inner west sydney',
       keywords: ['businesses for sale inner west', 'buy a cafe newtown', 'inner west business for sale', 'buyers advisor sydney'],
-      title: 'Buy a Business in Sydney’s Inner West | Blackmont Advisory',
+      title: 'Businesses for Sale in Sydney’s Inner West | Blackmont',
       description:
         'Want to buy a business in Sydney’s Inner West? Blackmont Advisory finds cafes, retail and trade businesses, checks the numbers and negotiates for you only.',
       h1: 'Buy a Business in Sydney’s Inner West',
@@ -378,7 +378,7 @@ export const SYDNEY_B: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business eastern suburbs sydney',
       keywords: ['businesses for sale eastern suburbs', 'buy a business bondi', 'eastern suburbs business for sale', 'buyers advisor sydney'],
-      title: 'Buy a Business Eastern Suburbs Sydney | Blackmont Advisory',
+      title: 'Businesses for Sale in Sydney’s Eastern Suburbs | Blackmont',
       description:
         'Looking to buy a business in Sydney’s Eastern Suburbs? Blackmont Advisory finds clinics, cafes and retail businesses and negotiates the deal for you only.',
       h1: 'Buy a Business in Sydney’s Eastern Suburbs',
@@ -524,7 +524,7 @@ export const SYDNEY_B: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business northern beaches',
       keywords: ['businesses for sale northern beaches', 'buy a business manly', 'northern beaches business for sale', 'buyers advisor sydney'],
-      title: 'Buy a Business Northern Beaches Sydney | Blackmont Advisory',
+      title: 'Businesses for Sale on the Northern Beaches | Blackmont',
       description:
         'Want to buy a business on Sydney’s Northern Beaches? Blackmont Advisory finds lifestyle, trade and hospitality businesses and negotiates the deal for you.',
       h1: 'Buy a Business on the Northern Beaches',
@@ -668,7 +668,7 @@ export const SYDNEY_B: SuburbEntry[] = [
     buy: {
       keyword: 'buy a business sutherland shire',
       keywords: ['businesses for sale sutherland shire', 'buy a business cronulla', 'sutherland shire business for sale', 'buyers advisor sydney'],
-      title: 'Buy a Business Sutherland Shire | Blackmont Advisory',
+      title: 'Businesses for Sale in the Sutherland Shire | Blackmont',
       description:
         'Looking to buy a business in the Sutherland Shire? Blackmont Advisory finds Cronulla, Miranda and Caringbah businesses and negotiates the deal for you only.',
       h1: 'Buy a Business in the Sutherland Shire',

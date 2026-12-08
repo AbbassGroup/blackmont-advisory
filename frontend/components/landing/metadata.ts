@@ -9,7 +9,9 @@ const DESCRIPTION =
 // block re-declares images/siteName/locale to keep the root layout's defaults.
 export const landingMetadata: Metadata = {
   // Keep the <title> under ~60 characters so Google shows it untruncated.
-  title: 'M&A Advisory for Business Sales | Blackmont Advisory',
+  // Brand first: the homepage should be the result for "blackmont broker" and
+  // similar brand searches, rather than /business-brokers competing for them.
+  title: 'Blackmont Advisory | Business Brokers & M&A Advisors',
   description: DESCRIPTION,
   alternates: { canonical: '/' },
   openGraph: {

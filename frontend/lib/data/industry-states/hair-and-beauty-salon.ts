@@ -10,10 +10,10 @@ export const HAIR_AND_BEAUTY_SALON: IndustryStateSet = {
   victoria: {
     keyword: 'sell a hair salon victoria',
     keywords: ['sell a hair salon melbourne', 'sell a beauty salon melbourne', 'salon business broker melbourne', 'beauty salon for sale victoria'],
-    title: 'Sell a Hair or Beauty Salon in Victoria | Blackmont Advisory',
+    title: 'Sell a Hair or Beauty Salon in Melbourne, VIC | Blackmont',
     description:
       'Selling a hair or beauty salon in Victoria? See what Melbourne salons sell for, the lease and council rules, and how to keep staff and clients through a sale.',
-    h1: 'Selling a Hair or Beauty Salon in Victoria',
+    h1: 'Selling a Hair or Beauty Salon in Melbourne and Victoria',
     intro:
       'Hair and beauty salons in Victoria typically sell for 1.5× to 2.5× EBITDA, most often between $50,000 and $300,000, and take around 60 to 120 days to sell. In Melbourne, staff retention and an owner-independent client base set the price.',
     points: [
@@ -60,10 +60,10 @@ export const HAIR_AND_BEAUTY_SALON: IndustryStateSet = {
   'new-south-wales': {
     keyword: 'sell a hair salon nsw',
     keywords: ['sell a hair salon sydney', 'sell a beauty salon sydney', 'salon business broker sydney', 'beauty salon for sale nsw'],
-    title: 'Sell a Hair or Beauty Salon in NSW | Blackmont Advisory',
+    title: 'Sell a Hair or Beauty Salon in Sydney, NSW | Blackmont',
     description:
       'Selling a hair or beauty salon in NSW? See what Sydney salons sell for, the lease and council rules that apply, and how to keep staff and clients on board.',
-    h1: 'Selling a Hair or Beauty Salon in New South Wales',
+    h1: 'Selling a Hair or Beauty Salon in Sydney and New South Wales',
     intro:
       'Hair and beauty salons in NSW typically sell for 1.5× to 2.5× EBITDA, most often between $50,000 and $300,000, and take around 60 to 120 days to sell. In Sydney, high rents make profit after rent the first thing buyers check.',
     points: [
@@ -110,10 +110,10 @@ export const HAIR_AND_BEAUTY_SALON: IndustryStateSet = {
   queensland: {
     keyword: 'sell a hair salon queensland',
     keywords: ['sell a hair salon brisbane', 'sell a beauty salon gold coast', 'salon business broker brisbane', 'beauty salon for sale queensland'],
-    title: 'Sell a Hair or Beauty Salon in QLD | Blackmont Advisory',
+    title: 'Sell a Hair or Beauty Salon in Brisbane, QLD | Blackmont',
     description:
       'Selling a hair or beauty salon in Queensland? See what Brisbane and coastal salons sell for, the lease and council rules, and how a confidential sale works.',
-    h1: 'Selling a Hair or Beauty Salon in Queensland',
+    h1: 'Selling a Hair or Beauty Salon in Brisbane and Queensland',
     intro:
       'Hair and beauty salons in Queensland typically sell for 1.5× to 2.5× EBITDA, most often between $50,000 and $300,000, and take around 60 to 120 days to sell. On the coast, steady local clients matter as much as tourist trade.',
     points: [
@@ -160,10 +160,10 @@ export const HAIR_AND_BEAUTY_SALON: IndustryStateSet = {
   'western-australia': {
     keyword: 'sell a hair salon perth',
     keywords: ['sell a hair salon western australia', 'sell a beauty salon perth', 'salon business broker perth', 'beauty salon for sale wa'],
-    title: 'Sell a Hair or Beauty Salon in WA | Blackmont Advisory',
+    title: 'Sell a Hair or Beauty Salon in Perth, WA | Blackmont',
     description:
       'Selling a hair or beauty salon in Western Australia? See what Perth salons sell for, the WA lease and council rules, and how to keep staff through a sale.',
-    h1: 'Selling a Hair or Beauty Salon in Western Australia',
+    h1: 'Selling a Hair or Beauty Salon in Perth and Western Australia',
     intro:
       'Hair and beauty salons in Western Australia typically sell for 1.5× to 2.5× EBITDA, most often between $50,000 and $300,000, and take around 60 to 120 days to sell. In Perth, staff retention and active clients drive buyer interest.',
     points: [

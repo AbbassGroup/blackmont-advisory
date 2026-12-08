@@ -295,7 +295,7 @@ const SELL: LocationPageCopy[] = [
 const BUY: LocationPageCopy[] = [
   {
     slug: 'melbourne',
-    title: 'Buy a Business in Melbourne | Blackmont Advisory',
+    title: 'Businesses for Sale in Melbourne: Listed & Off-Market',
     description:
       'Looking to buy a business in Melbourne? Blackmont Advisory finds, values and negotiates the right business for you, on and off market, across Melbourne.',
     h1: 'Buy a Business in Melbourne',
@@ -360,7 +360,7 @@ const BUY: LocationPageCopy[] = [
   },
   {
     slug: 'sydney',
-    title: 'Buy a Business in Sydney | Blackmont Advisory',
+    title: 'Businesses for Sale in Sydney: Listed & Off-Market',
     description:
       'Looking to buy a business in Sydney? Blackmont Advisory gives independent buy-side advice in Sydney and NSW: search, valuation, negotiation and due diligence.',
     h1: 'Buy a Business in Sydney',
@@ -421,7 +421,7 @@ const BUY: LocationPageCopy[] = [
   },
   {
     slug: 'brisbane',
-    title: 'Buy a Business in Brisbane | Blackmont Advisory',
+    title: 'Businesses for Sale in Brisbane: Listed & Off-Market',
     description:
       'Looking to buy a business in Brisbane or Queensland? Blackmont Advisory finds, values and negotiates the right QLD business for you, on and off market.',
     h1: 'Buy a Business in Brisbane',
@@ -481,7 +481,7 @@ const BUY: LocationPageCopy[] = [
   },
   {
     slug: 'perth',
-    title: 'Buy a Business in Perth | Blackmont Advisory',
+    title: 'Businesses for Sale in Perth: Listed & Off-Market',
     description:
       'Looking to buy a business in Perth or WA? Blackmont Advisory gives independent buy-side advice: search, valuation, negotiation and due diligence.',
     h1: 'Buy a Business in Perth',
