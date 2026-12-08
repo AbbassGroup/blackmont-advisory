@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ScreenshotBlock } from '@/components/im/screenshot-block';
 
 // The document viewer (Information Memorandum / Acquisition Report) is a
 // standalone, distraction-free page — no site header or footer, just the document.
@@ -19,6 +20,8 @@ export default function ViewerLayout({
       <style>{`@media print {
         .im-viewer-content { display: none !important; }
       }`}</style>
+      {/* Same idea for screenshots: the page turns white on screenshot keys. */}
+      <ScreenshotBlock />
       <div className='im-viewer-content min-h-dvh bg-canvas'>
         {children}
       </div>

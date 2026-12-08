@@ -357,6 +357,11 @@ const viewImTemplate = (title, docsJson) => {
     @keyframes spin { to { transform: rotate(360deg); } }
     
     @media print { body { display: none !important; } }
+
+    /* Screenshot block: the page turns white on screenshot keys (see script). */
+    html[data-screenshot-block] body > *:not(#screenshot-block) { visibility: hidden !important; }
+    #screenshot-block { display: none; position: fixed; inset: 0; z-index: 2147483647; background: #fff; color: #737373; font-size: 14px; align-items: center; justify-content: center; text-align: center; padding: 24px; cursor: pointer; }
+    html[data-screenshot-block] #screenshot-block { display: flex; }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
@@ -380,6 +385,7 @@ const viewImTemplate = (title, docsJson) => {
     </div>
     <div id="scroll-area"></div>
   </div>
+  <div id="screenshot-block" role="status" aria-live="polite">Screenshots are disabled for this document. Click anywhere to continue.</div>
   <script>
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -569,6 +575,7 @@ const viewImTemplate = (title, docsJson) => {
       function lock() {
         if (locked) return;
         locked = true;
+        document.documentElement.removeAttribute('data-screenshot-block');
         document.body.innerHTML =
           '<div style="font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;background:#f9f9f9">' +
           '<div style="background:#fff;padding:48px 40px;border-radius:10px;box-shadow:0 2px 16px rgba(0,0,0,.08);text-align:center;max-width:440px;margin:20px">' +
@@ -603,6 +610,51 @@ const viewImTemplate = (title, docsJson) => {
       if ((e.ctrlKey || e.metaKey) && ['s','p','a','c'].includes(e.key.toLowerCase())) e.preventDefault();
       if (e.key === 'PrintScreen') e.preventDefault();
     });
+
+    // Screenshot block — plain-JS copy of frontend/components/im/screenshot-block.tsx
+    // (keep in step). Windows: Print Screen + the Windows key (Win+Shift+S,
+    // Win+PrtSc). macOS: Cmd+Shift held (Cmd+Shift+3/4/5). The page turns white;
+    // after a confirmed attempt it stays white until the reader clicks.
+    (function () {
+      var ATTR = 'data-screenshot-block';
+      var root = document.documentElement;
+      var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+      var isWindows = /win/i.test(platform);
+      var blank = false, sticky = false, chord = false, chordKeySeen = false;
+      function isModifier(k) { return k === 'Meta' || k === 'OS' || k === 'Shift' || k === 'Control' || k === 'Alt' || k === 'AltGraph'; }
+      function show(stay) { if (stay) sticky = true; if (!blank) { blank = true; root.setAttribute(ATTR, ''); } }
+      function hide() { if (sticky || !blank) return; blank = false; root.removeAttribute(ATTR); }
+      function release() { sticky = false; chord = false; blank = false; root.removeAttribute(ATTR); }
+      function clearClipboard() {
+        try { if (navigator.clipboard) navigator.clipboard.writeText('Screenshots are not permitted on this confidential document.').catch(function () {}); } catch (e) {}
+      }
+      window.addEventListener('keydown', function (e) {
+        var k = e.key || '', c = e.code || '';
+        if (k === 'PrintScreen' || c === 'PrintScreen') { e.preventDefault(); clearClipboard(); show(true); return; }
+        if (sticky && (k === 'Enter' || k === 'Escape' || k === ' ')) { e.preventDefault(); release(); return; }
+        if (e.metaKey && e.shiftKey) {
+          if (!chord) { chord = true; chordKeySeen = false; } else if (!isModifier(k)) chordKeySeen = true;
+          if (/^Digit[3-6]$/.test(c) || c === 'KeyS') { e.preventDefault(); show(true); return; }
+          show(false);
+          return;
+        }
+        if (isWindows && (k === 'Meta' || k === 'OS')) show(false);
+      }, true);
+      window.addEventListener('keyup', function (e) {
+        var k = e.key || '';
+        if (k === 'PrintScreen' || e.code === 'PrintScreen') { clearClipboard(); show(true); return; }
+        if (k !== 'Meta' && k !== 'OS' && k !== 'Shift') return;
+        if (chord && !(e.metaKey && e.shiftKey)) {
+          chord = false;
+          // Nothing else reached the page, so the OS took the key: a capture shortcut.
+          if (!chordKeySeen) { show(true); return; }
+        }
+        if (!(isWindows ? e.metaKey : e.metaKey && e.shiftKey)) hide();
+      }, true);
+      window.addEventListener('pointerdown', function (e) { if (blank && !e.metaKey) release(); }, true);
+      // Win key held when another window took over: the key-up never arrives.
+      window.addEventListener('focus', function () { chord = false; hide(); });
+    })();
   </script>
 </body>
 </html>`;
