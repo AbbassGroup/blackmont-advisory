@@ -5,7 +5,15 @@ import { Node, mergeAttributes } from '@tiptap/core';
 import { useEditor, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Underline from '@tiptap/extension-underline';
+import { TableKit } from '@tiptap/extension-table';
 import {
+  Table as TableIcon,
+  BetweenHorizontalEnd,
+  BetweenVerticalEnd,
+  Rows3,
+  Columns3,
+  TableCellsSplit,
+  Trash2,
   Bold,
   Italic,
   Underline as UnderlineIcon,
@@ -106,6 +114,11 @@ export function BlogEditor({
       }),
       Underline,
       BlogImage,
+      // Without a table node, TipTap drops <table> markup from pasted HTML
+      // (e.g. Google Docs / Word) and flattens every cell into its own
+      // paragraph. No column resizing: widths would be stored as inline styles
+      // that fight the article's responsive layout.
+      TableKit.configure({ table: { resizable: false } }),
     ],
     content: toEditorHeadings(value),
     // The editor is rendered inside a client page but Next still prerenders it;
@@ -200,6 +213,16 @@ export function BlogEditor({
     { icon: Minus, title: 'Divider', run: () => editor.chain().focus().setHorizontalRule().run(), active: false },
   ];
 
+  const inTable = editor.isActive('table');
+  const tableTools = [
+    { icon: BetweenHorizontalEnd, title: 'Add row below', run: () => editor.chain().focus().addRowAfter().run() },
+    { icon: BetweenVerticalEnd, title: 'Add column right', run: () => editor.chain().focus().addColumnAfter().run() },
+    { icon: Rows3, title: 'Delete row', run: () => editor.chain().focus().deleteRow().run() },
+    { icon: Columns3, title: 'Delete column', run: () => editor.chain().focus().deleteColumn().run() },
+    { icon: TableCellsSplit, title: 'Toggle header row', run: () => editor.chain().focus().toggleHeaderRow().run() },
+    { icon: Trash2, title: 'Delete table', run: () => editor.chain().focus().deleteTable().run() },
+  ];
+
   return (
     <div className='min-w-0 border border-advisory-input bg-white focus-within:border-gilt'>
       <div role='region' aria-label='Article formatting' tabIndex={0} className='max-w-full overflow-x-auto border-b border-advisory-rule bg-canvas focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gilt'>
@@ -235,6 +258,22 @@ export function BlogEditor({
 
         {blocks.map((tool) => (
           <ToolbarButton key={tool.title} title={tool.title} active={tool.active} onClick={tool.run}>
+            <tool.icon className='h-4 w-4' />
+          </ToolbarButton>
+        ))}
+
+        <ToolbarDivider />
+
+        <ToolbarButton
+          title='Insert table'
+          active={inTable}
+          disabled={inTable}
+          onClick={() => editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()}
+        >
+          <TableIcon className='h-4 w-4' />
+        </ToolbarButton>
+        {tableTools.map((tool) => (
+          <ToolbarButton key={tool.title} title={tool.title} active={false} disabled={!inTable} onClick={tool.run}>
             <tool.icon className='h-4 w-4' />
           </ToolbarButton>
         ))}
@@ -305,7 +344,7 @@ export function BlogEditor({
       {uploading && <p role='status' className='m-0 border-b border-advisory-rule bg-canvas px-5 py-3 text-xs text-ink'>Uploading image…</p>}
 
       <div
-        className='relative min-h-[420px] bg-white p-5 text-[15px] leading-[1.8] text-ink [&_.ProseMirror]:min-h-[378px] [&_.ProseMirror]:outline-none [&_.ProseMirror_h2]:mt-8 [&_.ProseMirror_h2]:mb-4 [&_.ProseMirror_h2]:font-advisory-heading [&_.ProseMirror_h2]:text-[25px] [&_.ProseMirror_h2]:leading-[1.4] [&_.ProseMirror_h2]:font-bold [&_.ProseMirror_h2]:text-midnight [&_.ProseMirror_h3]:mt-7 [&_.ProseMirror_h3]:mb-3 [&_.ProseMirror_h3]:font-advisory-heading [&_.ProseMirror_h3]:text-[21px] [&_.ProseMirror_h3]:leading-[1.45] [&_.ProseMirror_h3]:font-bold [&_.ProseMirror_h3]:text-midnight [&_.ProseMirror_h4]:mt-6 [&_.ProseMirror_h4]:mb-3 [&_.ProseMirror_h4]:text-lg [&_.ProseMirror_h4]:font-semibold [&_.ProseMirror_h4]:text-midnight [&_.ProseMirror_p]:my-4 [&_.ProseMirror_ul]:my-4 [&_.ProseMirror_ul]:list-disc [&_.ProseMirror_ul]:pl-6 [&_.ProseMirror_ol]:my-4 [&_.ProseMirror_ol]:list-decimal [&_.ProseMirror_ol]:pl-6 [&_.ProseMirror_li]:my-1 [&_.ProseMirror_li_p]:my-0 [&_.ProseMirror_blockquote]:my-5 [&_.ProseMirror_blockquote]:border-l [&_.ProseMirror_blockquote]:border-gilt [&_.ProseMirror_blockquote]:pl-5 [&_.ProseMirror_hr]:my-7 [&_.ProseMirror_hr]:border-advisory-rule [&_.ProseMirror_a]:text-midnight [&_.ProseMirror_a]:underline [&_.ProseMirror_a]:decoration-gilt [&_.ProseMirror_a]:underline-offset-4 [&_.ProseMirror_img]:my-5 [&_.ProseMirror_img]:h-auto [&_.ProseMirror_img]:max-w-full [&_.ProseMirror-selectednode]:outline-2 [&_.ProseMirror-selectednode]:outline-gilt [&_.ProseMirror>:first-child]:mt-0'
+        className='relative min-h-[420px] bg-white p-5 text-[15px] leading-[1.8] text-ink [&_.ProseMirror]:min-h-[378px] [&_.ProseMirror]:outline-none [&_.ProseMirror_h2]:mt-8 [&_.ProseMirror_h2]:mb-4 [&_.ProseMirror_h2]:font-advisory-heading [&_.ProseMirror_h2]:text-[25px] [&_.ProseMirror_h2]:leading-[1.4] [&_.ProseMirror_h2]:font-bold [&_.ProseMirror_h2]:text-midnight [&_.ProseMirror_h3]:mt-7 [&_.ProseMirror_h3]:mb-3 [&_.ProseMirror_h3]:font-advisory-heading [&_.ProseMirror_h3]:text-[21px] [&_.ProseMirror_h3]:leading-[1.45] [&_.ProseMirror_h3]:font-bold [&_.ProseMirror_h3]:text-midnight [&_.ProseMirror_h4]:mt-6 [&_.ProseMirror_h4]:mb-3 [&_.ProseMirror_h4]:text-lg [&_.ProseMirror_h4]:font-semibold [&_.ProseMirror_h4]:text-midnight [&_.ProseMirror_p]:my-4 [&_.ProseMirror_ul]:my-4 [&_.ProseMirror_ul]:list-disc [&_.ProseMirror_ul]:pl-6 [&_.ProseMirror_ol]:my-4 [&_.ProseMirror_ol]:list-decimal [&_.ProseMirror_ol]:pl-6 [&_.ProseMirror_li]:my-1 [&_.ProseMirror_li_p]:my-0 [&_.ProseMirror_blockquote]:my-5 [&_.ProseMirror_blockquote]:border-l [&_.ProseMirror_blockquote]:border-gilt [&_.ProseMirror_blockquote]:pl-5 [&_.ProseMirror_hr]:my-7 [&_.ProseMirror_hr]:border-advisory-rule [&_.ProseMirror_a]:text-midnight [&_.ProseMirror_a]:underline [&_.ProseMirror_a]:decoration-gilt [&_.ProseMirror_a]:underline-offset-4 [&_.ProseMirror_img]:my-5 [&_.ProseMirror_img]:h-auto [&_.ProseMirror_img]:max-w-full [&_.ProseMirror_table]:my-5 [&_.ProseMirror_table]:w-full [&_.ProseMirror_table]:table-fixed [&_.ProseMirror_table]:border-collapse [&_.ProseMirror_:is(td,th)]:relative [&_.ProseMirror_:is(td,th)]:border [&_.ProseMirror_:is(td,th)]:border-advisory-rule [&_.ProseMirror_:is(td,th)]:px-3 [&_.ProseMirror_:is(td,th)]:py-2 [&_.ProseMirror_:is(td,th)]:align-top [&_.ProseMirror_th]:bg-canvas [&_.ProseMirror_th]:text-left [&_.ProseMirror_th]:font-semibold [&_.ProseMirror_th]:text-midnight [&_.ProseMirror_:is(td,th)_p]:my-0 [&_.ProseMirror_.selectedCell]:bg-gilt/15 [&_.ProseMirror-selectednode]:outline-2 [&_.ProseMirror-selectednode]:outline-gilt [&_.ProseMirror>:first-child]:mt-0'
         onClick={() => { if (!disabled) editor.chain().focus().run(); }}
       >
         {editor.isEmpty && <p aria-hidden='true' className='pointer-events-none absolute top-5 right-5 left-5 m-0 text-ink/65'>{placeholder}</p>}

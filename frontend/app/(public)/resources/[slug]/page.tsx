@@ -77,6 +77,12 @@ const ARTICLE_CLASS = [
   '[&_blockquote]:my-6 [&_blockquote]:border-l-2 [&_blockquote]:border-accent [&_blockquote]:pl-4 [&_blockquote]:font-advisory-heading [&_blockquote]:text-lg [&_blockquote]:leading-[1.75] [&_blockquote]:italic [&_blockquote]:text-ink',
   '[&_img]:my-8 [&_img]:h-auto [&_img]:w-full',
   '[&_hr]:my-10 [&_hr]:border-secondary/10',
+  // Tables (pasted from Google Docs/Word or inserted in the editor). `block` +
+  // overflow lets a wide table scroll sideways on mobile instead of pushing the
+  // page wider; cell paragraphs drop the body paragraph margin.
+  '[&_table]:my-8 [&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto [&_table]:border-collapse [&_table]:text-[15px]',
+  '[&_:is(td,th)]:min-w-[120px] [&_:is(td,th)]:border [&_:is(td,th)]:border-secondary/15 [&_:is(td,th)]:px-4 [&_:is(td,th)]:py-3 [&_:is(td,th)]:align-top [&_:is(td,th)]:leading-[1.6]',
+  '[&_th]:bg-canvas [&_th]:text-left [&_th]:font-semibold [&_th]:text-midnight [&_:is(td,th)_p]:mb-0 [&_:is(td,th)_p+p]:mt-2',
 ].join(' ');
 
 /**
