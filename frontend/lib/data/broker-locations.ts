@@ -142,7 +142,7 @@ export const BROKER_LOCATIONS: BrokerLocation[] = [
     industries: ['professional-services-firm', 'cafe-or-restaurant', 'allied-health-practice', 'retail-business', 'ecommerce-business'],
     areaGroups: [
       { name: 'CBD and inner city', areas: ['Sydney CBD', 'North Sydney', 'Surry Hills', 'Pyrmont', 'Alexandria'] },
-      { name: 'Greater Sydney', areas: ['Parramatta', 'Inner West', 'Eastern Suburbs', 'Northern Beaches', 'Sutherland Shire', 'Western Sydney'] },
+      { name: 'Greater Sydney', areas: ['Parramatta', 'Inner West', 'Eastern Suburbs', 'Northern Beaches', 'Sutherland Shire', 'Western Sydney', 'Penrith'] },
       { name: 'Regional NSW', areas: ['Newcastle', 'Central Coast', 'Wollongong'] },
     ],
     faqs: [
@@ -904,6 +904,61 @@ export const BROKER_LOCATIONS: BrokerLocation[] = [
       },
       {
         q: 'Can you help me buy a business on the Sunshine Coast?',
+        a: 'Yes. We act for buyers, finding, valuing and negotiating the right business for them, on and off market.',
+        link: HOW_WE_HELP_BUYERS,
+      },
+    ],
+  },
+  {
+    // Search demand: "business broker(s) toowoomba" (positions 23–29 before this page).
+    slug: 'toowoomba',
+    city: 'Toowoomba',
+    state: 'Queensland',
+    stateAbbr: 'QLD',
+    outline: 'Queensland',
+    parent: 'brisbane',
+    title: 'Business Brokers Toowoomba & Darling Downs | Blackmont',
+    description:
+      'Business brokers for Toowoomba and the Darling Downs. Confidential sales of agribusiness, transport, trade and service businesses.',
+    h1: 'Business Brokers Toowoomba',
+    intro:
+      'For owners and buyers in Toowoomba and across the Darling Downs, from the city to Dalby, Warwick and the Lockyer Valley.',
+    summary: 'Toowoomba, the Darling Downs and the Lockyer Valley.',
+    marketHeading: 'Toowoomba business brokers for a regional economy',
+    market: [
+      'Toowoomba is the commercial centre of the Darling Downs, one of Australia’s richest farming regions. Much of its economy serves agriculture, directly or indirectly: machinery dealers and repairers, transport and freight, grain and food processing, engineering workshops and the trades and professional firms that support them.',
+      'That gives Toowoomba businesses a different buyer pool from the coast. The likely buyers are often operators already in the region, larger agribusiness and transport groups, and families moving from Brisbane who want to own a business in a regional city. Freight links such as the Second Range Crossing, Wellcamp Airport and the InterLinkSQ logistics hub add interest from transport and distribution buyers.',
+      'Buyers of rural-linked businesses look hard at the effect of seasons and commodity cycles on earnings. We show them several years of figures, explain the good and the lean years, and run the sale confidentially with one senior advisor.',
+    ],
+    highlights: [
+      'Sale advice for agribusiness, transport and trade businesses',
+      'Buyers from the Downs, Brisbane and interstate',
+      'Valuations that account for seasonal and commodity cycles',
+      'One senior advisor from first call to settlement',
+    ],
+    industries: ['transport-logistics-business', 'manufacturing-business', 'trades-business', 'allied-health-practice', 'childcare-centre'],
+    areaGroups: [
+      { name: 'Toowoomba', areas: ['Toowoomba CBD', 'Glenvale', 'Harristown', 'Wilsonton', 'Highfields'] },
+      { name: 'Darling Downs', areas: ['Dalby', 'Oakey', 'Pittsworth', 'Warwick', 'Stanthorpe'] },
+      { name: 'Lockyer Valley', areas: ['Gatton', 'Laidley'] },
+    ],
+    faqs: [
+      {
+        q: 'Do you have an office in Toowoomba?',
+        a: 'Our office is in Melbourne. We work with Darling Downs clients by phone and video, and meet in person when a deal needs it.',
+      },
+      {
+        q: 'How do buyers value a business that depends on agriculture?',
+        a: 'On earnings across several years, so a drought year or a bumper harvest does not set the price. Show at least three years of figures and explain any unusual year.',
+        link: { href: '/business-valuation', label: 'How businesses are valued' },
+      },
+      {
+        q: 'Who buys transport and machinery businesses in the Darling Downs?',
+        a: 'Often other operators in the region, larger transport and agribusiness groups, and experienced buyers from Brisbane. They will check customer contracts, fleet or stock, and how much depends on the owner.',
+        link: { href: '/selling-a/transport-logistics-business/queensland', label: 'Selling a transport business in Queensland' },
+      },
+      {
+        q: 'Can you help me buy a business in Toowoomba?',
         a: 'Yes. We act for buyers, finding, valuing and negotiating the right business for them, on and off market.',
         link: HOW_WE_HELP_BUYERS,
       },

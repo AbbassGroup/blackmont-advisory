@@ -67,6 +67,7 @@ export function ListingBanner({
                   status === 'under-offer' && 'border-gilt bg-gilt text-midnight',
                   status === 'coming-soon' && 'border-midnight bg-white text-midnight',
                   status === 'for-sale' && 'border-midnight bg-midnight text-white',
+                  status === 'sold' && 'border-red-800 bg-red-800 text-white',
                 )}
               >
                 {listingStatusLabel(saleStatus)}

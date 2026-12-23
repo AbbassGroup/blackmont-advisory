@@ -14,10 +14,10 @@ export const SYDNEY_C: SuburbEntry[] = [
     slug: 'western-sydney',
     name: 'Western Sydney',
     city: 'sydney',
-    nearby: ['parramatta', 'inner-west', 'alexandria', 'sydney-cbd'],
+    nearby: ['penrith', 'parramatta', 'inner-west', 'sydney-cbd'],
     sell: {
       keyword: 'sell a business western sydney',
-      keywords: ['business broker western sydney', 'sell my business penrith', 'sell a manufacturing business sydney', 'western sydney business for sale'],
+      keywords: ['business broker western sydney', 'sell a business blacktown', 'sell a manufacturing business sydney', 'western sydney business for sale'],
       title: 'Sell a Business in Western Sydney | Blackmont Advisory',
       description:
         'Selling a business in Western Sydney? Blackmont Advisory sells manufacturing, logistics, trade and service businesses confidentially to buyers Australia-wide.',
@@ -86,7 +86,7 @@ export const SYDNEY_C: SuburbEntry[] = [
     },
     buy: {
       keyword: 'buy a business western sydney',
-      keywords: ['businesses for sale western sydney', 'buy a business penrith', 'buy a logistics business sydney', 'buyers advisor western sydney'],
+      keywords: ['businesses for sale western sydney', 'buy a business blacktown', 'buy a logistics business sydney', 'buyers advisor western sydney'],
       title: 'Businesses for Sale in Western Sydney: Listed & Off-Market',
       description:
         'Looking to buy a business in Western Sydney? Blackmont Advisory finds manufacturing, logistics and service businesses and negotiates the deal for you only.',
@@ -151,6 +151,155 @@ export const SYDNEY_C: SuburbEntry[] = [
         },
       ],
       imageAlt: 'Sydney office buildings representing buy a business in Western Sydney with Blackmont Advisory',
+    },
+  },
+
+  /* ── Penrith ──────────────────────────────────────────────── */
+  // Search demand: "how to sell my business penrith", "business advisor penrith".
+  // Kept distinct from the Western Sydney page, which targets the region as a whole.
+  {
+    slug: 'penrith',
+    name: 'Penrith',
+    city: 'sydney',
+    nearby: ['western-sydney', 'parramatta', 'sydney-cbd'],
+    sell: {
+      keyword: 'sell my business penrith',
+      keywords: ['how to sell my business penrith', 'business advisor penrith', 'sell a business penrith', 'business sale advisor penrith'],
+      title: 'Sell My Business Penrith | Business Sale Advisor',
+      description:
+        'How to sell your business in Penrith: a realistic valuation, preparation and a confidential sale, run by one senior business sale advisor.',
+      h1: 'Sell Your Business in Penrith',
+      intro:
+        'Wondering how to sell your business in Penrith? We are business sale advisors who value your business, prepare it for buyers and sell it confidentially, with one senior advisor from the first conversation to settlement.',
+      points: [
+        'One senior business sale advisor, start to finish',
+        'Buyers from Penrith, greater Sydney and nationally',
+        'Every buyer under NDA and approved by you',
+        'Confidential first conversation',
+      ],
+      overviewHeading: 'How to sell a business in Penrith',
+      overview: [
+        'Penrith sits on the Nepean River at the foot of the Blue Mountains and serves a catchment running from St Marys and Glenmore Park to the lower mountains. Its businesses lean towards health, education, retail, food, trades and services, with industrial and freight operators around St Marys, Erskine Park and the M4.',
+        'Selling here comes down to three things: an honest valuation based on your earnings, preparation so buyers can check those earnings quickly, and a confidential approach to buyers who can afford the business. In Penrith those buyers are often local operators expanding, people from elsewhere in Sydney looking for better value, and larger groups in health, childcare and trades.',
+        'Western Sydney International Airport, the new metro line to St Marys and the growth of the Nepean health and education precinct are bringing fresh interest to the area. Buyers still pay for current earnings, so we help you show what the business makes today and what any growth is built on.',
+      ],
+      highlights: [
+        'Sale advice for Penrith owners, from valuation to settlement',
+        'Experience with a restaurant in a major centre near Penrith',
+        'Local, greater Sydney and national buyers',
+        'Fees agreed in writing before we start',
+      ],
+      tipsHeading: 'Preparing a Penrith business for sale',
+      tipsIntro: 'Four things to sort out before Penrith buyers see your business.',
+      tips: [
+        {
+          title: 'Get a valuation before you set a price',
+          text: 'Owners who list at a price their earnings cannot support often wait months, then sell for less. Start with a valuation based on normalised earnings.',
+        },
+        {
+          title: 'Check the lease or centre agreement',
+          text: 'Shopping-centre leases often carry their own transfer rules and fit-out obligations. Confirm the remaining term and the landlord’s consent process early.',
+        },
+        {
+          title: 'Prove the earnings',
+          text: 'Buyers and their banks want three years of accounts that match your tax returns and BAS, with personal and one-off expenses separated out.',
+        },
+        {
+          title: 'Show it runs without you',
+          text: 'Write down how the business runs day to day, and introduce a manager or senior staff member to key customers and suppliers.',
+        },
+      ],
+      faqs: [
+        {
+          q: 'How do I sell my business in Penrith?',
+          a: 'Start with a confidential conversation and a valuation. We then prepare the business and the documents buyers ask for, approach qualified buyers privately under NDA, negotiate the price and terms and manage the sale through to settlement.',
+          link: { href: '/selling-a-business#how-we-work', label: 'See our sale process' },
+        },
+        {
+          q: 'Do you have a business advisor in Penrith?',
+          a: 'Our office is in Melbourne. We work with Penrith owners by phone and video and in person when the sale needs it, and one senior advisor handles your sale from start to finish.',
+        },
+        {
+          q: 'How much is my Penrith business worth?',
+          a: 'Most small and medium businesses are valued as a multiple of their normalised earnings, adjusted for the lease, the customer base and how much depends on you.',
+          link: { href: '/business-valuation', label: 'Get a business valuation' },
+        },
+        {
+          q: 'How long does it take to sell a business in Penrith?',
+          a: 'Usually six to twelve months from preparation to settlement, depending on the business, the price and how quickly buyers can check the figures.',
+          link: { href: '/guides/how-long-does-it-take-to-sell-a-business', label: 'How long it takes to sell a business' },
+        },
+      ],
+      imageAlt: 'Sydney office buildings representing sell my business Penrith with Blackmont Advisory',
+    },
+    buy: {
+      keyword: 'buy a business penrith',
+      keywords: ['businesses for sale penrith', 'buying a business penrith', 'business acquisition penrith'],
+      title: 'Buy a Business in Penrith | Listed & Off-Market',
+      description:
+        'Looking to buy a business in Penrith? Blackmont Advisory finds listed and off-market businesses, checks the figures and negotiates the purchase for you.',
+      h1: 'Buy a Business in Penrith',
+      intro:
+        'Thinking about buying a business in Penrith or the lower Blue Mountains? We act only for the buyer: we find suitable businesses, check the numbers with you and negotiate the price and terms.',
+      points: [
+        'Buyer’s advice only',
+        'Listed and off-market businesses',
+        'Earnings checked before you commit',
+        'One senior advisor for the whole purchase',
+      ],
+      overviewHeading: 'Buying a business in Penrith',
+      overview: [
+        'Penrith gives buyers a large, established catchment without inner-Sydney prices. Many businesses here serve local families and workers: clinics, childcare, cafés and food, retail, trades and services, with industrial and freight businesses around St Marys and Erskine Park.',
+        'Plenty of good Penrith businesses change hands without being advertised. We search listings and broker networks, and approach owners directly when a business fits your brief.',
+        'Before you commit, we help you test the earnings, the lease and the staff, and negotiate a price based on what the business makes today rather than what the area might become.',
+      ],
+      highlights: [
+        'Advice for the buyer only',
+        'Health, childcare, food, trade and service businesses',
+        'Help with financing the purchase',
+        'Due diligence with your accountant and lawyer',
+      ],
+      tipsHeading: 'What to check before buying in Penrith',
+      tipsIntro: 'The questions we ask on every purchase in Sydney’s far west.',
+      tips: [
+        {
+          title: 'Look past the growth story',
+          text: 'New infrastructure may help, but pay for verified current earnings. Ask for monthly figures, not only annual totals.',
+        },
+        {
+          title: 'Test the lease',
+          text: 'Check the term, options, rent reviews and the landlord’s consent process, especially in shopping centres.',
+        },
+        {
+          title: 'Meet the team',
+          text: 'Find out who holds the customer relationships and whether key staff plan to stay after the sale.',
+        },
+        {
+          title: 'Check licences and approvals',
+          text: 'Childcare, health and food businesses need approvals that must transfer or be reissued in your name. Confirm the timing before settlement.',
+        },
+      ],
+      faqs: [
+        {
+          q: 'What businesses are for sale in Penrith?',
+          a: 'Common opportunities include health and allied health clinics, childcare centres, cafés and food businesses, retail, trades and service businesses. Many sell privately, so we also approach owners off-market for you.',
+        },
+        {
+          q: 'How do I buy a business in Penrith?',
+          a: 'Tell us your brief and budget. We search listed and off-market businesses, review the figures, run due diligence with your advisers and negotiate the deal for you.',
+          link: { href: '/buying-a-business', label: 'How we help buyers' },
+        },
+        {
+          q: 'Should I buy in Penrith or closer to the city?',
+          a: 'It depends on your budget and the business. Penrith businesses can cost less for similar earnings, but check that the customer base is stable and the lease secure before you compare prices.',
+        },
+        {
+          q: 'Can you help me finance a business purchase?',
+          a: 'We can explain how buyers usually fund a purchase, including bank finance and vendor finance, and work through the figures with your lender and accountant.',
+          link: { href: '/resources/how-to-buy-a-business-in-australia-costs-financing', label: 'Costs and financing explained' },
+        },
+      ],
+      imageAlt: 'Sydney office buildings representing buy a business in Penrith with Blackmont Advisory',
     },
   },
 

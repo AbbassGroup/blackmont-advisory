@@ -23,6 +23,7 @@ import { Testimonials } from '@/components/landing/testimonials';
 import { SELL_STEPS, buyLocationBySlug, sellLocationBySlug } from '@/lib/data/location-pages';
 import { RECENT_ACQUISITIONS } from '@/lib/data/recent-acquisitions';
 import { buySuburbBySlug, sellSuburbBySlug } from '@/lib/data/suburb-pages';
+import { aOrAn } from '@/lib/data/industry-states';
 import {
   LocationAdvisory,
   LocationAreas,
@@ -110,7 +111,7 @@ export default async function BrokerLocationPage({ params }: LocationPageProps) 
         eyebrow={`${location.state} business brokers`}
         title={location.h1}
         intro={location.intro}
-        primary={{ href: '#contact', label: `Talk to a ${location.city} broker` }}
+        primary={{ href: '#contact', label: `Talk to ${aOrAn(location.city)} ${location.city} broker` }}
         secondary={{ href: '/business-valuation', label: 'Business valuation' }}
         image={location.image}
       />

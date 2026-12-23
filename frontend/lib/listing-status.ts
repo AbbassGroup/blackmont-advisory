@@ -3,6 +3,7 @@ export const LISTING_STATUSES = [
   { value: 'for-sale', label: 'For Sale' },
   { value: 'under-offer', label: 'Under Offer' },
   { value: 'coming-soon', label: 'Coming Soon' },
+  { value: 'sold', label: 'Sold' },
 ] as const;
 
 export type ListingStatus = (typeof LISTING_STATUSES)[number]['value'];

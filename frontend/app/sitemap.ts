@@ -57,6 +57,7 @@ const staticPages = [
   '/resources/case-studies',
   '/exit',
   '/selling-a',
+  '/selling-a/healthcare-business',
   '/business-valuation',
   '/exit/sale-readiness',
   '/exit/industry-benchmarks',

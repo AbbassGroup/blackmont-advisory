@@ -601,6 +601,42 @@ export const SUBURB_LOCAL: Record<string, SuburbLocal> = {
       },
     ],
   },
+  penrith: {
+    summary:
+      'Penrith is the regional centre of Sydney’s far west, where the city meets the Nepean River and the Blue Mountains.',
+    facts: [
+      { label: 'Council', value: 'Penrith City Council' },
+      { label: 'Main business areas', value: 'The Penrith city centre and St Marys, plus industrial areas at Erskine Park, Orchard Hills and Emu Plains' },
+      { label: 'Anchors', value: 'Nepean Hospital, Western Sydney University’s Kingswood campus and the Penrith Lakes precinct' },
+      { label: 'Access', value: 'The M4, the T1 Western line and the new metro line from St Marys to Western Sydney International Airport' },
+    ],
+    industries: [
+      { name: 'Health and allied health', note: 'Clinics and practices serving the Nepean health precinct and a large local catchment.', industry: 'allied-health-practice' },
+      { name: 'Childcare', note: 'Demand from young families in Glenmore Park, Jordan Springs and the newer estates.', industry: 'childcare-centre' },
+      { name: 'Trades and construction', note: 'Housing and infrastructure work across the far west.', industry: 'trades-business' },
+      { name: 'Cafés and restaurants', note: 'Shopping-centre, high-street and riverside dining.', industry: 'cafe-or-restaurant' },
+      { name: 'Transport and logistics', note: 'Freight and warehousing around Erskine Park and the M4.', industry: 'transport-logistics-business' },
+    ],
+    track: ['A restaurant in a major shopping centre near Penrith'],
+    sellFaqs: [
+      {
+        q: 'Is now a good time to sell a business in Penrith?',
+        a: 'Buyer interest in Sydney’s west is strong, helped by the airport and transport projects. The best time to sell is still when your earnings are steady and your records are ready, so start with a valuation.',
+        link: VALUATION,
+      },
+      {
+        q: 'Who buys businesses in Penrith?',
+        a: 'Local operators expanding, buyers from elsewhere in Sydney looking for better value, and larger groups in health, childcare and trades. We include all of them in one confidential process.',
+      },
+    ],
+    buyFaqs: [
+      {
+        q: 'Is the new airport a reason to buy in Penrith?',
+        a: 'It may bring more customers to some businesses over time, but that is not guaranteed for any one business. Base your offer on current, verified earnings and treat growth as a bonus.',
+        link: HOW_WE_HELP_BUYERS,
+      },
+    ],
+  },
 
   /* ── Brisbane and QLD regions ─────────────────────────────── */
   'gold-coast': {

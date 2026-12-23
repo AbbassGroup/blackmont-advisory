@@ -17,6 +17,7 @@ import { RelatedServices } from '@/components/landing/location-page/related-serv
 import { brokerLocationBySlug } from '@/lib/data/broker-locations';
 import { BUY_STEPS, SELL_STEPS } from '@/lib/data/location-pages';
 import type { SuburbPage } from '@/lib/data/suburb-pages';
+import { aOrAn } from '@/lib/data/industry-states';
 import { absoluteUrl, breadcrumbJsonLd, buildMetadata, faqJsonLd, SITE_URL } from '@/lib/seo';
 
 type Mode = 'sell' | 'buy';
@@ -129,7 +130,7 @@ export function SuburbLanding({ page, mode, siblings }: { page: SuburbPage; mode
       <LocationOverview page={page} panelLabel={`Why ${sell ? 'sell' : 'buy'} with Blackmont in ${suburb}`} />
       {page.local && <LocalMarket local={page.local} suburb={suburb} state={page.place.state} mode={mode} />}
       <StepsSection
-        heading={sell ? `How we sell a ${suburb} business` : `How to buy a business in ${suburb}`}
+        heading={sell ? `How we sell ${aOrAn(suburb)} ${suburb} business` : `How to buy a business in ${suburb}`}
         intro={
           sell
             ? 'Five steps, one senior advisor, and nothing shared with a buyer until you approve them.'

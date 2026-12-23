@@ -3,6 +3,8 @@ import { MEDICAL_PRACTICE } from '@/lib/data/industry-pages/medical-practice';
 import { NDIS_PROVIDER } from '@/lib/data/industry-pages/ndis-provider';
 import { CLEANING_BUSINESS } from '@/lib/data/industry-pages/cleaning-business';
 import { FITNESS_BUSINESS } from '@/lib/data/industry-pages/fitness-business';
+import { ACCOUNTING_PRACTICE } from '@/lib/data/industry-pages/accounting-practice';
+import { FINANCIAL_PLANNING_PRACTICE } from '@/lib/data/industry-pages/financial-planning-practice';
 
 export const CONTENT_UPDATED = '2026-09-01';
 
@@ -353,10 +355,10 @@ export const INDUSTRY_BENCHMARKS: IndustryBenchmark[] = [
       h1: 'Selling a Professional Services Firm in Australia',
       pageTitle: 'Sell a Professional Services Firm: Value & Multiples',
       metaDescription:
-        'What do accounting, financial planning, law, IT and consulting firms sell for in Australia? Typical multiples, price ranges and what buyers examine.',
+        'What do law, IT, consulting and other professional services firms sell for in Australia? Typical multiples, price ranges and what buyers examine.',
       covers: 'professional services',
       heroNote:
-        'If you own an accounting practice, financial planning business, law firm, IT services company or consultancy, this page covers what yours is likely worth and what buyers examine before committing.',
+        'If you own a law firm, IT services company, consultancy, engineering or other professional firm, this page covers what yours is likely worth and what buyers examine before committing. Accounting and financial planning practices have their own guides.',
       intro:
         'Professional services firms sell for 2× to 4× EBITDA, most often between $300,000 and $1.5 million, and take around 90 to 180 days. The number turns almost entirely on one question: how much of the revenue continues if you stop turning up.',
       insightAside:
@@ -407,8 +409,8 @@ export const INDUSTRY_BENCHMARKS: IndustryBenchmark[] = [
       ],
       faqs: [
         {
-          q: 'Are accounting practices really valued on cents in the dollar of fees?',
-          a: 'It remains common market shorthand and you will hear it quoted. But buyers and their financiers price on profit, so a practice with a large fee base and thin margins will not achieve what the fee multiple implies. Treat it as a rule of thumb rather than a valuation.',
+          q: 'How are law firms and consultancies valued?',
+          a: 'Mostly on a multiple of normalised earnings, adjusted for how much revenue is recurring, how loyal the clients are and how much depends on the principals. Firms where senior staff hold the client relationships sell at a higher multiple than founder-led practices.',
         },
         {
           q: 'What happens if clients leave after the sale?',
@@ -426,6 +428,8 @@ export const INDUSTRY_BENCHMARKS: IndustryBenchmark[] = [
       reviewed: true,
     },
   },
+  ACCOUNTING_PRACTICE,
+  FINANCIAL_PLANNING_PRACTICE,
   {
     name: 'Allied Health',
     multi: '3×–5×',

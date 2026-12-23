@@ -27,6 +27,10 @@ import {
 import { indexableGuides } from '@/lib/data/guides';
 import { CityLinks } from '@/components/landing/location-page/sections';
 import { aOrAn, industryLabel, industryStateLinks, lowerLabel } from '@/lib/data/industry-states';
+import { LandingContainer, LandingTextLink } from '@/components/landing/presentation';
+
+// Industries covered by the /selling-a/healthcare-business hub (linked both ways).
+const HEALTHCARE = new Set(['dental-practice', 'medical-practice', 'allied-health-practice', 'ndis-provider']);
 
 type IndustryPageProps = {
   params: Promise<{ industry: string }>;
@@ -119,6 +123,20 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
       <IndustryBuyerRegister label={label} place='Australia' />
 
       <IndustryFaqs items={page.faqs} />
+
+      {HEALTHCARE.has(page.slug) && (
+        <nav aria-label='Healthcare business guides' className='border-t border-advisory-rule bg-canvas py-8'>
+          <LandingContainer>
+            <p className='m-0 text-base leading-[1.75] text-ink min-[681px]:text-[17px]'>
+              Selling a different kind of practice?{' '}
+              <LandingTextLink href='/selling-a/healthcare-business'>
+                Compare dental, GP, allied health and NDIS business sales
+              </LandingTextLink>
+              .
+            </p>
+          </LandingContainer>
+        </nav>
+      )}
 
       {stateLinks.length > 0 && (
         <CityLinks

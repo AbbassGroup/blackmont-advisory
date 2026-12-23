@@ -15,9 +15,10 @@ import {
   cityLinksFor,
 } from '@/components/landing/location-page/sections';
 import { RelatedServices, cityServiceLinks } from '@/components/landing/location-page/related-services';
-import { SELL_LOCATIONS, SELL_STEPS, sellLocationBySlug } from '@/lib/data/location-pages';
+import { SELL_LOCATIONS, SELL_STEPS, buyLocationBySlug, sellLocationBySlug } from '@/lib/data/location-pages';
 import { SELL_SUBURBS, sellSuburbBySlug, suburbHrefsFor } from '@/lib/data/suburb-pages';
 import { SuburbLanding, suburbMetadata } from '@/components/landing/location-page/suburb-page';
+import { aOrAn } from '@/lib/data/industry-states';
 import { absoluteUrl, breadcrumbJsonLd, buildMetadata, faqJsonLd, SITE_URL } from '@/lib/seo';
 
 const BASE = '/selling-a-business';
@@ -86,11 +87,12 @@ export default async function SellLocationPage({ params }: PageProps) {
         primary={{ href: '/business-valuation', label: 'Get a business valuation' }}
         secondary={{ href: BASE, label: 'How we sell a business' }}
         form={<ContactForm lockedType='sell' headingAs='h2' />}
+        imageAlt={page.imageAlt}
       />
       <CredentialsBar />
       <LocationOverview page={page} panelLabel={`Why sell with Blackmont in ${city}`} />
       <StepsSection
-        heading={`How we sell a ${city} business`}
+        heading={`How we sell ${aOrAn(city)} ${city} business`}
         intro={`The same five steps for every sale, run by one senior advisor. Nothing about your ${city} business is shared without your approval.`}
         steps={SELL_STEPS}
       />
@@ -107,7 +109,13 @@ export default async function SellLocationPage({ params }: PageProps) {
         intro={`What ${city} business owners ask us most before they sell.`}
         tone='white'
       />
-      <RelatedServices place={city} links={cityServiceLinks(page.slug, city, 'sell')} />
+      <RelatedServices
+        place={city}
+        // Not every city with a sell page has a buying page yet (e.g. Hobart).
+        links={cityServiceLinks(page.slug, city, 'sell').filter(
+          ({ href }) => !href.startsWith('/buying-a-business/') || buyLocationBySlug(page.slug),
+        )}
+      />
       <CityLinks
         heading='Selling a business in other cities'
         intro='The same confidential, senior-led sale process, wherever your business is.'

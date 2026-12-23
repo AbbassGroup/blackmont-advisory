@@ -27,6 +27,8 @@ export type LocationPageCopy = {
   tipsIntro: string;
   tips: Tip[];
   faqs: Faq[];
+  /** Describes the banner photo; leave out to treat it as decoration. */
+  imageAlt?: string;
 };
 
 export type LocationPage = LocationPageCopy & { place: BrokerLocation };
@@ -287,6 +289,231 @@ const SELL: LocationPageCopy[] = [
         link: { href: '/business-valuation', label: 'Try the valuation calculator' },
       },
     ],
+  },
+  {
+    // Search demand: "business valuation(s) hobart", "selling a business hobart",
+    // "sell my business hobart / tasmania". The broker page covers "business brokers hobart".
+    slug: 'hobart',
+    title: 'Sell My Business Hobart | Valuation & Sale Advice',
+    description:
+      'Selling a business in Hobart or Tasmania? Get a realistic business valuation and a confidential sale that reaches Tasmanian and mainland buyers.',
+    h1: 'Sell Your Business in Hobart',
+    intro:
+      'For Hobart and Tasmanian owners who want to know what their business is worth and sell it quietly. We value the business on a full year of trading, prepare it for buyers and take it to Tasmanian and mainland buyers under NDA.',
+    points: [
+      'Valuation based on a full year of trading',
+      'Tasmanian and mainland buyers',
+      'Every buyer under NDA and approved by you',
+      LICENCE,
+    ],
+    overviewHeading: 'Selling a business in Hobart',
+    overview: [
+      'Most Hobart businesses are bought by one of two kinds of buyer: a local operator who already knows the market, or someone from the mainland who wants to move to Tasmania and buy a business when they do. The second group is larger than most owners expect, and a sale that only reaches the first rarely finds the best price.',
+      'Valuation is where a Hobart sale is won or lost. Many businesses here trade around the visitor season, from the waterfront and Salamanca to the Huon Valley and the east coast, so buyers want to see how the business earns across the whole year, not just in summer. We build the valuation the way a buyer and their bank will: on normalised earnings, from at least two years of monthly figures.',
+      'We work with Tasmanian owners by phone and video and meet in person when the deal needs it. One senior advisor runs the sale, from the first valuation conversation to settlement.',
+    ],
+    highlights: [
+      'Valuations built on full-year, normalised earnings',
+      'Experience with visitor-driven Hobart hospitality',
+      'Buyers from Tasmania, Melbourne, Sydney and nationally',
+      'Fees agreed in writing before we start',
+    ],
+    tipsHeading: 'Getting a Hobart business ready to sell',
+    tipsIntro: 'What Tasmanian buyers, and mainland buyers looking at Tasmania, check first.',
+    tips: [
+      {
+        title: 'Show the whole year',
+        text: 'Give buyers monthly sales and profit for at least two years, so they can see the winter months as clearly as the summer peak.',
+      },
+      {
+        title: 'Separate the business from the property',
+        text: 'Many Tasmanian owners also own the building. Decide early whether you are selling the business, the freehold or both, because it changes the buyers and the valuation.',
+      },
+      {
+        title: 'Plan the handover for a newcomer',
+        text: 'A buyer from the mainland will not know your suppliers, staff or regulars. A written handover plan and a training period make the business easier to buy.',
+      },
+      {
+        title: 'Check licences and permits',
+        text: 'Liquor licences, food registrations and council permits have to move to the new owner. Confirm the process and timing with each authority before you go to market.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'How much is my Hobart business worth?',
+        a: 'Most Tasmanian small and medium businesses are valued as a multiple of their normalised earnings, adjusted for seasonality, the lease and how much depends on the owner. Our calculator gives you an indicative range, and we can prepare a full valuation before you decide to sell.',
+        link: { href: '/business-valuation', label: 'Get a business valuation' },
+      },
+      {
+        q: 'Do I need a formal business valuation before selling in Tasmania?',
+        a: 'Not always. A broker’s appraisal based on your accounts is usually enough to set a realistic asking price. A formal valuation from an accountant or valuer is worth having for a partnership buyout, a family transfer, a dispute or a lender.',
+      },
+      {
+        q: 'Who buys businesses in Hobart?',
+        a: 'Local operators expanding, people relocating from the mainland, and industry buyers in tourism, food and services. A confidential national campaign reaches all three without telling your staff or customers.',
+      },
+      {
+        q: 'How long does it take to sell a business in Hobart?',
+        a: 'Usually six to twelve months from preparation to settlement. Seasonal businesses can take longer if the figures for the quiet months are not ready, so prepare them before you list.',
+        link: { href: '/guides/how-long-does-it-take-to-sell-a-business', label: 'How long it takes to sell a business' },
+      },
+      {
+        q: 'What does it cost to sell a business in Tasmania?',
+        a: 'Expect a broker’s success fee, legal fees for the sale contract and your accountant’s fees. Capital gains tax may apply, although the small business CGT concessions can reduce it, so get tax advice before you sell.',
+        link: { href: '/business-brokers#fees', label: 'Business broker fees explained' },
+      },
+    ],
+    imageAlt: 'Office buildings representing selling a business in Hobart, Tasmania with Blackmont Advisory',
+  },
+  {
+    // Search demand: "business advisor / advisory adelaide", "sell my business
+    // adelaide / south australia". The broker page covers "business brokers adelaide".
+    slug: 'adelaide',
+    title: 'Sell My Business Adelaide | Sale & Exit Advisory',
+    description:
+      'Selling a business in Adelaide or South Australia? Blackmont Advisory plans your exit, values your business and sells it confidentially.',
+    h1: 'Sell Your Business in Adelaide',
+    intro:
+      'For Adelaide and South Australian owners who want advice before they sell, not just a listing. We help you plan the exit, value the business and run a confidential sale that reaches buyers in SA and interstate.',
+    points: [
+      'Exit and sale advice before you list',
+      'Buyers in South Australia and interstate',
+      'Every buyer under NDA and approved by you',
+      LICENCE,
+    ],
+    overviewHeading: 'Selling a business in Adelaide',
+    overview: [
+      'Many Adelaide owners are a few years out from selling when they first call, and that is the best time to start. The things that lift a sale price, from clean financial records to a team that runs the business without you, take time to put in place. An advisor who sees the business early can tell you which of them matter to your likely buyers.',
+      'South Australia has a wide mix of businesses: food and wine producers in the Barossa and McLaren Vale, manufacturers and engineering firms in the northern suburbs and Lonsdale, defence and construction suppliers, and health, childcare and services businesses across greater Adelaide. Each attracts a different buyer, from local competitors to interstate groups and private investors.',
+      'We work with South Australian owners by phone and video and meet in person when the deal needs it. When you are ready to sell, the same senior advisor runs the sale through to settlement.',
+    ],
+    highlights: [
+      'Exit planning and sale-readiness advice',
+      'Experience with Adelaide hospitality and a multi-state NDIS provider',
+      'Interstate buyers who regularly look at SA businesses',
+      'Fees agreed in writing before we start',
+    ],
+    tipsHeading: 'Planning the sale of an Adelaide business',
+    tipsIntro: 'The steps that make the biggest difference for SA owners, ideally one to three years before you sell.',
+    tips: [
+      {
+        title: 'Start with an exit plan',
+        text: 'Decide when you want to leave, what you need from the sale and whether you will stay on for a handover. It shapes everything from the valuation to the buyers we approach.',
+      },
+      {
+        title: 'Tidy the financial records',
+        text: 'Buyers and their banks want three years of accounts that match your tax returns and BAS, with personal and one-off costs clearly separated.',
+      },
+      {
+        title: 'Secure key contracts and the lease',
+        text: 'Supply agreements, customer contracts and the lease all affect value. Make sure the important ones run long enough and can transfer to a new owner.',
+      },
+      {
+        title: 'Step back from the front line',
+        text: 'A business that relies on you for sales, quoting or key relationships is harder to sell. Bring a manager or senior staff member into those roles before you go to market.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'How do I sell my business in Adelaide?',
+        a: 'Start with a confidential conversation about your timing and goals, then a realistic valuation. We prepare the business, approach qualified buyers in SA and interstate under NDA, negotiate the price and terms and manage the sale to settlement.',
+        link: { href: '/selling-a-business#how-we-work', label: 'See our sale process' },
+      },
+      {
+        q: 'When should I start planning to sell?',
+        a: 'Ideally one to three years ahead. That gives you time to fix the things that reduce value, such as owner dependence or untidy accounts, before buyers see the business.',
+        link: { href: '/exit/exit-planning', label: 'Exit planning' },
+      },
+      {
+        q: 'What is my South Australian business worth?',
+        a: 'Most businesses are valued as a multiple of normalised earnings, adjusted for the industry, the size of the business and risks such as customer concentration or a short lease.',
+        link: { href: '/business-valuation', label: 'Get a business valuation' },
+      },
+      {
+        q: 'Can I sell a family business to the next generation?',
+        a: 'Yes. A family transfer still needs a fair valuation, a clear agreement on price and terms, and tax advice. We can value the business and help plan the handover, or run a sale if the family decides not to buy.',
+      },
+      {
+        q: 'Is it harder to sell a business in Adelaide than in Melbourne or Sydney?',
+        a: 'The local buyer pool is smaller, but interstate buyers often see good value in Adelaide. A confidential national process brings them in alongside local buyers.',
+      },
+    ],
+    imageAlt: 'Office buildings representing selling a business in Adelaide, South Australia with Blackmont Advisory',
+  },
+  {
+    // Search demand: "sell my business canberra", "business valuations canberra".
+    // The broker page covers "business brokers canberra".
+    slug: 'canberra',
+    title: 'Sell My Business Canberra | Confidential Sale & Valuation',
+    description:
+      'Selling a business in Canberra or the ACT? Blackmont Advisory values and sells consulting, IT, trade and service businesses confidentially.',
+    h1: 'Sell Your Business in Canberra',
+    intro:
+      'For Canberra and ACT owners selling a services firm, a trade business or a local operation. We value your business on the strength of its contracts and team, then sell it confidentially to buyers in the ACT and nationally.',
+    points: [
+      'Valuation built around contracts and staff',
+      'Buyers in the ACT and nationally',
+      'Every buyer under NDA and approved by you',
+      LICENCE,
+    ],
+    overviewHeading: 'Selling a business in Canberra',
+    overview: [
+      'Canberra’s private sector is smaller than the size of the city suggests, because so many people work for government. That shapes what sells: consulting, IT, engineering and advisory firms with government clients, and trades, health, childcare and hospitality businesses serving the suburbs and town centres.',
+      'For a services firm, buyers price the contracts and the people. They will want to know when each contract ends, whether it can move to a new owner, which staff hold security clearances or key client relationships, and how much of the work you win personally. Having those answers ready before you go to market protects both the price and the timetable.',
+      'For trades and local businesses, Canberra buyers look for the same things as anywhere else: steady earnings, a sound lease and a team in place. We work with ACT owners by phone and video, meet in person when the deal needs it, and run the whole sale with one senior advisor.',
+    ],
+    highlights: [
+      'A consulting firm with more than 20 years of trading taken to market',
+      'Buyers including national consultancies and private investors',
+      'Valuations for services, trade and local businesses',
+      'Fees agreed in writing before we start',
+    ],
+    tipsHeading: 'Preparing a Canberra business for sale',
+    tipsIntro: 'What buyers ask about ACT businesses, and how to have the answers ready.',
+    tips: [
+      {
+        title: 'Map your contracts',
+        text: 'List every client contract with its end date, renewal options and change-of-control terms. Government panels and standing offers need particular care.',
+      },
+      {
+        title: 'Plan for clearances and key staff',
+        text: 'If your work relies on staff with security clearances or specialist skills, show buyers how those people will stay through the sale, for example with retention arrangements.',
+      },
+      {
+        title: 'Show earnings beyond the founder',
+        text: 'Buyers pay more when revenue comes from the firm’s reputation and team rather than one person. Move key relationships onto other senior staff before you sell.',
+      },
+      {
+        title: 'Get your lease in order',
+        text: 'For shops, clinics and childcare centres, check the remaining term, the options and whether the landlord must consent to a transfer.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'How do I sell my business in Canberra?',
+        a: 'Start with a confidential conversation and a realistic valuation. We prepare the business, approach qualified buyers in the ACT and nationally under NDA, negotiate the price and terms and manage the sale through to settlement.',
+        link: { href: '/selling-a-business#how-we-work', label: 'See our sale process' },
+      },
+      {
+        q: 'How much is my Canberra business worth?',
+        a: 'Most businesses are valued on a multiple of normalised earnings. For services firms, the multiple depends heavily on contract length, the spread of clients and how much relies on the founder.',
+        link: { href: '/business-valuation', label: 'Get a business valuation' },
+      },
+      {
+        q: 'Is a business with government clients worth more?',
+        a: 'It can be. Long, reliable contracts reduce the risk for a buyer. The value depends on how much contract term is left and whether contracts can be novated to the new owner, which buyers will check in due diligence.',
+      },
+      {
+        q: 'Will my staff and clients find out I am selling?',
+        a: 'Not until you are ready. The business is marketed without its name, every buyer signs an NDA, and staff and clients are told at a time you agree.',
+      },
+      {
+        q: 'How long does it take to sell a business in Canberra?',
+        a: 'Usually six to twelve months. Services firms can take longer, because buyers review contracts and staff arrangements in detail.',
+        link: { href: '/guides/how-long-does-it-take-to-sell-a-business', label: 'How long it takes to sell a business' },
+      },
+    ],
+    imageAlt: 'Office buildings representing selling a business in Canberra, ACT with Blackmont Advisory',
   },
 ];
 
