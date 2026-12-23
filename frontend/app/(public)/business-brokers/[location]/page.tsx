@@ -23,6 +23,7 @@ import { Testimonials } from '@/components/landing/testimonials';
 import { SELL_STEPS, buyLocationBySlug, sellLocationBySlug } from '@/lib/data/location-pages';
 import { RECENT_ACQUISITIONS } from '@/lib/data/recent-acquisitions';
 import { buySuburbBySlug, sellSuburbBySlug } from '@/lib/data/suburb-pages';
+import { ListingsStrip, findListings } from '@/components/landing/listings-strip';
 import { aOrAn } from '@/lib/data/industry-states';
 import {
   LocationAdvisory,
@@ -73,8 +74,12 @@ export default async function BrokerLocationPage({ params }: LocationPageProps) 
   // Optional sections after the industries list: RecentDeals is always grey, so
   // the ones after it flip between grey and white from wherever it leaves off.
   const toneAt = (i: number) => ((deals.length ? 1 : 0) + i) % 2 === 1 ? 'white' : 'canvas';
-  const offset = location.showReviews ? 1 : 0;
-  const reviewsTone = location.showReviews ? toneAt(0) : undefined;
+  // Listings in this city or state (none for most regional pages: the block then disappears).
+  const listings = await findListings({ places: [location.city, location.state] });
+  const lead = listings.length ? 1 : 0;
+  const listingsTone = toneAt(0);
+  const offset = lead + (location.showReviews ? 1 : 0);
+  const reviewsTone = location.showReviews ? toneAt(lead) : undefined;
   const areasTone = toneAt(offset);
   const faqTone = toneAt(offset + 1);
 
@@ -129,6 +134,11 @@ export default async function BrokerLocationPage({ params }: LocationPageProps) 
         heading={`Recent deals in ${dealsPlace}`}
         intro='Completed transactions we advised on. Business names are kept confidential.'
         deals={[...deals]}
+      />
+      <ListingsStrip
+        listings={listings}
+        tone={listingsTone}
+        intro={`Businesses in ${location.city} and ${location.state} we have listed and sold. Business names stay confidential.`}
       />
       {reviewsTone && (
         <Testimonials

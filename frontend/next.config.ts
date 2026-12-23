@@ -27,6 +27,13 @@ const nextConfig: NextConfig = {
         destination: '/guides/how-long-does-it-take-to-sell-a-business',
         permanent: true,
       },
+      // Retired URLs that still collect impressions in Search Console (404 → 301).
+      { source: '/agents', destination: '/buying-a-business', permanent: true },
+      // Old buy page duplicated /buying-a-business (same sections, same keyword); merged.
+      { source: '/buy-a-business', destination: '/buying-a-business', permanent: true },
+      { source: '/resources/buy-business-australia-guide', destination: '/resources/buy-a-business-australia-guide', permanent: true },
+      { source: '/resources/guide-to-selling-business', destination: '/resources/guide-to-selling-your-business', permanent: true },
+      { source: '/listings/691b8665b8c1a2a82a23fe4c', destination: '/listings', permanent: true },
     ];
   },
   images: {

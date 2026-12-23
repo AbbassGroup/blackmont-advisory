@@ -128,7 +128,7 @@ function GuidesAbout() {
       <p>
         Buyers will find it useful to read alongside our{' '}
         <Link href='/buying-a-business'>buying a business</Link> page and
-        the current <Link href='/buy-a-business'>businesses for sale</Link>.
+        the current <Link href='/listings'>businesses for sale</Link>.
         Owners who want a figure to work from can read about our{' '}
         <Link href='/business-valuation'>business valuation</Link> approach,
         or see <Link href='/selling-a-business'>how we sell a business</Link>.

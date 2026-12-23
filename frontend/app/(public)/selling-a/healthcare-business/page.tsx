@@ -5,6 +5,8 @@ import { LandingTextLink } from '@/components/landing/presentation';
 import { SectionShell, bodyText, cardTitle } from '@/components/landing/tabbed-page/section-shell';
 import { FaqSection, type Faq } from '@/components/landing/tabbed-page/faq-section';
 import { ClosingCta } from '@/components/landing/tabbed-page/closing-cta';
+import { ListingsStrip, findListings } from '@/components/landing/listings-strip';
+import { INDUSTRY_LISTING_TERMS } from '@/lib/listings';
 import { IndustryBanner } from '../[industry]/_components/banner';
 import { industryBySlug } from '@/lib/data/industry-benchmarks';
 import { industryStateLinks } from '@/lib/data/industry-states';
@@ -134,7 +136,8 @@ const FAQS: Faq[] = [
   },
 ];
 
-export default function HealthcareBusinessPage() {
+export default async function HealthcareBusinessPage() {
+  const listings = await findListings({ terms: INDUSTRY_LISTING_TERMS['healthcare-business'] });
   const sectors = SECTORS.map(({ slug, text }) => {
     const match = industryBySlug(slug);
     if (!match) throw new Error(`Healthcare hub: unknown industry "${slug}"`);
@@ -247,7 +250,14 @@ export default function HealthcareBusinessPage() {
         </p>
       </SectionShell>
 
+      <ListingsStrip
+        listings={listings}
+        tone='canvas'
+        intro='Healthcare businesses we have listed and sold. Business names stay confidential.'
+      />
+
       <FaqSection
+        tone={listings.length ? 'white' : 'canvas'}
         faqs={FAQS}
         heading='Selling a healthcare business: FAQs'
         intro='What practice owners ask us most before they sell.'

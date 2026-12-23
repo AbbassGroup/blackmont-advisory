@@ -23,12 +23,12 @@ import { Tips } from './_components/tips';
 
 // Primary keyword: "buying a business" (slug, title, H1, description, H2s).
 // Secondary: "buy a business", "how to buy a business", "business advisor Melbourne".
-// The older /buy-a-business page targets "buy a business" in its title.
+// Also targets "business buyers agent": the old /buy-a-business page now 301s here.
 export const metadata: Metadata = buildMetadata({
   path: PAGE_PATH,
-  title: 'Buying a Business | Blackmont Advisory',
+  title: 'Buying a Business | Business Buyers Agent | Blackmont Advisory',
   description:
-    'Buying a business? Blackmont Advisory, a Melbourne buying advisor, finds, values and negotiates the right business for you, on and off market.',
+    'Buying a business? Blackmont is an independent business buyers agent: we find, value and negotiate the right business for you, on and off market.',
   ogDescription:
     'Independent buy-side advice in Melbourne and across Australia, from the search through to settlement and handover.',
 });

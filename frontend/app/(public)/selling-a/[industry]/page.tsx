@@ -28,6 +28,8 @@ import { indexableGuides } from '@/lib/data/guides';
 import { CityLinks } from '@/components/landing/location-page/sections';
 import { aOrAn, industryLabel, industryStateLinks, lowerLabel } from '@/lib/data/industry-states';
 import { LandingContainer, LandingTextLink } from '@/components/landing/presentation';
+import { ListingsStrip, findListings } from '@/components/landing/listings-strip';
+import { INDUSTRY_LISTING_TERMS } from '@/lib/listings';
 
 // Industries covered by the /selling-a/healthcare-business hub (linked both ways).
 const HEALTHCARE = new Set(['dental-practice', 'medical-practice', 'allied-health-practice', 'ndis-provider']);
@@ -62,6 +64,8 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
   if (!match) notFound();
 
   const { page, multi, price, days, demand, drivers } = match;
+  const terms = INDUSTRY_LISTING_TERMS[page.slug];
+  const listings = terms ? await findListings({ terms }) : [];
 
   const related = indexableIndustryPages().filter(
     (other) => other.page.slug !== page.slug,
@@ -121,6 +125,11 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
       <BuyerChecks items={page.buyerChecks} />
 
       <IndustryBuyerRegister label={label} place='Australia' />
+
+      <ListingsStrip
+        listings={listings}
+        intro={`${label} businesses we have listed and sold. Business names stay confidential.`}
+      />
 
       <IndustryFaqs items={page.faqs} />
 

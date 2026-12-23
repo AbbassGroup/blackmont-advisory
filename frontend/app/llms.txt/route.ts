@@ -24,7 +24,7 @@ const KEY_PAGES: [title: string, path: string, note: string][] = [
   ['Selling a business by city', '/selling-a-business/melbourne', 'City pages for Melbourne, Sydney, Brisbane and Perth, plus CBD and inner-city pages such as /selling-a-business/southbank'],
   ['Buying a business by city', '/buying-a-business/melbourne', 'City pages for Melbourne, Sydney, Brisbane and Perth, plus CBD and inner-city pages such as /buying-a-business/richmond'],
   ['Buying a business', '/buying-a-business', 'How Blackmont helps buyers find, value and negotiate a business, with FAQs'],
-  ['Buy a business', '/buy-a-business', 'Businesses for sale and how to enquire under NDA'],
+  ['Businesses for sale', '/listings', 'Current and recently sold business listings, and how to enquire under NDA'],
   ['Business brokers', '/business-brokers', 'Business brokers in Melbourne, Sydney, Brisbane and Perth, broker fees and how to choose a broker'],
   ['About us', '/about-us', 'Who Blackmont Advisory is, how we work and who we work with'],
   ['Guides', '/guides', 'In-depth guides to selling a business in Australia'],

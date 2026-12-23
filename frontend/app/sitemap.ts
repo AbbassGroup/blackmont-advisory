@@ -47,7 +47,7 @@ const staticPages = [
   '',
   '/selling-a-business',
   '/buying-a-business',
-  '/buy-a-business',
+  '/listings',
   '/about-us',
   '/business-brokers',
   '/partnership',

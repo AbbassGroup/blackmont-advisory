@@ -18,6 +18,7 @@ import { RelatedServices, cityServiceLinks } from '@/components/landing/location
 import { SELL_LOCATIONS, SELL_STEPS, buyLocationBySlug, sellLocationBySlug } from '@/lib/data/location-pages';
 import { SELL_SUBURBS, sellSuburbBySlug, suburbHrefsFor } from '@/lib/data/suburb-pages';
 import { SuburbLanding, suburbMetadata } from '@/components/landing/location-page/suburb-page';
+import { ListingsStrip, findListings } from '@/components/landing/listings-strip';
 import { aOrAn } from '@/lib/data/industry-states';
 import { absoluteUrl, breadcrumbJsonLd, buildMetadata, faqJsonLd, SITE_URL } from '@/lib/seo';
 
@@ -50,6 +51,7 @@ export default async function SellLocationPage({ params }: PageProps) {
   if (!page) notFound();
 
   const { city, state } = page.place;
+  const listings = await findListings({ places: [city, state] });
   const path = `${BASE}/${page.slug}`;
   const crumbs = [
     { name: 'Home', path: '' },
@@ -103,11 +105,15 @@ export default async function SellLocationPage({ params }: PageProps) {
         heading={`Sell your business anywhere in ${city}`}
         intro={`We act for business owners across ${city} and ${state}, including:`}
       />
+      <ListingsStrip
+        listings={listings}
+        intro={`Businesses in ${city} and ${state} we have listed and sold. Business names stay confidential.`}
+      />
       <FaqSection
         faqs={page.faqs}
         heading={`Selling a business in ${city}: FAQs`}
         intro={`What ${city} business owners ask us most before they sell.`}
-        tone='white'
+        tone={listings.length ? 'canvas' : 'white'}
       />
       <RelatedServices
         place={city}

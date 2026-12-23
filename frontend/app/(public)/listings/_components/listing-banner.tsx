@@ -55,7 +55,7 @@ export function ListingBanner({
             tone='light'
             items={[
               { name: 'Home', path: '' },
-              { name: 'Buying a business', path: '/buy-a-business' },
+              { name: 'Businesses for sale', path: '/listings' },
               { name: title, path: `/listings/${listingSlug || listingId}` },
             ]}
           />
@@ -114,7 +114,7 @@ export function ListingBanner({
             {acquisitionAccess ? (
               <nav aria-label='Acquisition enquiry actions' className='flex flex-wrap items-center gap-x-6 gap-y-4'>
                 <LandingButtonLink href='#register-interest'>Register your interest</LandingButtonLink>
-                <LandingTextLink href='/buy-a-business' className='inline-flex min-h-11 items-center'>Buying with Blackmont</LandingTextLink>
+                <LandingTextLink href='/buying-a-business' className='inline-flex min-h-11 items-center'>Buying with Blackmont</LandingTextLink>
               </nav>
             ) : children}
           </div>

@@ -8,7 +8,7 @@ const IMAGE_SIZES =
 
 export function TransactionCard({
   deal,
-  href = '/buy-a-business',
+  href = '/buying-a-business',
 }: {
   deal: RecentAcquisition;
   href?: string | null;

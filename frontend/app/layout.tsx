@@ -47,12 +47,11 @@ export const metadata: Metadata = {
       'Australia’s trusted boutique business brokerage, helping owners achieve the best outcomes when buying or selling businesses across Melbourne, Sydney, and beyond.',
     images: ['/assets/blackmont-og.png'],
   },
+  // No explicit index/follow: pages are indexable by default, and an explicit
+  // "index, follow" here was also emitted on 404s next to Next's automatic
+  // "noindex", sending Google contradictory robots tags.
   robots: {
-    index: true,
-    follow: true,
     googleBot: {
-      index: true,
-      follow: true,
       'max-video-preview': -1,
       'max-image-preview': 'large',
       'max-snippet': -1,

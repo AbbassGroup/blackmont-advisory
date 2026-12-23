@@ -16,6 +16,8 @@ import { IndustryNextSteps } from '../_components/next-steps';
 import { IndustryBuyerRegister } from '../_components/buyer-register';
 import { IndustryRelatedGuides } from '../_components/related-guides';
 import { LandingTextLink } from '@/components/landing/presentation';
+import { ListingsStrip, findListings } from '@/components/landing/listings-strip';
+import { INDUSTRY_LISTING_TERMS } from '@/lib/listings';
 import { INDUSTRY_CASE_STUDIES } from '@/lib/data/industry-case-studies';
 import { industryBySlug } from '@/lib/data/industry-benchmarks';
 import { aOrAn, industryLabel, industryStateCopy, industryStateLinks, industryStateParams, lowerLabel } from '@/lib/data/industry-states';
@@ -57,6 +59,8 @@ export default async function IndustryStatePage({ params }: PageProps) {
   const { page, multi, days, drivers, state, copy } = data;
   const label = industryLabel(page.h1);
   const path = `/selling-a/${page.slug}/${state.slug}`;
+  const terms = INDUSTRY_LISTING_TERMS[page.slug];
+  const listings = terms ? await findListings({ terms }) : [];
   const nationalPath = `/selling-a/${page.slug}`;
   const cityPath = `/selling-a-business/${state.citySlug}`;
 
@@ -143,6 +147,10 @@ export default async function IndustryStatePage({ params }: PageProps) {
       <OwnershipTransfer transfer={copy.transfer} />
       <BuyerChecks items={page.buyerChecks} heading={`What ${state.adjective} buyers will ask for`} />
       <IndustryBuyerRegister label={label} place={state.name} />
+      <ListingsStrip
+        listings={listings}
+        intro={`${label} businesses we have listed and sold across Australia. Business names stay confidential.`}
+      />
       <IndustryFaqs items={copy.faqs} heading={`Selling ${aOrAn(label)} ${lowerLabel(label)} in ${state.name}: FAQs`} />
       <CityLinks
         id='other-states'
