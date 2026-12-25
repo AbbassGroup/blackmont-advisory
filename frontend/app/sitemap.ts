@@ -6,7 +6,7 @@ import {
 } from '@/lib/data/industry-benchmarks';
 import { industryStateParams } from '@/lib/data/industry-states';
 import { indexableGuides } from '@/lib/data/guides';
-import { PINNED_ACQUISITION_LISTING_ID } from '@/data/pinned-listing';
+// import { PINNED_ACQUISITION_LISTING_ID } from '@/data/pinned-listing';
 import { authorPath, fetchPublicAuthors } from '@/lib/authors';
 import { SUBURBS } from '@/lib/data/suburb-pages';
 import { BUY_LOCATIONS, SELL_LOCATIONS } from '@/lib/data/location-pages';
@@ -17,10 +17,11 @@ const BASE_URL = 'https://blackmontadvisory.com';
 // Blog slugs that 301 elsewhere (see redirects in next.config.ts).
 const REDIRECTED_BLOGS = new Set(['how-long-to-sell-a-business-timeline']);
 
-/**
+/* Listings are hidden from the public site (see SHOW_PUBLIC_LISTINGS in lib/listings.ts).
+ *
  * Every public listing, plus the synthetic pinned one (it isn't in the API).
  * Native fetch so Next caches it; an hour is plenty for a sitemap.
- */
+
 async function fetchListingEntries(): Promise<MetadataRoute.Sitemap> {
   const pinned = { url: `${BASE_URL}/listings/${PINNED_ACQUISITION_LISTING_ID}` };
 
@@ -41,13 +42,14 @@ async function fetchListingEntries(): Promise<MetadataRoute.Sitemap> {
     })),
   ];
 }
+*/
 
 // No priority/changeFrequency: Google ignores both. lastModified only where real.
 const staticPages = [
   '',
   '/selling-a-business',
   '/buying-a-business',
-  '/listings',
+  // '/listings', // hidden from the public site
   '/about-us',
   '/business-brokers',
   '/partnership',
@@ -82,12 +84,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error('Failed to fetch blogs for sitemap:', error);
   }
 
-  let listingEntries: MetadataRoute.Sitemap = [];
-  try {
-    listingEntries = await fetchListingEntries();
-  } catch (error) {
-    console.error('Failed to fetch listings for sitemap:', error);
-  }
+  // let listingEntries: MetadataRoute.Sitemap = [];
+  // try {
+  //   listingEntries = await fetchListingEntries();
+  // } catch (error) {
+  //   console.error('Failed to fetch listings for sitemap:', error);
+  // }
 
   let authorEntries: MetadataRoute.Sitemap = [];
   try {
@@ -138,7 +140,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...industryEntries,
     ...industryStateEntries,
     ...guideEntries,
-    ...listingEntries,
+    // ...listingEntries,
     ...authorEntries,
     ...blogEntries,
   ];

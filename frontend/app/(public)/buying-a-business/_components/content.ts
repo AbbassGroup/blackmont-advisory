@@ -29,7 +29,7 @@ export const FAQS: Faq[] = [
   {
     q: 'How do I find a business to buy?',
     a: 'Most buyers only look at online listings, but many good businesses never reach them. We search listings and broker networks, and approach owners directly about businesses that are not on the market.',
-    link: { href: '/listings/exclusive-5m-acquisition-opportunities', label: 'See exclusive $5M+ opportunities' },
+    // link: { href: '/listings/exclusive-5m-acquisition-opportunities', label: 'See exclusive $5M+ opportunities' },
   },
   {
     q: 'What does a business buyer’s advisor do?',

@@ -1,3 +1,5 @@
+// HIDDEN: this was app/(public)/listings/page.tsx. To restore it, move it back to that path
+// and remove the /listings redirect in next.config.ts.
 import type { Metadata } from 'next';
 import { JsonLd } from '@/components/seo/json-ld';
 import { Breadcrumbs } from '@/components/seo/breadcrumbs';

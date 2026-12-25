@@ -88,7 +88,7 @@ export default async function ListingNDAPage({
             tone='light'
             items={[
               { name: 'Home', path: '' },
-              { name: 'Businesses for sale', path: '/listings' },
+              // { name: 'Businesses for sale', path: '/listings' },
               { name: listing.title, path: `/listings/${listingSlug}` },
               { name: 'Sign NDA', path: `/listings/${listingSlug}/nda` },
             ]}

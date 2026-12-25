@@ -98,8 +98,8 @@ export default async function ResourcesPage({ searchParams }: ResourcesPageProps
         <p>
           If you are buying, read the articles on due diligence and financing
           alongside our <Link href='/buying-a-business'>buying a business</Link>{' '}
-          page, then browse the{' '}
-          <Link href='/listings'>businesses currently for sale</Link>.
+          page.{' '}
+          {/* then browse the <Link href='/listings'>businesses currently for sale</Link>. */}
           For worked examples of how sales have actually played out, see our{' '}
           <Link href='/resources/case-studies'>case studies</Link>.
         </p>

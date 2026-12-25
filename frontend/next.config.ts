@@ -33,7 +33,10 @@ const nextConfig: NextConfig = {
       { source: '/buy-a-business', destination: '/buying-a-business', permanent: true },
       { source: '/resources/buy-business-australia-guide', destination: '/resources/buy-a-business-australia-guide', permanent: true },
       { source: '/resources/guide-to-selling-business', destination: '/resources/guide-to-selling-your-business', permanent: true },
-      { source: '/listings/691b8665b8c1a2a82a23fe4c', destination: '/listings', permanent: true },
+      // Public listings index is hidden. Temporary so browsers don't cache it if the page
+      // returns. Exact match only: /listings/<slug> and its NDA page still work by direct link.
+      { source: '/listings', destination: '/buying-a-business', permanent: false },
+      { source: '/listings/691b8665b8c1a2a82a23fe4c', destination: '/buying-a-business', permanent: false },
     ];
   },
   images: {

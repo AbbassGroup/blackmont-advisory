@@ -16,6 +16,13 @@ export type PublicListing = {
   createdAt?: string;
 };
 
+/**
+ * Listings are hidden from the public site. Set to true to bring back the
+ * listing strips on the industry, location and broker pages. The /listings
+ * index, footer, sitemap and llms.txt entries are commented out separately.
+ */
+export const SHOW_PUBLIC_LISTINGS: boolean = false;
+
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5005';
 
 /**

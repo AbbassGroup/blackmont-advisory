@@ -55,7 +55,7 @@ export function ListingBanner({
             tone='light'
             items={[
               { name: 'Home', path: '' },
-              { name: 'Businesses for sale', path: '/listings' },
+              // { name: 'Businesses for sale', path: '/listings' },
               { name: title, path: `/listings/${listingSlug || listingId}` },
             ]}
           />

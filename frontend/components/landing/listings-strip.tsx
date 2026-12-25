@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { SectionShell } from '@/components/landing/tabbed-page/section-shell';
 import { LandingTextLink } from '@/components/landing/presentation';
 import { ListingCard } from './listing-card';
-import { fetchPublicListings, isSold, matchListings, type ListingMatch, type PublicListing } from '@/lib/listings';
+import { SHOW_PUBLIC_LISTINGS, fetchPublicListings, isSold, matchListings, type ListingMatch, type PublicListing } from '@/lib/listings';
 
 /**
  * Listings for a page's industry or location, capped at `limit`. Pages call
@@ -10,6 +10,7 @@ import { fetchPublicListings, isSold, matchListings, type ListingMatch, type Pub
  * alternation of the sections around it).
  */
 export async function findListings(match: ListingMatch, limit = 3): Promise<PublicListing[]> {
+  if (!SHOW_PUBLIC_LISTINGS) return [];
   return matchListings(await fetchPublicListings(), match).slice(0, limit);
 }
 

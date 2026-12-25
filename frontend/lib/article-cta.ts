@@ -143,7 +143,7 @@ export const SECONDARY_CTA_PRESETS: Array<{ topic: string; label: string; url: s
   { topic: 'Valuation', label: 'Business valuation', url: '/business-valuation' },
   { topic: 'Exit planning / sale readiness', label: 'Exit planning resources', url: '/exit' },
   { topic: 'Broker / advisor', label: 'Our business brokers', url: '/business-brokers' },
-  { topic: '$5M+ / PE / family office', label: 'View $5M+ acquisition opportunities', url: '/listings/exclusive-5m-acquisition-opportunities' },
+  // { topic: '$5M+ / PE / family office', label: 'View $5M+ acquisition opportunities', url: '/listings/exclusive-5m-acquisition-opportunities' },
   { topic: 'Further reading: guides', label: 'Read our guides', url: '/resources/guides' },
   { topic: 'Further reading: case studies', label: 'Read our case studies', url: '/resources/case-studies' },
 ];

@@ -36,6 +36,8 @@ export async function generateMetadata({
     title: `${id === PINNED_ACQUISITION_LISTING_ID ? PINNED_ACQUISITION_LISTING.seoTitle : listing.title} | Blackmont Advisory`,
     description: seoDescription.slice(0, 160),
     alternates: { canonical: `/listings/${listing.slug || id}` },
+    // Listings are not public: reachable by direct link only, kept out of search.
+    robots: { index: false, follow: true },
     openGraph: {
       title: listing.title,
       description: seoDescription.slice(0, 160),
@@ -169,15 +171,15 @@ export default async function ListingDetailPage({
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+        // {
+        //   '@type': 'ListItem',
+        //   position: 2,
+        //   name: 'Listings',
+        //   item: `${SITE_URL}/listings`,
+        // },
         {
           '@type': 'ListItem',
           position: 2,
-          name: 'Listings',
-          item: `${SITE_URL}/listings`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
           name: listing.title,
           item: listingUrl,
         },
